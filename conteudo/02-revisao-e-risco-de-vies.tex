@@ -1,0 +1,153 @@
+%!TeX root=../monografia.tex
+\chapter{Revisão sistemática e avaliação de risco de viés}
+\label{cap:revisao-rob}
+
+A avaliação do risco de viés é uma etapa importante nas revisões sistemáticas, pois permite analisar se a forma como os estudos foram conduzidos pode ter influenciado seus resultados. 
+Neste capítulo, será apresentado o processo de revisão sistemática e os principais conceitos relacionados à avaliação do risco de viés, com foco no instrumento RoB~1 da Cochrane\footnote{Site institucional da Cochrane: \url{https://www.cochrane.org/}.}.
+\section{O fluxo da Revisão Sistemática}
+\label{sec:rob-fluxo}
+
+Uma revisão Cochrane é uma revisão sistemática que reúne e analisa pesquisas voltadas a questões de saúde, com o objetivo de apoiar decisões nessa área. 
+Também utilizada como referência neste trabalho.
+Sua elaboração envolve diferentes etapas, cada uma com objetivos e atividades específicas \parencite{cochrane-handbook-2019}. 
+
+A Figura~\ref{fig:fluxo-revisao} apresenta as etapas desse processo, com destaque para a coleta de dados e a avaliação do risco de viés. 
+A plataforma desenvolvida abrange tanto a extração das informações necessárias a essa avaliação, correspondente a parte do passo~6, quanto a elaboração dos
+julgamentos de risco de viés, no passo~7.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.65cm,
+  passo/.style={anchor=west,inner sep=0pt,font=\small,
+    text height=1.7ex,text depth=.4ex},
+  numero/.style={circle,minimum size=5.3mm,inner sep=0pt,
+    fill=black!7,text=black!80,font=\small\bfseries,
+    text height=1.7ex,text depth=.4ex}]
+  \definecolor{azulRevisao}{HTML}{D6EAF7}
+  \definecolor{azulTextoRevisao}{HTML}{244860}
+  \draw[black!35,line width=.7pt] (0,0) -- (0,-9);
+  \fill[azulRevisao,rounded corners=2pt]
+    (-.43,-6.43) rectangle (10.9,-4.57);
+  \foreach \numero in {1,...,10} {
+    \node[numero] at (0,{1-\numero}) {\numero};
+  }
+  \node[numero,fill=white,text=azulTextoRevisao] at (0,-5) {6};
+  \node[numero,fill=white,text=azulTextoRevisao] at (0,-6) {7};
+  \node[passo] at (.55,0) {Formular a pergunta da revisão};
+  \node[passo] at (.55,-1) {Definir os critérios de inclusão e os grupos para a síntese};
+  \node[passo] at (.55,-2) {Planejar os métodos da revisão};
+  \node[passo] at (.55,-3) {Buscar os estudos};
+  \node[passo] at (.55,-4) {Aplicar os critérios de inclusão};
+  \node[passo,font=\small\bfseries,text=azulTextoRevisao] at (.55,-5) {Coletar os dados dos estudos};
+  \node[passo,font=\small\bfseries,text=azulTextoRevisao] at (.55,-6) {Avaliar o risco de viés};
+  \node[passo] at (.55,-7) {Analisar e apresentar os resultados};
+  \node[passo] at (.55,-8) {Interpretar os resultados e formular as conclusões};
+  \node[passo] at (.55,-9) {Atualizar a revisão};
+\end{tikzpicture}
+\caption[Os passos de uma revisão Cochrane]{Os passos de uma revisão sistemática da Cochrane, com destaque para a coleta de dados e a avaliação do risco de viés.}
+\label{fig:fluxo-revisao}
+\end{figure}
+
+No passo~1, os revisores definem a pergunta que a revisão pretende responder. Segundo o manual da Cochrane, essa pergunta costuma seguir a estrutura PICO, sigla em inglês para população 
+(\emph{population}), intervenção (\emph{intervention}), comparação (\emph{comparison}) e desfecho (\emph{outcome}). 
+A \textbf{população} representa o grupo de pessoas estudado; a \textbf{intervenção} é o tratamento ou a ação que será avaliada; a \textbf{comparação} indica a alternativa 
+com a qual a intervenção será comparada; e os \textbf{desfechos} são os resultados medidos para avaliar os efeitos do tratamento.
+
+No passo~2, são definidos os critérios para incluir estudos na revisão e a forma como eles serão agrupados para a análise, de acordo com a pergunta de pesquisa. 
+Já no passo~3, os revisores planejam os métodos que serão utilizados na revisão, incluindo a busca pelos estudos, a avaliação do risco de viés e a síntese dos resultados.
+Essas decisões devem ser documentadas previamente em um protocolo.
+
+\begin{samepage}
+Nos passos~4 e~5, são realizadas a busca e a seleção dos estudos. 
+Primeiro, os revisores examinam os títulos e resumos encontrados, depois, avaliam os textos completos dos trabalhos potencialmente relevantes para decidir quais atendem 
+aos critérios de inclusão.
+\par
+\end{samepage}
+
+Para o passo~6, os revisores coletam informações dos estudos incluídos, como dados sobre os participantes, as intervenções, os métodos e os resultados.
+
+O passo~7 corresponde à avaliação do risco de viés. Nessa etapa, os revisores verificam se problemas nos métodos ou na condução dos estudos podem ter distorcido seus resultados. 
+Essa avaliação deve ser considerada durante a análise e interpretação da revisão. 
+Como esta tarefa é um dos focos deste trabalho, ela será detalhada na próxima seção.
+
+No passo~8, os resultados dos estudos são analisados e apresentados. Quando adequado, pode ser realizada uma metanálise, 
+método estatístico que combina os resultados de diferentes estudos para obter uma estimativa conjunta do efeito de uma intervenção. 
+Quando essa combinação não é possível, outros métodos de síntese podem ser utilizados.
+
+No passo~9, os revisores interpretam os resultados e apresentam as conclusões da revisão, considerando os benefícios e riscos das intervenções, 
+a certeza das evidências e sua aplicação no contexto estudado.
+
+Por fim, o passo~10 consiste em atualizar a revisão quando necessário. Com o surgimento de novos estudos, 
+os revisores podem repetir as buscas, avaliar as novas evidências e incorporá-las à análise. 
+
+Note que, embora a figura apresente uma sequência de etapas, algumas atividades podem ocorrer ao mesmo tempo. Por exemplo, informações necessárias à avaliação do risco de viés 
+podem ser coletadas junto com os dados sobre os resultados dos estudos.
+
+\section{O Risco de Viés} 
+\label{sec:rob-ferramenta}
+
+\textbf{Viés} é um erro sistemático que pode levar um estudo a superestimar ou subestimar o efeito de uma intervenção.
+Como geralmente não é possível determinar se esse erro ocorreu ou quanto afetou os resultados, avalia-se o \textbf{risco de viés}, ou seja, 
+a possibilidade de que os resultados tenham sido influenciados por esse tipo de erro \parencite{cochrane-handbook-5.1}.
+
+A RoB~1 (\emph{Risk of Bias}) é uma ferramenta da Cochrane utilizada para avaliar o risco de viés nos resultados de ensaios clínicos incluídos em revisões sistemáticas,
+a qual organiza a avaliação em sete domínios. 
+Para cada domínio, o revisor atribui um dos três julgamentos: \textbf{baixo risco} (\emph{low risk}), quando é improvável que um viés comprometa os resultados; 
+\textbf{alto risco} (\emph{high risk}), quando há evidências que indicam risco de uma distorção relevante; ou \textbf{risco incerto} (\emph{unclear risk}), 
+que indica que a avaliação foi realizada, mas as informações disponíveis ou a incerteza sobre seu impacto não permitem concluir por baixo ou alto risco. 
+
+Vale ressaltar que, embora exista uma versão mais recente, denominada RoB~2, este trabalho utiliza a RoB~1, pois ela foi empregada nas 
+avaliações humanas utilizadas como referência.
+
+Além do julgamento, o revisor deve registrar uma justificativa, que pode incluir um trecho do artigo ou informações obtidas com os autores do estudo. 
+Ainda, nos casos em que o julgamento envolve a interpretação de um outro leitor, é importante que haja a distinção do que foi relatado no artigo da conclusão pessoal do revisor.
+A Tabela~\ref{tab:dominios-rob1} apresenta os domínios e resume seus critérios de avaliação.
+
+\begingroup
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\floatsetup[table]{capposition=top}
+\begin{table}[!htbp]
+\centering
+\small
+\caption[Os sete domínios da ferramenta RoB 1]{Os sete domínios da ferramenta RoB~1. Nomes conforme a Tabela 8.5.a e critérios resumidos em português a partir da Tabela 8.5.d do \parencite{cochrane-handbook-5.1}}
+\label{tab:dominios-rob1}
+\begin{tabular}{@{}p{.37\linewidth}@{\hspace{.035\linewidth}}p{.59\linewidth}@{}}
+\toprule
+\textbf{Domínio} & \textbf{O que orienta o julgamento} \\
+\midrule
+D1. Geração da sequência aleatória\newline\emph{Random sequence generation} &
+Examina se a sequência de alocação foi gerada por um método aleatório. 
+Sorteios e números aleatórios sustentam baixo risco. 
+Regras não aleatórias, como a data de nascimento, sustentam alto risco. \\
+\addlinespace
+D2. Ocultação da alocação\newline\emph{Allocation concealment} &
+Verifica se os pesquisadores responsáveis pelo recrutamento não poderiam prever a alocação dos participantes em seus determinados grupos. \\
+\addlinespace
+D3. Cegamento de participantes e profissionais\newline\emph{Blinding of participants and personnel} &
+Considera se participantes e profissionais sabiam qual intervenção era recebida e se esse conhecimento poderia alterar o comportamento ou os cuidados prestados, influenciando o desfecho.\\
+\addlinespace
+D4. Cegamento da avaliação de desfechos\newline\emph{Blinding of outcome assessment} &
+Examina se quem avaliou o desfecho sabia qual intervenção o participante recebeu e se essa informação poderia influenciar a medida. \\
+\addlinespace
+D5. Dados incompletos de desfechos\newline\emph{Incomplete outcome data} &
+Avaliam se os dados ausentes podem distorcer os resultados, considerando sua quantidade, os motivos e a forma como são tratados. \\
+\addlinespace
+D6. Relato seletivo\newline\emph{Selective reporting} &
+Verifica se o estudo apresentou todos os resultados previstos e relevantes para a revisão. 
+Resultados omitidos, alterados sem justificativa ou apresentados de forma incompleta podem indicar relato seletivo. \\
+\addlinespace
+D7. Outras fontes de viés\newline\emph{Other sources of bias} &
+Examina se há um problema relevante que os demais domínios não cobrem. O revisor precisa identificar de que modo ela poderia distorcer o resultado. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ademais, como a avaliação envolve interpretação, a Cochrane recomenda que pelo menos dois revisores realizem os julgamentos de forma independente, 
+seguindo um procedimento definido previamente para resolver divergências. Essa prática busca reduzir erros e a influência da interpretação de uma única pessoa.
+
+Nesse contexto, a leitura dos estudos, a identificação de informações relevantes e a elaboração dos julgamentos são algumas das atividades que esse trabalho busca apoiar.
+
+\clearpage
+\endgroup

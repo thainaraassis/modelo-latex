@@ -1,0 +1,287 @@
+%!TeX root=../monografia.tex
+
+\chapter{Metodologia}
+\label{cap:metodologia}
+
+Agora vamos descrever como foram avaliadas as estratégias de julgamento apresentadas no Capítulo~\ref{cap:abordagens}. 
+São apresentados o corpus, a seleção da amostra, as condições experimentais e os procedimentos utilizados para analisar os julgamentos, 
+as justificativas e o esforço operacional. 
+
+\section{Corpus, referência e seleção da amostra}
+\label{sec:met-corpus}
+
+\subsection{Corpus e referência}
+\label{sec:met-referencia}
+
+O corpus utilizado neste trabalho foi fornecido pelos médicos da Escola Paulista de Medicina (EPM/UNIFESP) e é composto por 222
+ensaios clínicos randomizados (ECRs) publicados entre 1966 e 2023. Para compô-lo, foram selecionados de um a 
+três estudos de cada uma das 122 revisões sistemáticas da Cochrane publicadas em 2024. 
+Portanto, apenas uma parte dos estudos incluídos nessas revisões foi selecionada.
+
+Ainda, o conjunto abrange diferentes áreas clínicas e contém, para cada estudo, um julgamento de referência para cada um dos sete domínios da RoB~1. 
+Esses julgamentos foram utilizados conforme fornecidos, sem alterações ou reavaliação dos estudos.
+
+\subsection{Seleção da amostra}
+\label{sec:met-selecao}
+
+Inicialmente, foram excluídos os materiais já utilizados durante o desenvolvimento da plataforma ou nos testes de extração.
+Em seguida, foram sorteadas a ordem das revisões disponíveis e a dos estudos dentro de cada revisão. 
+Seguindo a ordem sorteada, selecionou-se o primeiro estudo de cada revisão até completar a amostra de 30 estudos provenientes de
+30 revisões distintas.
+
+\section{Desenho e condições experimentais}
+\label{sec:met-condicoes}
+
+\subsection{Planejamento experimental}
+
+Cada um dos 30 estudos selecionados foi avaliado nos sete domínios da RoB~1 pelas três estratégias apresentadas no Capítulo~\ref{cap:abordagens}.
+
+Foram utilizados três modelos de linguagem e, para cada combinação de estudo, modelo e estratégia, foram planejadas duas execuções. 
+Dessa forma, o experimento principal totalizou 540 avaliações planejadas.
+
+\subsection{Modelos e parâmetros}
+
+Foram selecionados três LLMs, sendo dois proprietários, desenvolvidos pela Google e pela OpenAI, 
+e um de pesos abertos, desenvolvido pela Z.ai. A escolha buscou incluir modelos de diferentes empresas e formas de disponibilização.
+
+O acesso aos modelos foi realizado por meio da API do OpenRouter, sem ajuste de seus pesos. 
+A Tabela~\ref{tab:met-modelos} apresenta os modelos selecionados, os respectivos provedores e as configurações de temperatura.
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos, provedores e parâmetros de geração.}
+\label{tab:met-modelos}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}@{}}
+\toprule
+\textbf{Modelo} & \textbf{Provedor} & \textbf{Temperatura} \\
+\midrule
+Gemini 2.5 Flash & Google AI Studio & 0 \\
+\addlinespace
+GPT-5.6 Luna & OpenAI & Não enviada \\
+\addlinespace
+GLM-5.3-Flash & DeepInfra & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note que para os três modelos, foi adotado o nível de esforço de raciocínio \texttt{low}. 
+Além disso, para o GPT, 
+o parâmetro de temperatura foi omitido por não constar entre os 
+parâmetros suportados pelo provedor nos metadados consultados. 
+Para o Gemini e o GLM, adotou-se temperatura zero com o objetivo de 
+reduzir a aleatoriedade na geração das respostas e favorecer a 
+consistência dos julgamentos entre execuções. 
+Essa configuração, entretanto, não garante respostas idênticas 
+entre as repetições.
+
+Ainda, para analisar a estabilidade dos julgamentos, 
+cada repetição foi realizada com novas chamadas aos modelos, 
+nenhum resultado foi reutilizado. 
+
+\section{Métricas de avaliação}
+\label{sec:met-medidas}
+
+Para definir as métricas, considere uma matriz de contagens $\mathbf{C}=(n_{ij})$, 
+em que $K=3$ corresponde ao número de categorias de risco de viés. 
+As linhas representam os julgamentos de referência e as colunas representam os julgamentos produzidos pelo modelo. 
+Cada elemento $n_{ij}$ indica o número de casos em que a referência atribuiu a categoria $i$ e o modelo atribuiu a categoria $j$. 
+O total de pares válidos comparados é dado por:
+\[
+N=\sum_{i=1}^{K}\sum_{j=1}^{K}n_{ij}.
+\]
+Para $N>0$, as proporções marginais da categoria $k$ na referência e no modelo são, respectivamente,
+\[
+\widehat p_{\mathrm{ref},k}=\frac{1}{N}\sum_{j=1}^{K}n_{kj},
+\qquad
+\widehat p_{\mathrm{mod},k}=\frac{1}{N}\sum_{i=1}^{K}n_{ik}.
+\]
+
+\paragraph{Acurácia ($p_o$).}
+A acurácia mede a proporção de julgamentos em que o modelo atribui a mesma categoria de risco de viés que a referência, 
+considerando o mesmo estudo e domínio.
+Ela foi calculada pela soma da diagonal da matriz dividida pelo total de pares:
+\[
+p_o=\frac{\sum_{k=1}^{K}n_{kk}}{N}.
+\]
+
+\paragraph{F1 por classe.}
+Enquanto a acurácia mede a concordância geral com a referência, o F1 permite avaliar o desempenho do modelo em cada categoria de risco de viés. 
+Essa métrica combina a precisão e o \emph{recall} e foi calculada separadamente para cada categoria, considerando as demais como uma única classe.
+
+Para uma categoria $k$, definimos:
+
+\begin{itemize}[nosep]
+    \item \textbf{Verdadeiros positivos ($\mathrm{VP}_k$):} modelo e referência atribuem a categoria $k$.
+    \item \textbf{Falsos positivos ($\mathrm{FP}_k$):} apenas o modelo atribui a categoria $k$.
+    \item \textbf{Falsos negativos ($\mathrm{FN}_k$):} apenas a referência atribui a categoria $k$.
+\end{itemize}
+
+Essas quantidades são obtidas a partir da matriz de contagens:
+
+\[
+\mathrm{VP}_k=n_{kk},\qquad
+\mathrm{FP}_k=\sum_{\substack{i=1\\i\ne k}}^{K}n_{ik},\qquad
+\mathrm{FN}_k=\sum_{\substack{j=1\\j\ne k}}^{K}n_{kj}.
+\]
+
+A precisão ($P_k$) indica a proporção dos julgamentos do modelo na categoria $k$ que concordam com a referência. 
+O \emph{recall} ($R_k$) indica a proporção dos casos dessa categoria na referência que foram identificados pelo modelo.
+
+\[
+P_k=\frac{\mathrm{VP}_k}{\mathrm{VP}_k+\mathrm{FP}_k},\qquad
+R_k=\frac{\mathrm{VP}_k}{\mathrm{VP}_k+\mathrm{FN}_k}.
+\]
+
+O F1 é a média harmônica da precisão e do \emph{recall}, dada, para denominadores não nulos, por:
+
+\[
+F_{1,k}=\frac{2P_kR_k}{P_k+R_k}
+       =\frac{2\mathrm{VP}_k}{2\mathrm{VP}_k+\mathrm{FP}_k+\mathrm{FN}_k}.
+\]
+
+Seu valor varia entre 0 e 1, sendo maior quando tanto a precisão quanto o \emph{recall} são altos.
+
+\paragraph{Kappa de Cohen ($\kappa$).}
+O kappa de Cohen mede a concordância entre os julgamentos do modelo e os da referência, 
+levando em conta a possibilidade de coincidências ao acaso. Por exemplo, quando uma categoria de risco de viés é muito frequente, 
+o modelo pode apresentar uma alta concordância simplesmente por atribuir essa categoria na maioria dos casos. 
+O kappa permite avaliar quanto a concordância observada supera a esperada nessas condições.
+
+Seja $p_o$ a proporção de concordância observada e $p_e$ a proporção de concordância esperada, calculada a partir das frequências 
+relativas de cada categoria na referência ($\widehat p_{\mathrm{ref},k}$) e nos julgamentos do modelo ($\widehat p_{\mathrm{mod},k}$). 
+O kappa é dado por:
+
+\[
+p_e=\sum_{k=1}^{K}\widehat p_{\mathrm{ref},k}\widehat p_{\mathrm{mod},k},
+\qquad
+\kappa=\frac{p_o-p_e}{1-p_e},\quad p_e\ne 1.
+\]
+
+A expressão equivalente em contagens, utilizada na implementação, é:
+
+\[
+\kappa=
+\frac{N\sum_{k=1}^{K}n_{kk}
+-\sum_{k=1}^{K}\left(\sum_{j=1}^{K}n_{kj}\right)\left(\sum_{i=1}^{K}n_{ik}\right)}
+{N^2-\sum_{k=1}^{K}\left(\sum_{j=1}^{K}n_{kj}\right)\left(\sum_{i=1}^{K}n_{ik}\right)}.
+\]
+
+Neste trabalho, foi utilizada a versão não ponderada do kappa, na qual todas as divergências entre categorias recebem o mesmo peso. 
+A métrica foi calculada para cada combinação de estratégia, modelo e repetição, reunindo os julgamentos dos sete domínios.
+
+O valor 1 indica concordância perfeita, enquanto o valor 0 indica concordância igual à esperada. 
+Valores negativos indicam concordância inferior à esperada.
+
+\paragraph{Distribuição das divergências entre categorias.}
+Para identificar em quais categorias os julgamentos dos modelos divergem da referência, foram utilizadas matrizes de confusão. 
+As linhas representam as categorias da referência e as colunas, as categorias atribuídas pelo modelo. Os elementos fora da diagonal principal representam as divergências, 
+como nos casos em que a referência indica alto risco (\emph{high}) e o modelo atribui baixo risco (\emph{low}). 
+
+\paragraph{Estabilidade entre repetições.}
+Para avaliar a estabilidade das respostas, foram comparados os julgamentos das duas repetições para o mesmo estudo e domínio, mantendo o mesmo modelo e a mesma estratégia. 
+Foram calculados o percentual de julgamentos que mantiveram a mesma categoria de risco e o kappa de Cohen não ponderado entre as repetições. 
+Também foram analisadas as mudanças de categoria por modelo e domínio.
+
+\paragraph{Decisões do juiz.}
+Para analisar o comportamento do juiz, suas decisões foram comparadas aos julgamentos dos avaliadores A e B para o mesmo estudo e domínio, 
+considerando os registros de uma mesma tentativa. Nos casos em que os avaliadores concordaram, foi calculado o percentual de vezes em que o juiz manteve a categoria atribuída por ambos. 
+Quando discordaram, foram calculados os percentuais de vezes em que o juiz escolheu a categoria atribuída por A, por B ou uma terceira categoria.
+
+\paragraph{Rastreabilidade e sustentação.}
+A rastreabilidade indica se os trechos citados pelos modelos podem ser encontrados no artigo, enquanto a sustentação indica se as evidências apresentadas apoiam a afirmação central da justificativa.
+
+Para essas análises, foram selecionados três estudos, priorizando artigos curtos e os sete domínios da RoB~1 foram distribuídos entre eles, de modo que cada domínio fosse examinado em um único estudo.
+Para cada estudo, foi utilizado um modelo de linguagem diferente, mantido nas três estratégias, totalizando 21 respostas. A Tabela~\ref{tab:amostra-documental} apresenta a composição da amostra.
+
+\begin{table}[htbp]
+\centering
+\caption{Composição da amostra utilizada nas análises de rastreabilidade e sustentação.}
+\label{tab:amostra-documental}
+\small
+\begin{tabular}{@{}p{.51\linewidth}p{.12\linewidth}p{.18\linewidth}r@{}}
+\toprule
+\textbf{Estudo} & \textbf{Modelo} & \textbf{Domínios} & \textbf{Respostas} \\
+\midrule
+
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9981380/}{\emph{The clinical effects of two non-invasive ventilation modes on premature infants with respiratory distress syndrome: A randomized controlled trial}.}
+& Gemini & D1, D4 e D6 & 9 \\
+
+\addlinespace
+
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4218710/}{\emph{Effectiveness and safety of endoscopy for treatment of surgical site infection: A randomized control trial}.}
+& GLM & D2 e D7 & 6 \\
+
+\addlinespace
+
+\href{https://journal.waocp.org/article_30226_e2737a7019d77e2108d13f1b5504c5d3.pdf}{\emph{Antiproliferative Effect of Metformin on the Endometrium; A Clinical Trial}.}
+& GPT & D3 e D5 & 6 \\
+
+\midrule
+\textbf{Total} & & Sete domínios & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Análise estatística}
+\label{sec:met-estatistica}
+A análise estatística teve como objetivo comparar a concordância das estratégias com a referência, utilizando intervalos de confiança para quantificar a incerteza das estimativas.
+
+\paragraph{Síntese das medidas.}
+Para cada estratégia, foram calculados seis valores de kappa de Cohen, um para cada combinação de modelo e repetição, reunindo os julgamentos dos sete domínios. 
+O kappa de cada estratégia foi obtido pela média aritmética desses seis valores, atribuindo o mesmo peso aos três modelos e às duas repetições.
+
+A acurácia de cada estratégia foi calculada considerando todos os seus julgamentos válidos, pela proporção daqueles que coincidiram com a referência.
+
+\paragraph{Comparação entre estratégias.}
+A comparação entre as estratégias foi realizada a partir das diferenças entre seus valores médios de kappa. Foram consideradas três comparações, sendo elas, agente único e prompt direto, 
+multiagente e prompt direto e multiagente e agente único.
+
+Em cada comparação, uma diferença positiva indica maior concordância com a referência para a primeira estratégia, enquanto uma diferença negativa favorece a segunda. 
+Uma diferença igual a zero indica que as estratégias apresentaram o mesmo valor médio de kappa.
+
+As três comparações receberam igual importância, e a incerteza de cada diferença foi estimada pelos intervalos de confiança descritos a seguir. 
+
+\paragraph{Intervalos de confiança.}
+
+Para estimar a incerteza das métricas e das diferenças entre estratégias, foi utilizado o método de \emph{bootstrap} por estudo \parencite{efron1979bootstrap}. 
+O procedimento consistiu em sortear, com reposição, 30 estudos da amostra original e recalcular as medidas utilizando os resultados já obtidos, sem executar novamente os modelos.
+
+Note que, os julgamentos de um mesmo estudo não são necessariamente independentes, pois são produzidos a partir do mesmo artigo. Por esse motivo, o estudo foi adotado como unidade de reamostragem, 
+mantendo juntos todos os seus julgamentos, independentemente do domínio, modelo, estratégia ou repetição. 
+
+Foram realizadas 5.000 reamostragens, utilizando uma semente aleatória fixa para permitir a reprodução do procedimento. 
+Os intervalos de confiança de 95\% para o kappa e a acurácia foram obtidos pelos percentis 2,5 e 97,5 dos valores calculados nas reamostragens.
+
+Como foram realizadas três comparações entre estratégias, foi necessário considerar o nível de confiança das três comparações em conjunto. 
+Um intervalo de confiança de 95\% para cada diferença corresponde a um nível de erro nominal de 5\% por comparação. Entretanto, ao considerar os três intervalos simultaneamente, 
+o nível de erro conjunto pode ser superior a 5\%.
+
+Para controlar esse erro, foi utilizado o ajuste de Bonferroni, que consiste em distribuir o nível de erro global entre as comparações. 
+Neste trabalho, os 5\% foram divididos igualmente entre as três comparações, resultando em um nível de erro de aproximadamente 1,667\% para cada uma. 
+Assim, o nível de confiança de cada intervalo foi definido por
+
+\[
+1 - \frac{\alpha}{m}
+= 1 - \frac{0{,}05}{3}
+\approx 0{,}98333,
+\]
+
+em que $\alpha = 0{,}05$ representa o nível de erro global nominal e $m = 3$ é o número de comparações.
+
+Dessa forma, foram utilizados intervalos de confiança de 98,333\% para cada diferença entre estratégias, 
+buscando manter um nível de confiança conjunto nominal de pelo menos 95\%. 
+O ajuste torna os intervalos mais amplos, sem alterar as diferenças estimadas entre as estratégias.
+
+\paragraph{Valores indefinidos.}
+
+O kappa de Cohen não pode ser calculado quando não há julgamentos válidos para comparar ou quando a concordância esperada é igual a 1. 
+Neste último caso, o denominador da fórmula é igual a zero. Nessas situações, o kappa foi considerado indefinido, em vez de receber o valor zero, 
+que possui um significado próprio na interpretação da métrica.
+
+Como o kappa médio de cada estratégia foi obtido a partir de seis valores, a ausência de qualquer um deles impossibilitou o cálculo da média e, consequentemente, 
+das diferenças entre estratégias que dependiam dessa média.
+
+Para o cálculo dos intervalos de confiança pelo método de \emph{bootstrap}, foram consideradas apenas as reamostragens nas quais foi possível obter o valor da métrica ou da diferença entre estratégias. 
+Cada intervalo foi apresentado somente quando foi possível calcular o respectivo valor na amostra original e em pelo menos 95\% das reamostragens.
+

@@ -1,0 +1,207 @@
+%!TeX root=../monografia.tex
+
+\chapter{Modelos de linguagem, agentes e sistemas multiagente}
+\label{cap:llm-agentes}
+
+Um modelo de linguagem de grande porte, também conhecido como LLM (\emph{large language model}), é um modelo treinado com grandes volumes de texto para aprender padrões da linguagem. 
+Com base nesse aprendizado, o modelo estima a probabilidade de palavras, ou parte delas (\emph{tokens}), aparecerem em uma sequência, permitindo a geração de texto.
+
+Para orientar essa geração, são fornecidas entradas ao modelo por meio de \emph{prompts}.
+Este capítulo apresenta esse conceito e discute como modelos de linguagem podem ser utilizados em agentes únicos e em sistemas multiagente, 
+além de discutir como essas abordagens podem apoiar a avaliação do risco de viés. 
+
+\section{Prompting}
+\label{sec:llm-prompting}
+Um \emph{prompt} é uma entrada fornecida a um LLM que serve como meio de comunicação entre o usuário e o modelo, guiando a geração da resposta. 
+Ele pode ser um texto em linguagem natural, como português ou inglês, contendo perguntas, instruções, informações de contexto e exemplos de respostas esperadas. 
+Dependendo dos recursos do modelo, também pode incluir imagens, áudio ou vídeo. 
+Em uma tarefa de análise de texto, por exemplo, o \emph{prompt} pode reunir o texto a ser analisado e a instrução sobre o que deve ser identificado. 
+
+Os exemplos a seguir apresentam um \emph{prompt} formulado como pergunta e outro como instrução, acompanhados das respostas geradas pelo Gemini 4 Hydrogen. 
+
+\begingroup
+\setlength{\fboxsep}{9pt}
+\setlength{\fboxrule}{0.4pt}
+\noindent\fcolorbox{black!25}{black!2}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\setlength{\parindent}{0pt}
+\textbf{Exemplo 1: pergunta}\par\smallskip
+\textit{Prompt:} \enquote{Qual é a capital do Brasil?}\par\smallskip
+\textit{Resposta:} A capital do Brasil é \textbf{Brasília}.
+\end{minipage}%
+}
+\par\medskip
+\noindent\fcolorbox{black!25}{black!2}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\setlength{\parindent}{0pt}
+\textbf{Exemplo 2: instrução}\par\smallskip
+\textit{Prompt:} \enquote{Escreva um pequeno poema sobre o Rio de Janeiro.}\par\smallskip
+\textit{Resposta:}\par\smallskip
+Entre o verde das montanhas e o azul profundo do mar,\\
+O Rio acorda dourado sob a bênção do olhar.\\
+Do Cristo que abraça a baía, sereno a nos proteger,\\
+Às curvas de Copacabana onde o sol gosta de nascer.\par\smallskip
+Tem samba no pé e na brisa, bossa nova a embalar,\\
+O Pão de Açúcar vigiando as ondas virem quebrar.\\
+Cidade de luz e contraste, de encanto e calor sem fim,\\
+Onde a beleza do mundo parece morar enfim.
+\end{minipage}%
+}
+\par
+\endgroup
+\medskip
+
+Quando o \emph{prompt} apresenta uma tarefa sem exemplos de respostas esperadas, essa técnica é chamada de \emph{zero-shot}. 
+Nesse caso, o modelo se baseia somente no conhecimento adquirido durante o treinamento para gerar uma resposta.
+Já na configuração \emph{few-shot}, são incluídos alguns exemplos de entradas e suas respectivas respostas.  
+Esses exemplos ajudam o modelo a compreender como realizar a tarefa e qual formato de resposta deve ser apresentado \parencite{brown2020language}. 
+
+O exemplo a seguir apresenta três pares de palavras em português e inglês antes de solicitar uma nova tradução.
+
+\begingroup
+\setlength{\fboxsep}{9pt}
+\setlength{\fboxrule}{0.4pt}
+\noindent\fcolorbox{black!25}{black!2}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\setlength{\parindent}{0pt}
+\textbf{Exemplo 3: tradução com \emph{few-shot}}\par\smallskip
+\textit{Prompt:}\par\smallskip
+Traduza a palavra do português para o inglês, seguindo os exemplos:\par\smallskip
+casa \(\rightarrow\) house\\
+livro \(\rightarrow\) book\\
+gato \(\rightarrow\) cat\par\smallskip
+cachorro \(\rightarrow\)\par\medskip
+\textit{Resposta:} dog
+\end{minipage}%
+}
+\par
+\endgroup
+\medskip
+
+Além de exemplos de respostas, o \emph{prompt} pode incluir passos intermediário, ou seja, exemplos em que a resposta 
+apresenta as etapas utilizadas para chegar à conclusão.
+Essa técnica é conhecida como cadeia de raciocínio (\emph{chain-of-thought prompting}) e foi investigada por 
+\textcite{wei2022chain} em problemas de aritmética, 
+senso comum e manipulação de símbolos. Os autores observaram melhorias no desempenho dos modelos em algumas das 
+condições avaliadas, 
+mas também identificaram respostas com erros de cálculo e omissão de etapas necessárias. 
+Portanto, apresentar um raciocínio passo a passo não garante que a resposta esteja correta.
+
+A Figura~\ref{fig:cadeia-raciocinio} compara exemplos com respostas diretas e exemplos que incluem passos intermediários para resolver o mesmo problema.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/wei2022-figura1-portugues.png}
+\caption[Exemplos com respostas diretas e com cadeia de raciocínio]{Exemplos com respostas diretas (à esquerda) e com cadeia de raciocínio (à direita). Os trechos coloridos destacam as etapas intermediárias. Tradução e adaptação da Figura~1 de \textcite{wei2022chain}}
+\label{fig:cadeia-raciocinio}
+\end{figure}
+
+O \emph{prompt} também pode especificar como a resposta deve ser organizada.
+Uma saída estruturada apresenta as informações em campos definidos, facilitando sua leitura por um programa. 
+Um exemplo é o formato JSON (\emph{JavaScript Object Notation}).
+
+Ainda, a quantidade de informação que o modelo consegue processar em uma consulta é limitada por sua janela de contexto.
+Esse limite é medido em \emph{tokens}, unidades que podem corresponder a palavras, partes de palavras ou caracteres.
+Por isso, as instruções, os exemplos e o texto fornecido precisam respeitar o espaço disponível.
+
+Até aqui, foram apresentadas formas de orientar o modelo por meio de instruções, exemplos e formatos de resposta. 
+Na próxima seção, discutimos como esse uso pode ser ampliado com ferramentas que permitem consultar informações 
+durante a execução de uma tarefa.
+
+\section{Agente Único}
+\label{sec:llm-agentes}
+
+Um agente de inteligência artificial (IA) é um sistema que utiliza um modelo de linguagem para decidir, 
+de forma autônoma, quais ações realizar durante uma tarefa. Essas ações podem incluir o uso de ferramentas para 
+interagir com o ambiente e consultar informações, permitindo que o modelo tome decisões mais precisas. Na abordagem 
+de agente único, um mesmo agente é responsável por todo o processo. Ele analisa a tarefa, 
+decide quais ferramentas utilizar, resolve o problema e apresenta os resultados.
+
+Essas ferramentas utilizadas são funções disponibilizadas ao agente para realizar operações, 
+como buscar informações em um documento ou efetuar um cálculo.
+A comunicação com essas ferramentas pode ocorrer por meio de chamadas de função, e, para isso,
+o modelo recebe uma descrição das funções disponíveis e dos parâmetros necessários para utilizá-las.
+
+Quando o uso uma ferramenta é solicitado, seu nome e os valores dos parâmetros são informados. 
+O programa recebe essa solicitação, executa a função e devolve o resultado ao agente.
+Com essa nova informação, o modelo pode solicitar outra ação ou apresentar a resposta final, 
+formando um ciclo de chamadas e resultados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.64\linewidth]{figuras/agente-unico-ciclo-vetorial.pdf}
+\caption[Ciclo de um agente único com ferramentas]{Ciclo de um agente único com ferramentas.}
+\label{fig:agente-unico-ciclo}
+\end{figure}
+
+Uma abordagem que organiza esse ciclo é o ReAct, nome formado a partir de raciocínio (\emph{reasoning}) e 
+ação (\emph{acting}), proposto por \textcite{yao2023react}. 
+Nessa abordagem, o modelo alterna entre etapas de raciocínio, ações e observações sobre os 
+resultados dessas ações. 
+
+Em uma tarefa de análise documental, por exemplo, o agente pode buscar informações sobre o cegamento em um ensaio clínico. 
+Suponha que a busca encontre um trecho indicando que os participantes não sabiam qual intervenção receberam. 
+Essa informação, porém, não esclarece se os responsáveis pela avaliação dos desfechos também estavam cegos. 
+O modelo pode então realizar uma nova busca para verificar essa informação. 
+Assim, o resultado de uma consulta ajuda a definir a próxima ação.
+
+Além de buscar informações durante uma tarefa, as ferramentas também podem ajudar a revisar respostas já produzidas. 
+No CRITIC (\emph{Self-Correcting with Tool-Interactive Critiquing}), proposto por \textcite{gou2024critic}, 
+o modelo utiliza ferramentas para verificar uma resposta inicial e, com base nas informações obtidas, corrigir possíveis erros.
+Já no Reflexion, de \textcite{shinn2023reflexion}, o resultado de uma tentativa é utilizado para gerar uma reflexão textual sobre 
+possíveis erros. Essa reflexão é fornecida ao modelo nas tentativas seguintes, ajudando-o a ajustar suas ações sem modificar seus parâmetros.
+
+Apesar dessas possibilidades, o uso de ferramentas também apresenta limitações. 
+O modelo pode solicitar uma função inexistente ou fornecer parâmetros inválidos. 
+Por isso, o programa precisa validar as chamadas antes de executá-las. 
+Além disso, o agente pode repetir ações sem avançar na tarefa, aumentando o tempo e o custo da execução. 
+Para evitar esse problema, é importante definir limites de chamadas e critérios de parada. 
+Esses controles ajudam a limitar a execução, mas não garantem que a resposta final esteja correta.
+
+\section{Sistemas Multiagente}
+\label{sec:llm-multiagente}
+
+Um sistema multiagente reúne dois ou mais agentes que trabalham de forma coordenada para realizar uma tarefa. 
+Cada agente pode assumir uma função específica, como buscar informações, elaborar uma resposta ou revisar o conteúdo produzido por outro agente.
+Para isso, podem utilizar os recursos apresentados na seção anterior, como instruções e ferramentas, para decidir suas próximas ações. 
+Em algumas configurações, um agente coordenador, chamado de orquestrador, distribui as tarefas e reúne os resultados dos demais. 
+Ele também pode ser responsável pela comunicação entre os agentes.
+
+Além disso, os agentes podem atuar em sequência, quando o resultado de um é utilizado pelo seguinte, ou em paralelo, quando realizam atividades 
+separadamente. Também podem produzir respostas para uma mesma pergunta, que depois são comparadas ou examinadas por outro agente. 
+Assim, a organização do sistema define tanto a distribuição das tarefas quanto a forma de utilizar os resultados produzidos.
+
+Uma possibilidade é atribuir aos agentes papéis relacionados a diferentes áreas de conhecimento. Nesse caso, cada um recebe instruções 
+para analisar a tarefa de acordo com sua especialidade \parencite{kim2024mdagents}. Na avaliação do risco de viés, por exemplo, 
+cada agente poderia ficar responsável pela análise de um domínio específico, como a geração da sequência aleatória ou a ocultação da alocação.
+
+Outra forma de colaboração é o debate, no qual os agentes compartilham respostas e justificativas e podem revisar suas conclusões 
+após examinar os argumentos dos demais \parencite{smit2024mad}. Já na votação, cada agente apresenta sua resposta, e o 
+resultado é definido por uma regra, como a escolha da resposta que recebeu mais votos. 
+A votação pode ocorrer sem discussão prévia ou após o debate \parencite{choi2025debate}.
+
+Também é possível utilizar um agente com o papel de \enquote{juiz}, responsável por analisar as respostas e justificativas dos demais 
+agentes para resolver divergências e definir a resposta final. 
+Nesse caso, a decisão leva em conta os argumentos apresentados, em vez de depender apenas da quantidade de votos. 
+Essas abordagens podem ser combinadas, por exemplo, agentes com diferentes especialidades podem discutir uma questão,
+enquanto um agente \enquote{juiz} analisa suas contribuições e produz a resposta final \parencite{kim2024mdagents}.
+
+A Figura~\ref{fig:sistemas-multiagente-esquemas} ilustra essas possibilidades de organização.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/sistemas-multiagente-esquemas-vetorial.pdf}
+\caption[Exemplos de organização de sistemas multiagente]{Exemplos de organização de sistemas multiagente: (a) especialistas por domínio; (b) debate seguido de votação; (c) agente responsável pela decisão final, representado como \enquote{juiz}.}
+\label{fig:sistemas-multiagente-esquemas}
+\end{figure}
+
+Porém, o uso de vários agentes torna o sistema mais complexo, pois exige coordenação e troca de informações entre eles. 
+As chamadas adicionais aos modelos também podem aumentar o tempo e o custo da execução. 
+Além disso, um erro produzido por um agente pode ser propagado para os demais e comprometer a resposta final. 
+Portanto, utilizar mais agentes não garante resultados melhores, e os benefícios dessa abordagem precisam ser avaliados de acordo com a tarefa.
+
+Dessa forma, os conceitos apresentados neste capítulo servem de base para o desenvolvimento da plataforma de apoio à avaliação do risco de viés. 
+Nos próximos capítulos, apresentamos como essas abordagens foram aplicadas e organizadas na plataforma.

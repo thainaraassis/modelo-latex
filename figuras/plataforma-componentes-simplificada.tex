@@ -1,0 +1,42 @@
+\begingroup
+\newfontfamily\archfont{TeX Gyre Heros}
+\definecolor{archfill}{HTML}{FFFFFF}
+\definecolor{archborder}{HTML}{000000}
+\definecolor{archframe}{HTML}{A2A9B4}
+\definecolor{archarrow}{HTML}{3D4652}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+  every node/.style={font=\archfont\fontsize{9}{11}\selectfont,align=center,text=black},
+  component/.style={draw=archborder,fill=archfill,line width=.7pt,
+    sharp corners,text width=2.55cm,minimum height=1.15cm,inner sep=6pt},
+  external/.style={component,draw=archborder,fill=white,text width=2.1cm},
+  storage/.style={draw=archarrow,fill=white,line width=.65pt,align=center,
+    text width=2.8cm,minimum height=1.4cm,inner sep=6pt},
+  line/.style={draw=archarrow,line width=.65pt,rounded corners=2.5pt},
+  request/.style={line,-{Triangle[length=2.1mm,width=1.5mm]}},
+  access/.style={line,{Triangle[length=1.8mm,width=1.25mm]}-{Triangle[length=1.8mm,width=1.25mm]}}]
+\path[use as bounding box] (-.15,-2.2) rectangle (14.25,3.5);
+\node[external] (browser) at (1.1,.85) {Navegador};
+\node[component] (web) at (4.3,.85) {Interface web};
+\node[storage,cylinder,shape border rotate=90,aspect=.23,
+  text width=2.35cm,minimum height=1.65cm] (db) at (12.9,2.3)
+  {Banco de dados};
+\draw[draw=archframe,line width=.65pt,rounded corners=3pt]
+  (6.7,-2.0) rectangle (10.5,2.35);
+\node[font=\archfont\fontsize{9}{11}\selectfont] at (8.6,2.02)
+  {Processamento};
+\node[component] (extract) at (8.6,.85)
+  {Módulo de extração};
+\node[component] (judge) at (8.6,-.95)
+  {Serviço de julgamento};
+\node[external] (api) at (12.9,-.95)
+  {API dos modelos};
+\draw[request] (browser.east) -- (web.west);
+\draw[request] (web.east) -- (extract.west);
+\draw[request] (extract.south) -- (judge.north);
+\draw[access] (db.west) -- (10.5,1.5);
+\draw[access] (judge.east) -- (api.west);
+\end{tikzpicture}%
+}
+\endgroup

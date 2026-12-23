@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=15.5cm,paperheight=11.8cm,margin=.35cm]{geometry}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{3D4652}
+\definecolor{accent}{HTML}{88BEFA}
+\definecolor{accentfill}{HTML}{D6EAFB}
+\definecolor{midfill}{HTML}{B3D5F7}
+\definecolor{frame}{HTML}{A2A9B4}
+\begin{document}
+\centering\sffamily\color{black}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=black,align=center},
+ box/.style={draw=accent,fill=accentfill,rounded corners=3pt,line width=.7pt,
+ text width=4.5cm,minimum height=1.15cm,align=center,inner sep=5pt},
+ model/.style={box,fill=accent,text=black},
+ result/.style={box,fill=midfill},
+ arrow/.style={-{Triangle[length=2.1mm,width=1.5mm]},line width=.65pt,draw=ink,rounded corners=2.5pt},
+ tag/.style={font=\sffamily\fontsize{8}{10}\selectfont,inner sep=3pt}]
+\draw[draw=frame,line width=.65pt,rounded corners=3pt] (-.05,1.25) rectangle (14.7,-9.2);
+\node[font=\sffamily\fontsize{11}{13}\selectfont] at (7.325,.7) {Fluxo multiagente com juiz};
+
+\node[box,text width=10cm] (base) at (7.4,-.55)
+ {Entrada comum\\[4pt]Artigo, imagens e critérios};
+\node[model] (a) at (4,-3.05)
+ {Avaliador A\\[4pt]Avalia os sete domínios};
+\node[model] (b) at (10.8,-3.05)
+ {Avaliador B\\[4pt]Avalia os sete domínios};
+\node[model,text width=5.5cm] (judge) at (7.4,-6.05)
+ {Juiz\\[4pt]Compara as avaliações e decide};
+\node[box,text width=3.3cm,minimum height=1.15cm] (instruction) at (2.1,-6.05)
+ {Instruções\\específicas do juiz};
+\node[result,text width=5.5cm,minimum height=.9cm] (final) at (7.4,-8.3)
+ {Avaliação final};
+
+\draw[arrow] (base.south -| a.north) -- (a.north);
+\draw[arrow] (base.south -| b.north) -- (b.north);
+\draw[draw=ink,line width=.65pt,rounded corners=2.5pt] (a.south) -- (4,-4.65) -- node[tag,above] {Avaliação A} (7.4,-4.65);
+\draw[draw=ink,line width=.65pt,rounded corners=2.5pt] (b.south) -- (10.8,-4.65) -- node[tag,above] {Avaliação B} (7.4,-4.65);
+\draw[arrow] (7.4,-4.65) -- (judge.north);
+\draw[arrow] (instruction.east) -- (judge.west);
+\draw[arrow] (base.east) -- (14.05,-.55) -- (14.05,-6.05) -- (judge.east);
+\draw[arrow] (judge.south) -- (final.north);
+\end{tikzpicture}
+\end{document}

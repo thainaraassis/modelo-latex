@@ -1,0 +1,288 @@
+%!TeX root=../monografia.tex
+
+\chapter{A plataforma}
+\label{cap:plataforma}
+\label{sec:plat-divergencias}
+
+Uma plataforma foi desenvolvida como ferramenta para apoiar a avaliação do risco de viés em estudos clínicos com o auxílio de modelos de linguagem.
+Ela reúne as estratégias de avaliação propostas neste trabalho em uma interface que permite ao revisor examinar as sugestões dos modelos e registrar seus próprios julgamentos e justificativas.
+
+Neste capítulo, são apresentados os requisitos que orientaram o desenvolvimento da plataforma, sua arquitetura e suas principais funcionalidades.
+
+\section{Requisitos}
+\label{sec:plat-requisitos}
+
+Um dos principais requisitos identificados nas conversas com os médicos foi a facilidade de uso da plataforma, considerando que parte desses profissionais possui pouca familiaridade com tecnologia. 
+Em particular, foi solicitada uma forma simples de enviar os artigos. 
+Essa necessidade orientou o desenvolvimento de uma interface que permitisse o envio de arquivos PDF de maneira intuitiva.
+
+O desenvolvimento da plataforma também foi orientado pelo propósito de apoiar a avaliação humana do risco de viés, e não substituí-la. 
+As sugestões dos modelos auxiliam o revisor na identificação e na interpretação das evidências, enquanto a decisão final sobre cada domínio permanece sob sua responsabilidade.
+
+\paragraph{Requisitos funcionais.}
+\begin{itemize}[nosep]
+\item \textbf{Envio de artigos:} permitir o envio de vários arquivos PDF por arraste ou seleção, incluindo documentos digitalizados.
+\item \textbf{Extração:} extrair o texto e as imagens dos artigos, preservando suas informações de localização no PDF, e reaproveitar extrações de artigos já enviados.
+\item \textbf{Acompanhamento:} apresentar o andamento do processamento, informar eventuais falhas e permitir novas tentativas sem a necessidade de reenviar os artigos.
+\item \textbf{Julgamentos e evidências:} apresentar sugestões de julgamento, justificativas e evidências para os sete domínios da RoB~1. 
+Permitir a consulta às evidências no PDF e sinalizar citações não localizadas e domínios não avaliados.
+\item \textbf{Revisão humana:} permitir o registro e a edição dos julgamentos e das justificativas do revisor, incluindo o salvamento de rascunhos.
+Manter as decisões humanas separadas das sugestões dos modelos.
+
+\end{itemize}
+
+\paragraph{Requisitos não funcionais.}
+\begin{itemize}[nosep]
+\item \textbf{Usabilidade e acessibilidade:} oferecer uma interface em português e de fácil utilização.
+\item \textbf{Processamento em segundo plano:} permitir com que falhas em um artigo não interrompam o processamento dos demais.
+
+\end{itemize}
+
+\section{Arquitetura}
+\label{sec:plat-arquitetura}
+\usetikzlibrary{arrows.meta} 
+
+\subsection{Visão geral}
+
+A arquitetura da plataforma é organizada em três componentes principais, a interface web, o módulo de extração de artigos e o serviço de julgamento.
+
+A interface web permite a interação do revisor com a plataforma, desde o envio dos artigos até o registro de suas decisões. 
+O módulo de extração é responsável pelo processamento dos arquivos PDF, enquanto o serviço de julgamento coordena a execução das estratégias de avaliação pelos modelos de linguagem.
+
+O armazenamento dos artigos, das sugestões dos modelos e das decisões do revisor é realizado por meio de um banco de dados.
+
+A Figura~\ref{fig:plat-componentes} apresenta os componentes da arquitetura e as relações entre eles.
+
+\begin{figure}[htp]
+\centering
+\input{figuras/plataforma-componentes-simplificada.tex}
+\caption[Arquitetura da plataforma]{Arquitetura geral da plataforma.}
+\label{fig:plat-componentes}
+\end{figure}
+
+\subsection{Componentes da aplicação}
+
+\paragraph{Interface web.}
+No backend, responsável por receber as solicitações e executar as operações no servidor, utiliza-se o FastAPI, um framework Python que associa requisições HTTP às funções da aplicação. 
+Ele disponibiliza uma API (\emph{Application Programming Interface}) pela qual a interface envia as ações do revisor e consulta informações sobre as revisões, os artigos e os julgamentos.
+
+O frontend foi desenvolvido com React, uma biblioteca JavaScript que permite construir interfaces a partir de componentes reutilizáveis, como menus, formulários e painéis.
+O código é escrito em TypeScript, que acrescenta verificação estática de tipos ao JavaScript.
+A interface é estilizada com Tailwind CSS, enquanto o Vite prepara os arquivos para serem servidos pelo FastAPI.
+A comunicação com a API permite consultar os dados e acompanhar o andamento do processamento dos artigos sem recarregar a página.
+
+\FloatBarrier
+\paragraph{Extração de artigos.}
+O módulo de extração utiliza o MinerU \parencite{wang2024mineru} para extrair o texto, as tabelas e as imagens dos artigos em PDF.
+Os modelos recebem o conteúdo extraído em vez do arquivo original. 
+Essa abordagem facilita a verificação das citações, pois permite compará-las diretamente com o texto fornecido aos modelos, sem a necessidade de processar novamente o PDF a cada verificação.
+
+A escolha do MinerU foi baseada em uma avaliação comparativa de ferramentas de extração, considerando a qualidade do conteúdo extraído e o tempo de processamento. 
+As ferramentas comparadas, o procedimento de avaliação e os resultados são apresentados no Apêndice~\ref{ap:extracao}.
+
+A Figura~\ref{fig:plat-fluxo-extracao} apresenta o percurso do PDF até a disponibilização do conteúdo extraído.
+
+\begin{enumerate}
+  \item \textbf{PDF do artigo.} O arquivo enviado pelo revisor é utilizado como entrada do processamento.
+  \item \textbf{Validação e armazenamento.} A plataforma verifica se o arquivo pode ser aberto como PDF e se possui páginas. 
+  Após a validação, calcula-se o \emph{hash} SHA-256 do conteúdo de cada PDF, permitindo identificar PDFs idênticos. Os arquivos aceitos são armazenados e associados à revisão. 
+  \item \textbf{Verificação de uma extração anterior.} A partir do \emph{hash} do PDF, o sistema identifica o artigo e procura uma extração já produzida. 
+  Quando a encontra, reutiliza seus registros e arquivos, sem executar novamente o MinerU.  
+  \item \textbf{Extração com o MinerU.} O extrator recebe o artigo em PDF e as configurações de processamento. 
+  Como resultado, são gerados o texto e as tabelas em formato Markdown, as imagens extraídas e arquivos JSON com informações sobre a estrutura do documento e a localização dos blocos de conteúdo nas páginas.
+\item \textbf{Verificação dos arquivos produzidos.} A plataforma verifica a presença dos arquivos esperados e se a sequência de páginas registrada na saída corresponde à do PDF original.
+Quando há coordenadas de localização dos blocos de texto, confere se elas estão dentro dos limites da página.
+  \item \textbf{Registro.} Os arquivos e as informações produzidas são armazenadas e, ao final, a extração fica disponível para o julgamento. 
+\end{enumerate}
+
+Se uma etapa falha, o erro é registrado e o processamento dos demais artigos continua.
+O artigo permanece identificado na interface como ``Com problema'', sem nova tentativa automática.
+O revisor pode solicitar outra tentativa, que recoloca a tarefa na fila e utiliza o PDF já armazenado, 
+sem exigir novo envio.
+Não há um limite para essas tentativas manuais.
+
+\begin{figure}[htp]
+\centering
+\input{figuras/plataforma-extracao-reorganizada.tex}
+\caption[Fluxo de extração dos artigos]{Fluxo de extração dos artigos.}
+\label{fig:plat-fluxo-extracao}
+\end{figure}
+
+\paragraph{Julgamento.}
+\label{sec:plat-julgamento}
+O serviço de julgamento é responsável por preparar o conteúdo que será enviado aos modelos, coordenar a execução das estratégias de avaliação e verificar as respostas geradas pelos modelos. 
+A comunicação com os modelos de linguagem é realizada por meio da API do OpenRouter.
+
+A Figura~\ref{fig:plat-fluxo-julgamento} apresenta as etapas desse processamento. O funcionamento de cada estratégia de julgamento é descrito no Capítulo~\ref{cap:abordagens}.
+
+\begin{enumerate}
+  \item \textbf{Entradas.} O serviço recebe o conteúdo do artigo em Markdown, as imagens extraídas e as instruções para a avaliação do risco de viés, 
+  incluindo a especificação do formato esperado da resposta.
+  \item \textbf{Montagem do \emph{prompt}.} Esse conteúdo recebido é organizado nas mensagens que serão enviadas ao modelo. 
+  Os trechos de texto e as imagens recebem identificadores que permitem ao modelo indicar a origem das evidências citadas.
+  \item \textbf{Verificação do contexto.} Antes de cada chamada, o sistema estima a quantidade de tokens das mensagens e das imagens. 
+  Essa estimativa, somada à quantidade de tokens reservada para a resposta, não deve ultrapassar o limite de contexto do modelo. 
+  Caso esse limite seja excedido, a chamada é recusada para evitar que parte do conteúdo do artigo seja omitida durante a avaliação. 
+  \item \textbf{Julgamento pelo modelo.} A solicitação é enviada ao modelo configurado, respeitando os limites de execução estabelecidos. 
+  Para cada chamada, são registrados a resposta recebida ou o erro ocorrido. Se a falha persistir após as tentativas automáticas previstas para a estratégia, 
+  o revisor pode solicitar uma nova execução pela interface, reutilizando a extração disponível.
+  \item \textbf{Verificação da estrutura da resposta.} O sistema verifica se a resposta está no formato JSON e contém os campos esperados, como domínio, categoria de risco de viés, justificativa e evidências. 
+  Também verifica se os identificadores das imagens citadas correspondem aos fornecidos ao modelo. Caso a resposta seja inválida, seu tratamento depende da estratégia de julgamento utilizada.
+  \item \textbf{Verificação das citações.} É verificado se cada citação indicada pelo modelo está presente no artigo, desconsiderando diferenças de formatação. 
+  Quando encontra uma correspondência, busca identificar a página e a localização do trecho no PDF. 
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\input{figuras/plataforma-julgamento-reorganizado.tex}
+\caption[Fluxo de julgamento]{Fluxo de julgamento.}
+\label{fig:plat-fluxo-julgamento}
+\label{fig:julgamento-fluxo-comum}
+\end{figure}
+
+\begingroup
+\clubpenalty=10000
+Após a avaliação pelo modelo, os resultados são apresentados na interface web, permitindo ao revisor consultar os julgamentos sugeridos, suas justificativas e as evidências citadas. 
+Para facilitar a conferência das evidências, a interface permite visualizar a página do PDF. 
+Quando as coordenadas estão disponíveis, um retângulo destaca o bloco correspondente em uma imagem da página.
+Caso a localização não possa ser confirmada, o revisor é orientado a consultar o PDF manualmente. 
+Nessa mesma tela, o revisor pode realizar sua própria avaliação e registrar seus julgamentos e justificativas.
+\par\endgroup
+
+\paragraph{Persistência e execução de tarefas.}
+
+O banco de dados também armazena o estado das tarefas de extração e julgamento.
+Cada módulo possui sua própria fila de tarefas, atendidas na ordem em que foram registradas, seguindo a política FIFO (\emph{first-in, first-out}).
+
+Cada fila possui um consumidor responsável por executar uma tarefa por vez e registrar sua conclusão ou falha.
+Os consumidores são coordenados pelo \texttt{asyncio}, biblioteca padrão do Python que permite à aplicação atender outras solicitações enquanto aguarda a conclusão da extração
+de um artigo ou a resposta de um modelo.
+
+\subsection{Modelo de dados}
+
+A Figura~\ref{fig:plat-dados} apresenta as principais entidades do modelo de dados e suas relações.
+
+\begin{figure}[H]
+\centering
+\input{figuras/plataforma-dados-conceitual.tex}
+\caption[Modelo conceitual de dados]{Modelo conceitual de dados, com atributos selecionados e as principais associações.}
+\label{fig:plat-dados}
+\end{figure}
+
+Um mesmo artigo pode fazer parte de diferentes revisões sistemáticas.
+Os dados do artigo e de sua extração são armazenados independentemente da revisão, permitindo reutilizar o conteúdo extraído. Cada julgamento está associado à extração utilizada na análise dos domínios.
+As decisões humanas, por sua vez, estão associadas à revisão e ao artigo, podendo concordar ou não com o julgamento do modelo. 
+
+Além disso, a plataforma utiliza o SQLite, um sistema de gerenciamento de banco de dados que funciona sem exigir um servidor separado. 
+A escolha considerou o uso previsto por uma equipe pequena e a simplicidade de instalação.
+
+A implementação conta com testes automatizados que verificam o processamento dos artigos, a validação das respostas dos modelos e o registro das decisões humanas.
+
+\section{Interface de uso}
+\label{sec:plat-interface}
+
+As telas organizam o trabalho em torno de uma revisão, que reúne os artigos e os julgamentos registrados pelo revisor.
+A Figura~\ref{fig:plat-telas} apresenta as telas da interface, descritas a seguir na ordem do fluxo de uso.
+
+\paragraph{Revisões.}
+A tela da Figura~\ref{fig:plat-telas}(a) reúne as revisões cadastradas e informa quantos artigos cada uma contém e quantos já foram revisados.
+O revisor pode abrir uma revisão existente ou iniciar outra, mantendo separados seus artigos e julgamentos.
+
+\paragraph{Nova revisão.}
+O formulário da Figura~\ref{fig:plat-telas}(b) solicita um nome e permite informar o desfecho avaliado.
+O desfecho é opcional e pode ser definido posteriormente na página inicial da revisão.
+
+\paragraph{Início.}
+A página inicial, apresentada na Figura~\ref{fig:plat-telas}(c), resume o andamento da revisão por meio de uma barra e de contagens por situação.
+Também apresenta o desfecho escolhido e um atalho para continuar a avaliação dos artigos.
+
+\paragraph{Enviar artigos.}
+A área de envio da Figura~\ref{fig:plat-telas}(d) permite arrastar PDFs para a página ou selecioná-los no computador.
+Os arquivos enviados passam a integrar a revisão aberta.
+
+\paragraph{Artigos.}
+A lista da Figura~\ref{fig:plat-telas}(e) permite buscar arquivos pelo nome e filtrar sua situação.
+As mensagens distinguem a espera na fila, a leitura do PDF, o julgamento pelo modelo e os artigos disponíveis para avaliação humana ou já revisados.
+O andamento é atualizado automaticamente, e os arquivos com problema oferecem uma opção de nova tentativa.
+
+\paragraph{Avaliar.}
+A tela da Figura~\ref{fig:plat-telas}(f) organiza os artigos disponíveis para avaliação e indica quantos dos sete domínios já receberam uma decisão humana.
+Os artigos ainda não concluídos aparecem antes dos revisados, com um atalho para retomar o trabalho.
+
+\paragraph{Avaliação por domínio.}
+A Figura~\ref{fig:plat-telas}(g) mostra a página do PDF ao lado do painel de avaliação e a navegação entre os sete domínios.
+O painel apresenta as citações antes da sugestão e da justificativa do modelo.
+O revisor seleciona uma categoria de risco e registra sua justificativa para confirmar a decisão.
+Os símbolos $+$, $-$ e $?$ representam baixo risco, alto risco e risco incerto, respectivamente.
+O contorno tracejado identifica uma sugestão do modelo, enquanto o preenchimento indica uma decisão humana registrada.
+
+\paragraph{Resumo do artigo.}
+A tela da Figura~\ref{fig:plat-telas}(h) permite comparar, por domínio, as decisões humanas com as sugestões do modelo e suas justificativas.
+A indicação de progresso mostra quantos domínios foram decididos, e a opção de alterar retorna ao domínio correspondente.
+
+\paragraph{Resultados.}
+A Figura~\ref{fig:plat-telas}(i) reúne os julgamentos humanos dos artigos com os sete domínios concluídos.
+A opção de baixar a planilha exporta um arquivo CSV com os julgamentos e as justificativas do modelo e do revisor, as citações do modelo e a indicação de concordância entre as categorias.
+
+\begin{figure}[!htbp]
+\centering
+{\small\textbf{(a) Revisões}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-revisoes.jpg}
+\par\vspace{4pt}
+{\small\textbf{(b) Nova revisão}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-nova-revisao.jpg}
+\caption[Telas da interface de uso]{Telas da interface de uso.}
+\label{fig:plat-telas}
+\end{figure}
+
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+{\small\textbf{(c) Início}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-inicio.jpg}
+\par\vspace{4pt}
+{\small\textbf{(d) Enviar artigos}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-envio.jpg}
+\par\vspace{4pt}
+{\small\textbf{(e) Artigos}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-artigos.jpg}
+\caption[]{Telas da interface de uso.}
+\end{figure}
+
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+{\small\textbf{(f) Avaliar}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-fila-avaliacao.jpg}
+\par\vspace{4pt}
+{\small\textbf{(g) Avaliação por domínio}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-avaliacao.jpg}
+\par\vspace{4pt}
+{\small\textbf{(h) Resumo do artigo}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-resumo.jpg}
+\caption[]{Telas da interface de uso.}
+\end{figure}
+
+\clearpage
+\begingroup
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+{\small\textbf{(i) Resultados}\par}
+\vspace{2pt}
+\includegraphics[width=.88\linewidth]{figuras/plataforma-interface-atual-resultados-dois-artigos.jpg}
+\caption[]{Telas da interface de uso.}
+\end{figure}
+\clearpage
+\endgroup

@@ -1,0 +1,48 @@
+\begingroup
+\newfontfamily\platjudgefont{Libertinus Sans}
+\definecolor{caixa}{HTML}{EDF3F9}
+\definecolor{borda}{HTML}{315D83}
+\definecolor{moldura}{HTML}{A2A9B4}
+\definecolor{numerofundo}{HTML}{F2F3F5}
+\definecolor{numeroborda}{HTML}{D8DDE3}
+\definecolor{seta}{HTML}{454B53}
+\definecolor{azul}{HTML}{315D83}
+\definecolor{roxo}{HTML}{315D83}
+\definecolor{ouro}{HTML}{315D83}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ caixa/.style={draw=borda,fill=caixa,line width=.65pt,rounded corners=2pt,
+ align=center,text width=3.45cm,minimum height=1.35cm,inner sep=5pt,font=\platjudgefont\fontsize{9}{11}\selectfont},
+ numero/.style={circle,draw=numeroborda,fill=numerofundo,line width=.6pt,minimum size=.53cm,inner sep=0pt,font=\platjudgefont\fontsize{9}{11}\selectfont},
+ seta/.style={-{Stealth[length=1.7mm]},draw=seta,line width=.65pt},
+ fio/.style={draw=seta,line width=.65pt},
+ nota/.style={font=\platjudgefont\fontsize{8}{9.5}\selectfont,align=center,inner sep=2pt,text=seta}
+]
+
+\draw[draw=moldura,line width=.85pt,rounded corners=3pt] (2.4,-5.65) rectangle (17,2);
+\node[font=\platjudgefont\fontsize{10}{12}\selectfont\bfseries] at (9.7,1.55) {Fluxo de julgamento};
+\node[caixa,draw=azul,fill=white,text width=2.5cm] (texto) at (0,0) {Texto do artigo\\em Markdown};
+\node[caixa,draw=azul,fill=white,text width=2.5cm] (imagens) at (0,-2.15) {Imagens do artigo};
+\node[caixa,draw=azul,fill=white,text width=2.5cm] (instrucoes) at (0,-4.3) {Instruções};
+\node[numero] at (0,1.05) {1};
+\node[caixa] (montagem) at (4.7,0) {\textbf{Montagem do prompt}};
+\node[numero] at (4.7,1.05) {2};
+\node[caixa] (contexto) at (9.7,0) {\textbf{Verificação do\\contexto}};
+\node[numero] at (9.7,1.05) {3};
+\draw[fio] (texto.east) -- (1.95,0) -- (1.95,-4.3) -- (instrucoes.east);
+\draw[fio] (imagens.east) -- (1.95,-2.15);
+\draw[seta] (1.95,0) -- (montagem.west);
+\draw[seta] (montagem.east) -- (contexto.west);
+\node[circle,draw=roxo,fill=roxo,text=white,line width=.7pt,minimum size=2.5cm,
+ align=center,font=\platjudgefont\fontsize{9}{11}\selectfont] (modelo) at (14.7,0) {\textbf{Modelo}\\Julgamento};
+\node[numero] at (16.3,0) {4};
+\draw[seta] (contexto.east) -- node[nota,below] {Cabe no\\contexto} (modelo.west);
+\node[caixa] (estrutura) at (9.7,-4.3) {\textbf{Verificação da\\estrutura}\\da resposta};
+\node[numero] at (9.7,-5.3) {5};
+\node[caixa] (citacoes) at (14.7,-4.3) {\textbf{Verificação das\\citações}};
+\node[numero] at (14.7,-5.3) {6};
+\draw[seta] (modelo.south) -- (14.7,-2.4) -- node[nota,above] {Resposta estruturada em JSON} (9.7,-2.4) -- (estrutura.north);
+\draw[seta] (estrutura.east) -- (citacoes.west);
+\end{tikzpicture}%
+}
+\endgroup

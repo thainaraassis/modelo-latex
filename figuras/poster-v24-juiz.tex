@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1.1cm,every node/.style={font=\rotulofigura,inner sep=0pt}]
+\path[use as bounding box] (0,.9) rectangle (25,4.55);
+\node[anchor=west,text width=13cm,align=left,font=\rotulofigura\bfseries] at (0,4.0) {Situação inicial dos\\avaliadores A e B};
+\node[anchor=west,text width=11cm,align=left,font=\rotulofigura\bfseries] at (14,4.0) {Juiz concorda\\com a referência (\%)};
+\foreach \y/\situacaoJuiz/\v/\pct in {
+2.9/{Os dois concordam com a referência}/99.2378/{99,2\%},
+2.1/{Apenas um concorda com a referência}/52.4096/{52,4\%},
+1.3/{Os dois divergem da referência}/1.1416/{1,1\%}} {
+ \node[anchor=west,text width=13cm,align=left] at (0,\y) {\situacaoJuiz};
+ \fill[IMEtitlebg!12] (14,\y-.24) rectangle (22.8,\y+.24);
+ \pgfmathsetmacro{\endbar}{14+8.8*\v/100}
+ \ifdim\v pt>0pt\fill[IMEtitlebg] (14,\y-.24) rectangle (\endbar,\y+.24);\fi
+ \node[anchor=east] at (25,\y) {\pct};
+}
+\end{tikzpicture}

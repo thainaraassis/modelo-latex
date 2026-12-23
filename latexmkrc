@@ -1,4 +1,4 @@
-@default_files = ('tese');
+@default_files = ('monografia');
 
 # TeXLive até 2024 produz PDFs identificados como versão 1.5. Ao incorporar
 # arquivos PDF de imagem com versões mais novas, isso faz LaTeX gerar um
@@ -42,7 +42,7 @@ $pre_tex_code = '\RequirePackage[1.7]{bxpdfver}';
 #$makeindex = 'texindy -M lang/latin/utf8.xdy -M hyperxindy.xdy %O -o %D %S 2>&1 | tee';
 $makeindex = 'makeindex -s mkidxhead.ist -l -c %O -o %D %S';
 
-$pdf_mode = 1;
+$pdf_mode = 4; # LuaLaTeX (imelooks usa libertinus/fontspec). O modelo original traz 1 (pdflatex) e delega ao Makefile via LATEX=lualatex.
 $postscript_mode = $dvi_mode = 0;
 
 $silent = 1; # This adds "-interaction batchmode"

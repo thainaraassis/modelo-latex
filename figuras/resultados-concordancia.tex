@@ -1,0 +1,276 @@
+\begingroup
+\newfontfamily\resfont{Libertinus Sans}
+\definecolor{resP}{HTML}{477BAA}
+\definecolor{resS}{HTML}{8170A5}
+\definecolor{resM}{HTML}{438C7B}
+\pgfplotsset{resmodelo/.style={
+ scale only axis,width=3.15cm,xmin=0,ymin=.45,ymax=3.55,
+ ytick={1,2,3},yticklabels={M,S,P},
+ axis x line*=bottom,axis y line*=left,
+ tick align=outside,tick style={black!40},axis line style={black!40},
+ y axis line style={draw=none},ytick style={draw=none},
+ xmajorgrids,grid style={black!10},
+ tick label style={font=\resfont\scriptsize},
+ title style={font=\resfont\small},
+ /pgf/number format/use comma,clip=false}}
+\begin{tikzpicture}
+\node[anchor=west,font=\resfont\small\bfseries] at (0.0cm,15.25cm) {Gemini 2.5 Flash};
+\begin{axis}[resmodelo,at={(0.0cm,12.0cm)},anchor=south west,height=2.1cm,xmax=100,xtick={0,50,100},title={Acurácia (\%)}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(64.523809523810,3)};
+\draw[black!80,line width=0.55pt] (axis cs:57.142857142857,3) -- (axis cs:71.428571428571,3);
+\draw[black!80,line width=0.55pt] (axis cs:57.142857142857,2.91) -- (axis cs:57.142857142857,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:71.428571428571,2.91) -- (axis cs:71.428571428571,3.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,3) {64,5\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(59.761904761905,2)};
+\draw[black!80,line width=0.55pt] (axis cs:53.809523809524,2) -- (axis cs:65.714285714286,2);
+\draw[black!80,line width=0.55pt] (axis cs:53.809523809524,1.91) -- (axis cs:53.809523809524,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:65.714285714286,1.91) -- (axis cs:65.714285714286,2.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,2) {59,8\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(63.809523809524,1)};
+\draw[black!80,line width=0.55pt] (axis cs:56.190476190476,1) -- (axis cs:71.190476190476,1);
+\draw[black!80,line width=0.55pt] (axis cs:56.190476190476,0.91) -- (axis cs:56.190476190476,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:71.190476190476,0.91) -- (axis cs:71.190476190476,1.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,1) {63,8\%};
+\end{axis}
+\begin{axis}[resmodelo,at={(0.0cm,9.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={Kappa médio}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.416146990818,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.294857868990,3) -- (axis cs:0.526356669654,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.294857868990,2.91) -- (axis cs:0.294857868990,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.526356669654,2.91) -- (axis cs:0.526356669654,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,416};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.339146532760,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.232967043445,2) -- (axis cs:0.439685069988,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.232967043445,1.91) -- (axis cs:0.232967043445,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.439685069988,1.91) -- (axis cs:0.439685069988,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,339};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.400792198175,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.276470435669,1) -- (axis cs:0.521122965419,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.276470435669,0.91) -- (axis cs:0.276470435669,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.521122965419,0.91) -- (axis cs:0.521122965419,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,401};
+\end{axis}
+\begin{axis}[resmodelo,at={(0.0cm,6.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: baixo risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.758561643836,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.682161733615,3) -- (axis cs:0.821342451736,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.682161733615,2.91) -- (axis cs:0.682161733615,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.821342451736,2.91) -- (axis cs:0.821342451736,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,759};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.721852576647,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.641766641844,2) -- (axis cs:0.786045888567,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.641766641844,1.91) -- (axis cs:0.641766641844,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.786045888567,1.91) -- (axis cs:0.786045888567,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,722};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.743807603687,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.658864022469,1) -- (axis cs:0.815849016798,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.658864022469,0.91) -- (axis cs:0.658864022469,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.815849016798,0.91) -- (axis cs:0.815849016798,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,744};
+\end{axis}
+\begin{axis}[resmodelo,at={(0.0cm,3.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: risco incerto}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.530660052363,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.413738796720,3) -- (axis cs:0.630914093047,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.413738796720,2.91) -- (axis cs:0.413738796720,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.630914093047,2.91) -- (axis cs:0.630914093047,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,531};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.522655007949,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.417032399547,2) -- (axis cs:0.612988796118,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.417032399547,1.91) -- (axis cs:0.417032399547,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.612988796118,1.91) -- (axis cs:0.612988796118,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,523};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.563685152057,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.450618458974,1) -- (axis cs:0.661736893001,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.450618458974,0.91) -- (axis cs:0.450618458974,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.661736893001,0.91) -- (axis cs:0.661736893001,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,564};
+\end{axis}
+\begin{axis}[resmodelo,at={(0.0cm,0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: alto risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.500000000000,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.300768882858,3) -- (axis cs:0.658962689519,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.300768882858,2.91) -- (axis cs:0.300768882858,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.658962689519,2.91) -- (axis cs:0.658962689519,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,500};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.345161290323,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.171828532417,2) -- (axis cs:0.501128247515,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.171828532417,1.91) -- (axis cs:0.171828532417,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.501128247515,1.91) -- (axis cs:0.501128247515,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,345};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.440605193212,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.262286850217,1) -- (axis cs:0.597415410353,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.262286850217,0.91) -- (axis cs:0.262286850217,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.597415410353,0.91) -- (axis cs:0.597415410353,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,441};
+\end{axis}
+\node[anchor=west,font=\resfont\small\bfseries] at (5.0cm,15.25cm) {GPT-5.6 Luna};
+\begin{axis}[resmodelo,at={(5.0cm,12.0cm)},anchor=south west,height=2.1cm,xmax=100,xtick={0,50,100},title={Acurácia (\%)}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(55.000000000000,3)};
+\draw[black!80,line width=0.55pt] (axis cs:48.095238095238,3) -- (axis cs:62.142857142857,3);
+\draw[black!80,line width=0.55pt] (axis cs:48.095238095238,2.91) -- (axis cs:48.095238095238,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:62.142857142857,2.91) -- (axis cs:62.142857142857,3.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,3) {55,0\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(54.285714285714,2)};
+\draw[black!80,line width=0.55pt] (axis cs:46.904761904762,2) -- (axis cs:61.904761904762,2);
+\draw[black!80,line width=0.55pt] (axis cs:46.904761904762,1.91) -- (axis cs:46.904761904762,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:61.904761904762,1.91) -- (axis cs:61.904761904762,2.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,2) {54,3\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(50.952380952381,1)};
+\draw[black!80,line width=0.55pt] (axis cs:44.047619047619,1) -- (axis cs:57.857142857143,1);
+\draw[black!80,line width=0.55pt] (axis cs:44.047619047619,0.91) -- (axis cs:44.047619047619,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:57.857142857143,0.91) -- (axis cs:57.857142857143,1.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,1) {51,0\%};
+\end{axis}
+\begin{axis}[resmodelo,at={(5.0cm,9.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={Kappa médio}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.292705666854,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.188056986176,3) -- (axis cs:0.395879835262,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.188056986176,2.91) -- (axis cs:0.188056986176,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.395879835262,2.91) -- (axis cs:0.395879835262,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,293};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.296509519951,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.203378160660,2) -- (axis cs:0.394281269816,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.203378160660,1.91) -- (axis cs:0.203378160660,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.394281269816,1.91) -- (axis cs:0.394281269816,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,297};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.243524717371,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.148767435331,1) -- (axis cs:0.338078534904,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.148767435331,0.91) -- (axis cs:0.148767435331,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.338078534904,0.91) -- (axis cs:0.338078534904,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,244};
+\end{axis}
+\begin{axis}[resmodelo,at={(5.0cm,6.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: baixo risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.597143257247,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.500502087946,3) -- (axis cs:0.688512632672,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.500502087946,2.91) -- (axis cs:0.500502087946,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.688512632672,2.91) -- (axis cs:0.688512632672,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,597};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.572231139647,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.462725492349,2) -- (axis cs:0.679021779060,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.462725492349,1.91) -- (axis cs:0.462725492349,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.679021779060,1.91) -- (axis cs:0.679021779060,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,572};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.535106653123,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.434224187296,1) -- (axis cs:0.627684762946,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.434224187296,0.91) -- (axis cs:0.434224187296,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.627684762946,0.91) -- (axis cs:0.627684762946,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,535};
+\end{axis}
+\begin{axis}[resmodelo,at={(5.0cm,3.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: risco incerto}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.531135760037,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.434523727395,3) -- (axis cs:0.613752384929,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.434523727395,2.91) -- (axis cs:0.434523727395,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.613752384929,2.91) -- (axis cs:0.613752384929,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,531};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.539036158586,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.445446798806,2) -- (axis cs:0.622366507416,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.445446798806,1.91) -- (axis cs:0.445446798806,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.622366507416,1.91) -- (axis cs:0.622366507416,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,539};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.500065078745,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.399979236022,1) -- (axis cs:0.587698831532,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.399979236022,0.91) -- (axis cs:0.399979236022,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.587698831532,0.91) -- (axis cs:0.587698831532,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,500};
+\end{axis}
+\begin{axis}[resmodelo,at={(5.0cm,0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: alto risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.442222222222,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.225736287758,3) -- (axis cs:0.610577074948,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.225736287758,2.91) -- (axis cs:0.225736287758,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.610577074948,2.91) -- (axis cs:0.610577074948,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,442};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.458585858586,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.247403178663,2) -- (axis cs:0.613252726411,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.247403178663,1.91) -- (axis cs:0.247403178663,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.613252726411,1.91) -- (axis cs:0.613252726411,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,459};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.451433857539,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.245809444179,1) -- (axis cs:0.602685320084,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.245809444179,0.91) -- (axis cs:0.245809444179,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.602685320084,0.91) -- (axis cs:0.602685320084,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,451};
+\end{axis}
+\node[anchor=west,font=\resfont\small\bfseries] at (10.0cm,15.25cm) {GLM-5.3-Flash};
+\begin{axis}[resmodelo,at={(10.0cm,12.0cm)},anchor=south west,height=2.1cm,xmax=100,xtick={0,50,100},title={Acurácia (\%)}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(63.095238095238,3)};
+\draw[black!80,line width=0.55pt] (axis cs:57.857142857143,3) -- (axis cs:68.333333333333,3);
+\draw[black!80,line width=0.55pt] (axis cs:57.857142857143,2.91) -- (axis cs:57.857142857143,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:68.333333333333,2.91) -- (axis cs:68.333333333333,3.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,3) {63,1\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(64.761904761905,2)};
+\draw[black!80,line width=0.55pt] (axis cs:58.809523809524,2) -- (axis cs:70.714285714286,2);
+\draw[black!80,line width=0.55pt] (axis cs:58.809523809524,1.91) -- (axis cs:58.809523809524,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:70.714285714286,1.91) -- (axis cs:70.714285714286,2.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,2) {64,8\%};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(62.142857142857,1)};
+\draw[black!80,line width=0.55pt] (axis cs:56.190476190476,1) -- (axis cs:68.333333333333,1);
+\draw[black!80,line width=0.55pt] (axis cs:56.190476190476,0.91) -- (axis cs:56.190476190476,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:68.333333333333,0.91) -- (axis cs:68.333333333333,1.09);
+\node[anchor=west,font=\resfont\scriptsize,align=left,inner sep=0pt] at (axis cs:103,1) {62,1\%};
+\end{axis}
+\begin{axis}[resmodelo,at={(10.0cm,9.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={Kappa médio}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.411946708553,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.323501098072,3) -- (axis cs:0.492054601972,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.323501098072,2.91) -- (axis cs:0.323501098072,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.492054601972,2.91) -- (axis cs:0.492054601972,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,412};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.412712611171,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.324590140517,2) -- (axis cs:0.497205542220,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.324590140517,1.91) -- (axis cs:0.324590140517,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.497205542220,1.91) -- (axis cs:0.497205542220,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,413};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.382552243141,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.291194857901,1) -- (axis cs:0.471441122802,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.291194857901,0.91) -- (axis cs:0.291194857901,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.471441122802,0.91) -- (axis cs:0.471441122802,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,383};
+\end{axis}
+\begin{axis}[resmodelo,at={(10.0cm,6.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: baixo risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.698764292673,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.626935420017,3) -- (axis cs:0.761758511449,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.626935420017,2.91) -- (axis cs:0.626935420017,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.761758511449,2.91) -- (axis cs:0.761758511449,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,699};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.756082289803,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.685774480193,2) -- (axis cs:0.817966490526,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.685774480193,1.91) -- (axis cs:0.685774480193,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.817966490526,1.91) -- (axis cs:0.817966490526,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,756};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.712149758454,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.638232213533,1) -- (axis cs:0.781557104914,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.638232213533,0.91) -- (axis cs:0.638232213533,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.781557104914,0.91) -- (axis cs:0.781557104914,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,712};
+\end{axis}
+\begin{axis}[resmodelo,at={(10.0cm,3.0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: risco incerto}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.585780017528,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.492435909575,3) -- (axis cs:0.660692770192,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.492435909575,2.91) -- (axis cs:0.492435909575,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.660692770192,2.91) -- (axis cs:0.660692770192,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,586};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.597167755991,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.501416361988,2) -- (axis cs:0.677957883613,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.501416361988,1.91) -- (axis cs:0.501416361988,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.677957883613,1.91) -- (axis cs:0.677957883613,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,597};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.582537044731,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.479801479820,1) -- (axis cs:0.668495731395,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.479801479820,0.91) -- (axis cs:0.479801479820,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.668495731395,0.91) -- (axis cs:0.668495731395,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,583};
+\end{axis}
+\begin{axis}[resmodelo,at={(10.0cm,0cm)},anchor=south west,height=1.65cm,xmax=1,xtick={0,0.5,1},title={F1: alto risco}]
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resP,draw=none,forget plot] coordinates {(0.526964560863,3)};
+\draw[black!80,line width=0.55pt] (axis cs:0.354248366013,3) -- (axis cs:0.667906550189,3);
+\draw[black!80,line width=0.55pt] (axis cs:0.354248366013,2.91) -- (axis cs:0.354248366013,3.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.667906550189,2.91) -- (axis cs:0.667906550189,3.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,3) {0,527};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resS,draw=none,forget plot] coordinates {(0.305094130676,2)};
+\draw[black!80,line width=0.55pt] (axis cs:0.146825396825,2) -- (axis cs:0.437630900779,2);
+\draw[black!80,line width=0.55pt] (axis cs:0.146825396825,1.91) -- (axis cs:0.146825396825,2.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.437630900779,1.91) -- (axis cs:0.437630900779,2.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,2) {0,305};
+\addplot+[xbar,mark=none,bar width=6pt,bar shift=0pt,fill=resM,draw=none,forget plot] coordinates {(0.365402405180,1)};
+\draw[black!80,line width=0.55pt] (axis cs:0.203202519380,1) -- (axis cs:0.500000000000,1);
+\draw[black!80,line width=0.55pt] (axis cs:0.203202519380,0.91) -- (axis cs:0.203202519380,1.09);
+\draw[black!80,line width=0.55pt] (axis cs:0.500000000000,0.91) -- (axis cs:0.500000000000,1.09);
+\node[anchor=west,font=\resfont\scriptsize,inner sep=0pt] at (axis cs:1.03,1) {0,365};
+\end{axis}
+\end{tikzpicture}
+\endgroup

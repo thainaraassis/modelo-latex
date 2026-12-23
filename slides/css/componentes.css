@@ -1,0 +1,560 @@
+/* Componentes dos slides de conteúdo. Medidas em px num canvas de 1920×1080. */
+
+.icones{position:absolute;width:0;height:0}
+.texto.intro{margin-top:22px;max-width:1500px}
+
+/* ---------- dez passos em quatro fases ---------- */
+.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:54px;margin-top:44px}
+.fase{position:relative}
+.fase:not(:last-child)::after{content:"";position:absolute;right:-37px;top:9px;width:20px;height:20px;
+  border-top:5px solid var(--petroleo);border-right:5px solid var(--petroleo);transform:rotate(45deg)}
+.fase-nome{font-family:Poppins,sans-serif;font-weight:600;font-size:24px;line-height:36px;letter-spacing:2.7px;
+  text-transform:uppercase;color:var(--petroleo);border-bottom:5px solid var(--petroleo);padding-bottom:10px;margin-bottom:17px}
+.passo{display:flex;align-items:center;gap:15px;border-radius:12px;padding:12px 17px;margin-bottom:13px;
+  font-size:26px;line-height:31px;color:var(--titulo);min-height:118px}
+.passo .n{font-family:Poppins,sans-serif;font-weight:600;font-size:24px;color:var(--petroleo);flex:none;width:30px}
+.passo svg{width:42px;height:42px;flex:none;fill:none;stroke:var(--petroleo);stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.fase:nth-child(1) .passo{background:var(--fase1)}
+.fase:nth-child(2) .passo{background:var(--fase2)}
+.fase:nth-child(3) .passo{background:var(--fase3)}
+.fase:nth-child(4) .passo{background:var(--fase4)}
+
+/* versão reduzida, com uma fase acesa */
+.fases.reduzido{margin-top:0}
+.fases.reduzido .passo{min-height:78px;font-size:24px;line-height:29px;padding:10px 17px;margin-bottom:10px}
+.fases.reduzido .passo svg{display:none}
+.fases.reduzido .fase:not(.acesa) .passo{background:#F3F5F6;color:#9C9898}
+.fases.reduzido .fase:not(.acesa) .passo .n{color:#9C9898}
+.fases.reduzido .fase:not(.acesa) .fase-nome{color:#9C9898;border-color:var(--linha)}
+.fases.reduzido .fase::after{border-color:var(--prata)}
+.fases.reduzido .fase.acesa .passo{background:var(--petroleo);color:#fff;font-weight:600}
+.fases.reduzido .fase.acesa .passo .n{color:#fff}
+.aqui{position:relative;margin-top:22px;text-align:center;font-family:Poppins,sans-serif;font-weight:600;
+  font-size:24px;line-height:32px;color:var(--petroleo)}
+.aqui::before{content:"";position:absolute;left:50%;top:-16px;margin-left:-11px;border:11px solid transparent;
+  border-top:0;border-bottom:13px solid var(--petroleo)}
+
+/* ---------- RoB 1 ---------- */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:62px}
+.subrotulo{font-family:Poppins,sans-serif;font-weight:600;font-size:24px;line-height:32px;letter-spacing:2.4px;
+  text-transform:uppercase;color:var(--petroleo);margin-bottom:16px}
+.dominio{display:flex;align-items:center;gap:16px;height:58px;margin-bottom:9px;font-size:27px;color:var(--titulo);
+  background:var(--fase1);border-radius:10px}
+.dominio .d{flex:none;width:76px;height:58px;border-radius:10px;background:var(--petroleo);color:#fff;
+  font-family:Poppins,sans-serif;font-weight:600;font-size:24px;display:flex;align-items:center;justify-content:center}
+.categoria{display:flex;align-items:center;gap:24px;margin-bottom:22px}
+.categoria .simbolo{flex:none;width:68px;height:68px;border-radius:50%;color:#fff;font-weight:700;font-size:44px;
+  line-height:1;display:flex;align-items:center;justify-content:center}
+.categoria .simbolo.baixo{background:var(--petroleo)}
+.categoria .simbolo.alto{background:var(--navy)}
+.categoria .simbolo.incerto{background:var(--prata)}
+.categoria .desc{font-size:27px;line-height:36px;color:var(--texto)}
+.categoria .desc b{display:block;font-weight:700;font-size:30px;color:var(--titulo)}
+.destaque{border-left:6px solid var(--petroleo);padding:6px 0 6px 26px;font-size:28px;line-height:40px;color:var(--titulo)}
+.destaque b{color:var(--petroleo)}
+
+/* ---------- números grandes ---------- */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;margin-top:110px}
+.numero-grande{border-top:6px solid var(--petroleo);padding-top:30px}
+.numero-grande .valor{font-weight:700;font-size:100px;line-height:1;color:var(--petroleo);white-space:nowrap}
+.numero-grande .valor small{font-size:42px;font-weight:600}
+.numero-grande .oque{margin-top:24px;font-size:30px;line-height:42px;color:var(--titulo)}
+.numero-grande .nota{margin-top:18px;font-size:22px;line-height:31px}
+.fontes{position:absolute;left:115px;right:115px;bottom:112px}
+
+/* ---------- contribuições ---------- */
+.contribuicoes{display:grid;grid-template-columns:1fr 1fr;gap:54px;margin:50px 0 60px}
+.contribuicao{display:flex;gap:26px;align-items:flex-start}
+.contribuicao .n{flex:none;width:66px;height:66px;border-radius:50%;background:var(--petroleo);color:#fff;
+  font-family:Poppins,sans-serif;font-weight:600;font-size:32px;display:flex;align-items:center;justify-content:center}
+.contribuicao .t{font-size:28px;line-height:39px;color:var(--texto)}
+.contribuicao .t b{display:block;font-weight:700;font-size:34px;line-height:44px;color:var(--titulo);margin-bottom:4px}
+
+/* ---------- arquitetura ---------- */
+.arquitetura{display:block;margin-top:34px}
+.arquitetura text{font-family:Montserrat,sans-serif;font-size:28px;font-weight:600;fill:var(--titulo)}
+.arquitetura .cx{fill:#fff;stroke:var(--petroleo);stroke-width:3}
+.arquitetura .grupo{fill:var(--fase1);stroke:var(--fase3);stroke-width:3}
+.arquitetura .grupo-nome{font-family:Poppins,sans-serif;font-size:24px;letter-spacing:2.4px;fill:var(--petroleo);text-transform:uppercase}
+.arquitetura .sub{font-size:24px;font-weight:400;fill:var(--texto)}
+.arquitetura .seta{fill:none;stroke:var(--petroleo);stroke-width:4}
+.arquitetura .ic{fill:none;stroke:var(--petroleo);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.mini-arquitetura{position:absolute;right:115px;top:84px;width:330px;height:150px}
+.mini-arquitetura rect,.mini-arquitetura path.cil{fill:#fff;stroke:var(--prata);stroke-width:2.5}
+.mini-arquitetura .lig{fill:none;stroke:var(--prata);stroke-width:2.5}
+.mini-arquitetura[data-aceso="interface"] .m-interface,
+.mini-arquitetura[data-aceso="extracao"] .m-extracao,
+.mini-arquitetura[data-aceso="julgamento"] .m-julgamento{fill:var(--petroleo);stroke:var(--petroleo)}
+
+/* ---------- fluxo de etapas ---------- */
+.fluxo{display:flex;align-items:stretch;gap:64px;margin-top:96px}
+.etapa{position:relative;flex:1;border:3px solid var(--petroleo);border-radius:14px;background:#fff;padding:30px 28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-size:30px;line-height:38px;font-weight:600;color:var(--titulo);min-height:280px}
+.etapa:not(:first-child)::before{content:"";position:absolute;left:-52px;top:50%;margin-top:-12px;width:22px;height:22px;
+  border-top:5px solid var(--petroleo);border-right:5px solid var(--petroleo);transform:rotate(45deg)}
+.etapa svg{width:62px;height:62px;margin-bottom:16px;fill:none;stroke:var(--petroleo);stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.etapa small{display:block;margin-top:8px;font-size:24px;line-height:32px;font-weight:400;color:var(--texto)}
+.etapa.foco{background:var(--petroleo);color:#fff}
+.etapa.foco svg{stroke:#fff}
+.etapa.foco small{color:#D8E9EC}
+.etapa .itens{align-self:stretch;text-align:left;font-weight:400;font-size:27px;line-height:36px}
+.etapa .itens div{display:flex;align-items:center;gap:16px;padding:7px 0}
+.etapa .itens svg{width:40px;height:40px;margin:0;flex:none}
+.abaixo{margin-top:70px;max-width:1560px}
+
+/* ---------- captura com marcações ---------- */
+.tela{display:grid;grid-template-columns:760px 716px;gap:70px;margin-top:38px;justify-content:space-between}
+.recorte{position:relative;border:2px solid var(--linha);border-radius:10px;background-image:url(../img/tela-avaliacao.jpg);background-repeat:no-repeat}
+.recorte.pdf{width:760px;height:226px;background-size:1800px 900px;background-position:-300px -472px}
+.recorte.painel{width:716px;height:672px;background-size:1890px 945px;background-position:-1150px -233px}
+.marcacao{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-family:Poppins,sans-serif;
+  font-weight:600;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}
+.recorte .marcacao{position:absolute;margin:-23px 0 0 -23px}
+.legendas{margin-top:30px}
+.legenda{display:flex;align-items:center;gap:20px;margin-bottom:16px;font-size:27px;line-height:34px;color:var(--titulo)}
+.legenda .marcacao{box-shadow:none}
+.tecnologias{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:24px;color:var(--texto)}
+.tecnologia{border:2.5px solid var(--petroleo);border-radius:30px;padding:6px 20px;font-family:Poppins,sans-serif;font-weight:600;
+  font-size:24px;line-height:32px;color:var(--petroleo)}
+.video{margin-top:22px;min-height:30px}
+
+/* ---------- as três estratégias ---------- */
+.estrategias{margin-top:34px}
+.estrategia{display:grid;grid-template-columns:270px 1010px 1fr;gap:40px;align-items:center;padding:16px 0;border-top:2px solid var(--linha)}
+.estrategia:last-child{border-bottom:2px solid var(--linha)}
+.estrategia .nome{font-weight:700;font-size:32px;line-height:40px;color:var(--titulo)}
+.estrategia .muda{font-size:24px;line-height:33px;color:var(--texto)}
+.estrategia .muda b{color:var(--petroleo);font-weight:600}
+.estrategia svg{display:block}
+.estrategia svg text{font-family:Montserrat,sans-serif;font-size:24px;font-weight:600;fill:var(--titulo);text-anchor:middle}
+.estrategia svg .cx{fill:#fff;stroke:var(--petroleo);stroke-width:3}
+.estrategia svg .ag{fill:var(--fase2);stroke:var(--petroleo);stroke-width:3}
+.estrategia svg .seta{fill:none;stroke:var(--petroleo);stroke-width:3.5}
+.rodape-texto{margin-top:30px;font-size:26px;line-height:36px;color:var(--texto)}
+.rodape-texto b{color:var(--titulo);font-weight:600}
+
+/* ---------- método ---------- */
+.junto{white-space:nowrap}
+.numeros.compacto{margin-top:56px;gap:60px}
+.numeros.compacto .valor{font-size:84px}
+.numeros.compacto .oque{font-size:27px;line-height:38px;margin-top:18px}
+.medidas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.medida{background:var(--fase1);border-radius:12px;padding:18px 22px;font-size:24px;line-height:32px;color:var(--texto)}
+.medida b{display:block;font-size:27px;line-height:36px;color:var(--titulo);font-weight:700}
+
+/* ---------- tabela (três linhas horizontais) ---------- */
+table.tabela{border-collapse:collapse;margin-top:44px;font-size:32px;line-height:44px;color:var(--titulo);
+  border-top:3px solid var(--titulo);border-bottom:3px solid var(--titulo);font-variant-numeric:tabular-nums}
+table.tabela th{font-weight:700;text-align:left;padding:16px 70px 16px 0;border-bottom:1.5px solid var(--titulo)}
+table.tabela td{padding:15px 70px 15px 0}
+table.tabela th:last-child,table.tabela td:last-child{padding-right:10px}
+table.tabela .ic{color:var(--texto);margin-left:14px}
+table.tabela.larga{width:100%}
+.leitura.abaixo-tabela{margin-top:48px;max-width:1560px}
+
+/* ---------- barras com intervalo ---------- */
+.barras-ic{display:block;margin-top:26px}
+.barras-ic text{font-family:Montserrat,sans-serif;font-size:27px;fill:var(--titulo)}
+.barras-ic .cab{font-weight:700;font-size:25px}
+.barras-ic .eixo{font-size:24px;fill:var(--texto)}
+.barras-ic .grade{stroke:var(--linha);stroke-width:2}
+.barras-ic .ic{stroke:var(--petroleo);stroke-width:5;stroke-linecap:butt}
+.barras-ic .pt{fill:var(--petroleo)}
+.barras-ic .val{font-weight:700;text-anchor:end}
+
+/* ---------- fluxo de categorias ---------- */
+.lado{display:grid;grid-template-columns:1070px 1fr;gap:50px;align-items:center;margin-top:18px}
+.fluxo-categorias{display:block}
+.fluxo-categorias text{font-family:Montserrat,sans-serif;font-size:26px;fill:var(--titulo)}
+.fluxo-categorias .cab{font-weight:700;text-anchor:middle}
+.fluxo-categorias .igual{fill:var(--petroleo);opacity:.95}
+.fluxo-categorias .dif{fill:var(--fase3);opacity:.85}
+.fluxo-categorias .no{fill:var(--navy)}
+.legenda-cores{display:flex;gap:34px;font-size:24px;color:var(--texto);margin-top:8px}
+.legenda-cores span::before{content:"";display:inline-block;width:22px;height:22px;border-radius:4px;margin-right:10px;vertical-align:-3px;background:var(--petroleo)}
+.legenda-cores span.dif::before{background:var(--fase3)}
+.f1{border-left:6px solid var(--petroleo);padding-left:28px}
+.f1 .subrotulo{margin-bottom:10px}
+.f1 .linha-f1{display:flex;justify-content:space-between;font-size:28px;line-height:46px;color:var(--titulo);border-bottom:1.5px solid var(--linha)}
+.f1 .linha-f1 b{font-weight:700;font-variant-numeric:tabular-nums}
+.f1 p{font-size:26px;line-height:37px;color:var(--texto);margin:20px 0 0}
+
+/* ---------- barras de proporção ---------- */
+.barras{margin-top:46px}
+.barras .cab{display:grid;grid-template-columns:var(--col,720px) 1fr 190px;gap:30px;font-weight:700;font-size:25px;line-height:32px;color:var(--titulo);margin-bottom:10px}
+.barra-linha{display:grid;grid-template-columns:var(--col,720px) 1fr 190px;gap:30px;align-items:center;padding:16px 0;font-size:29px;line-height:38px;color:var(--titulo)}
+.barra-linha .trilho{height:46px;background:var(--fase1);border-radius:4px;overflow:hidden}
+.barra-linha .trilho i{display:block;height:100%;background:var(--petroleo)}
+.barra-linha .valor{font-weight:700;font-size:44px;text-align:right;color:var(--petroleo);font-variant-numeric:tabular-nums}
+.barra-linha small{display:block;font-size:24px;line-height:32px;color:var(--texto)}
+
+/* ---------- blocos de achado ---------- */
+.achados{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:50px}
+.achado{border-top:6px solid var(--petroleo);padding-top:26px}
+.achado .valor{font-weight:700;font-size:76px;line-height:1;color:var(--petroleo);white-space:nowrap}
+.achado .valor small{font-size:36px;font-weight:600}
+.achado .oque{margin-top:20px;font-size:28px;line-height:39px;color:var(--titulo)}
+.achado .nota{margin-top:14px;font-size:22px;line-height:31px}
+
+/* ---------- limitações ---------- */
+.faixa-divergencia{display:grid;grid-template-columns:560px 1fr;gap:70px;align-items:center;margin-top:46px}
+.faixa-divergencia .valor{font-weight:700;font-size:112px;line-height:1;color:var(--petroleo);white-space:nowrap}
+.faixa-divergencia .valor small{font-size:44px;font-weight:600}
+.faixa-divergencia .oque{font-size:30px;line-height:43px;color:var(--titulo)}
+.faixa-divergencia .nota{margin-top:12px;font-size:22px;line-height:31px}
+.citacao{margin-top:44px;border-left:6px solid var(--petroleo);padding:4px 0 4px 28px;font-size:30px;line-height:44px;color:var(--titulo);max-width:1560px}
+.outras{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.outras div{background:var(--fase1);border-radius:12px;padding:18px 26px;font-size:26px;line-height:36px;color:var(--texto)}
+.outras b{color:var(--titulo);font-weight:700}
+
+/* ---------- conclusão ---------- */
+.blocos{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:48px}
+.bloco{border-top:6px solid var(--petroleo);padding-top:24px}
+.bloco .subrotulo{margin-bottom:12px}
+.bloco p{margin:0;font-size:28px;line-height:40px;color:var(--titulo)}
+.bloco p b{color:var(--petroleo);font-weight:700}
+.proximos{margin-top:50px;background:var(--fase1);border-radius:12px;padding:22px 30px;display:flex;align-items:center;gap:26px;font-size:26px;line-height:36px;color:var(--texto)}
+.proximos .subrotulo{margin:0;flex:none}
+.proximos span.item{color:var(--titulo);font-weight:600}
+
+/* ---------- slides de apoio ---------- */
+.apoio .titulo{font-size:52px;line-height:66px}
+table.tabela.pequena{font-size:23px;line-height:32px;margin-top:0}
+table.tabela.pequena th{padding:9px 34px 9px 0}
+table.tabela.pequena td{padding:6px 34px 6px 0}
+table.tabela.pequena td.n,table.tabela.pequena th.n{text-align:right}
+table.tabela.pequena tr.total td{border-top:1.5px solid var(--titulo);font-weight:700}
+table.tabela.media{font-size:28px;line-height:38px}
+table.tabela.media td.n,table.tabela.media th.n{text-align:right}
+table.tabela.media tr.total td{border-top:1.5px solid var(--titulo);font-weight:700}
+.par-tabelas{display:flex;gap:70px;align-items:flex-start;margin-top:34px}
+.par-tabelas .subrotulo{font-size:24px;margin-bottom:10px}
+.grafico{display:block;margin-top:20px}
+.grafico text{font-family:Montserrat,sans-serif;font-size:20px;fill:var(--titulo)}
+.grafico .cab{font-weight:700;font-size:23px}
+.grafico .met{font-weight:600;font-size:21px}
+.grafico .trilho{fill:var(--fase1)}
+.grafico .bP{fill:var(--petroleo)} .grafico .bS{fill:var(--agente)} .grafico .bM{fill:var(--multi)}
+.grafico .ic{stroke:var(--titulo);stroke-width:2;fill:none}
+.grafico .grade{stroke:var(--linha);stroke-width:1.5}
+.grafico .zero{stroke:var(--texto);stroke-width:2;stroke-dasharray:7 6}
+.grafico .icj{stroke:var(--prata);stroke-width:4;fill:none}
+.grafico .ptj{fill:var(--prata)}
+.grafico .sig .icj{stroke:var(--petroleo)} .grafico .sig .ptj{fill:var(--petroleo)}
+.grafico .sig text{font-weight:700;fill:var(--petroleo)}
+.grafico .grupo{font-weight:700}
+.matrizes{display:grid;grid-template-columns:190px repeat(3,1fr);gap:10px 46px;margin-top:22px;align-items:center}
+.matrizes .cabm{font-weight:700;font-size:24px;text-align:center;color:var(--titulo)}
+.matrizes .modelo{font-weight:700;font-size:24px;line-height:30px;color:var(--titulo)}
+.matriz{display:grid;grid-template-columns:86px repeat(3,1fr);gap:3px;font-size:20px;line-height:1;color:var(--titulo)}
+.matriz span{height:44px;display:flex;align-items:center;justify-content:center;border-radius:3px;font-variant-numeric:tabular-nums}
+.matriz .rot{justify-content:flex-end;padding-right:10px;color:var(--texto)}
+.matriz .col{height:26px;color:var(--texto)}
+.lista{margin-top:34px;max-width:1620px}
+.lista .item{display:grid;grid-template-columns:var(--col,330px) 1fr;gap:30px;padding:13px 0;border-bottom:1.5px solid var(--linha);font-size:25px;line-height:35px;color:var(--texto)}
+.lista .item b{font-weight:700;color:var(--titulo)}
+.lista .item .cod{font-family:Poppins,sans-serif;font-weight:600;color:var(--petroleo)}
+.fluxo.seis{gap:34px;margin-top:70px}
+.fluxo.seis .etapa{padding:22px 14px;font-size:24px;line-height:31px;min-height:210px}
+.fluxo.seis .etapa .num{font-family:Poppins,sans-serif;font-weight:600;font-size:30px;color:var(--petroleo);margin-bottom:12px}
+.fluxo.seis .etapa.foco .num{color:#fff}
+.fluxo.seis .etapa:not(:first-child)::before{left:-29px;width:15px;height:15px;margin-top:-9px;border-width:4px}
+.telas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 34px;margin-top:26px}
+.telas figure{margin:0}
+.telas img{display:block;width:100%;border:2px solid var(--linha);border-radius:8px}
+.telas figcaption{margin-top:6px;font-size:20px;line-height:26px;color:var(--texto)}
+.dez{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:12px 50px;margin-top:40px}
+.dez .dominio{height:68px;font-size:28px}
+.dez .dominio small{margin-left:auto;padding-right:22px;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--petroleo)}
+
+/* ================= cor: azul-escuro como segunda cor e cores com significado ================= */
+.slide[data-palavra]::before{color:#EEF1F7}
+.numero-grande:nth-child(even),.achado:nth-child(even),.bloco:nth-child(even){border-top-color:var(--navy)}
+.numero-grande:nth-child(even) .valor,.achado:nth-child(even) .valor{color:var(--navy)}
+.bloco:nth-child(even) .subrotulo,.bloco:nth-child(even) p b{color:var(--navy)}
+.dominio .d,.contribuicao .n{background:var(--navy)}
+table.tabela{border-color:var(--navy)}
+table.tabela th{color:var(--navy);border-color:var(--navy)}
+table.tabela tr.total td{border-color:var(--navy)}
+
+/* uma cor por estratégia, sempre a mesma: P petróleo, S azul-escuro, M verde */
+.e{display:inline-block;width:.68em;height:.68em;border-radius:.16em;margin-right:.5em;vertical-align:-.02em}
+.e.p{background:var(--petroleo)} .e.s{background:var(--agente)} .e.m{background:var(--multi)}
+.estrategia:nth-child(1){--e:var(--petroleo);--ef:#D8E9EC}
+.estrategia:nth-child(2){--e:var(--agente);--ef:#DEE6EF}
+.estrategia:nth-child(3){--e:var(--multi);--ef:#EEDFEC}
+.estrategia .nome,.estrategia .muda b{color:var(--e)}
+.estrategia svg .cx{stroke:var(--e)}
+.estrategia svg .ag{stroke:var(--e);fill:var(--ef)}
+.estrategia svg .seta{stroke:var(--e)}
+
+/* categorias de risco com as cores da plataforma */
+.categoria .simbolo.baixo{background:var(--baixo)}
+.categoria .simbolo.alto{background:var(--alto)}
+.categoria .simbolo.incerto{background:var(--incerto);color:var(--titulo)}
+.fluxo-categorias .no.baixo{fill:var(--baixo)}
+.fluxo-categorias .no.alto{fill:var(--alto)}
+.fluxo-categorias .no.incerto{fill:var(--incerto)}
+
+/* slides de fundo azul-escuro */
+.slide.escuro{background:var(--navy)}
+.slide.escuro[data-palavra]::before{color:#1B397D}
+.slide.escuro::after{background-image:url(../img/ime-branco.png),url(../img/usp-branco.png) !important}
+.escuro .titulo,.escuro .oque{color:#fff !important}
+.escuro .rotulo{color:var(--claro)}
+.escuro .linha{background:var(--claro)}
+.escuro .numero-grande{border-top-color:var(--claro) !important}
+.escuro .numero-grande .valor,.escuro .faixa-divergencia .valor{color:var(--claro) !important}
+.escuro .nota{color:#C3CDE6}
+.escuro .citacao{color:#fff;border-left-color:var(--claro)}
+.escuro .outras div{background:rgba(255,255,255,.09);color:#C3CDE6}
+.escuro .outras b{color:#fff}
+
+/* slide 2: três ideias em colunas; cores originais (título cinza, palavra de fundo cinza-claro) */
+.tres-ideias{display:grid;grid-template-columns:repeat(3,1fr);gap:54px;margin-top:26px}
+.tres-ideias p{margin:0;font-size:29px;line-height:42px;color:var(--texto);border-top:3px solid var(--petroleo);padding-top:16px}
+.tres-ideias b{color:var(--petroleo);font-weight:600}
+#s02 .titulo,#s05 .titulo,#s04 .titulo,#s06 .titulo,#s07 .titulo{color:var(--titulo)}
+#s02[data-palavra]::before,#s05[data-palavra]::before,#s04[data-palavra]::before,#s06[data-palavra]::before,#s07[data-palavra]::before{color:var(--fantasma)}
+#s07 .marcacao{background:var(--petroleo)}
+#s04 .contribuicao .n{background:var(--petroleo)}
+#s05 .dominio .d{background:var(--petroleo)}
+#s02 .fases{margin-top:38px}
+#s02 .passo{min-height:94px;padding-top:8px;padding-bottom:8px}
+#s02 .fases{margin-top:30px}
+
+/* slide 3: os sete domínios em tabela de três filetes */
+#s05 table.dominios{margin-top:0;width:100%;font-size:28px;line-height:38px;border-color:var(--titulo)}
+#s05 table.dominios th{color:var(--titulo);border-color:var(--titulo);padding:12px 0}
+#s05 table.dominios td{padding:9px 0}
+#s05 table.dominios td.cod{width:92px;font-weight:600;color:var(--titulo)}
+#s05 .legenda-tabela{margin:0 0 18px;font-size:27px;line-height:38px;color:var(--texto);text-wrap:balance}
+#s05 .legenda-tabela b{color:var(--petroleo);font-weight:600}
+sup.ref{font-size:20px;font-weight:600;vertical-align:super;line-height:0;margin-left:2px;color:var(--claro)}
+.fontes span{margin-right:44px;white-space:nowrap}
+
+/* slide 6: figura da monografia; slide 7: a mesma figura, apagada, com zoom na interface web */
+.arq-mono{display:block;width:1300px;height:520px;margin:20px auto 0}
+.zoom-arq{position:absolute;right:115px;top:60px;width:500px;height:200px}
+.zoom-arq img{display:block;width:100%;height:100%;opacity:.34}
+.zoom-arq .foco{position:absolute;left:21.4%;top:37.6%;width:20.4%;height:20.2%;border:3px solid var(--petroleo);background:rgba(13,104,119,.14);border-radius:3px}
+.zoom-cone{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.zoom-cone polygon{fill:var(--petroleo);opacity:.08}
+.zoom-cone path{fill:none;stroke:var(--petroleo);stroke-width:2.5}
+#s07 .tela{margin-top:20px;border:2.5px solid var(--petroleo);border-radius:14px;padding:16px 20px 14px;grid-template-columns:760px 716px}
+.tecs{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;margin-top:22px;border-top:2px solid var(--titulo);border-bottom:2px solid var(--titulo);padding:16px 8px}
+.tecs div{font-size:26px;line-height:36px;color:var(--texto)}
+.tecs b{display:block;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;line-height:28px;letter-spacing:2.4px;text-transform:uppercase;color:var(--petroleo)}
+
+/* telas da plataforma, uma por slide: print inteiro dentro da moldura do zoom */
+.telaslide .titulo{color:var(--titulo)}
+.telaslide[data-palavra]::before{color:var(--fantasma)}
+.moldura{margin-top:20px;border:2.5px solid var(--petroleo);border-radius:14px;padding:16px 20px;display:flex;gap:30px}
+.print{position:relative;flex:none;width:1344px;height:672px;border:1.5px solid var(--linha);border-radius:8px;overflow:visible}
+.print img{display:block;width:100%;height:100%;border-radius:8px}
+.realce{position:absolute;border:4px solid var(--petroleo);border-radius:10px;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.realce b,.tela-leg b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--petroleo);color:#fff;
+  font-family:Poppins,sans-serif;font-weight:600;font-size:24px;line-height:1;flex:none}
+.realce b{position:absolute;left:-48px;top:calc(50% - 20px);box-shadow:0 0 0 3px #fff}
+.tela-lado{flex:1;min-width:0}
+.passo-tela{font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:3px;text-transform:uppercase;color:var(--petroleo);
+  border-bottom:2px solid var(--petroleo);padding-bottom:10px;margin-bottom:22px}
+.tela-leg{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px;font-size:24px;line-height:31px;color:var(--titulo)}
+.tela-leg span{padding-top:4px}
+
+/* slide de processamento: zoom na moldura "Processamento", caixas no estilo da figura da monografia */
+.proc .titulo{color:var(--titulo)}
+.proc[data-palavra]::before{color:var(--fantasma)}
+.proc .zoom-arq .foco{left:47.3%;top:22.4%;width:25.7%;height:73.2%;border-radius:6px}
+.proc .moldura{display:block;padding:18px 22px 20px}
+.proc .grupo{border:2px solid #A2A9B4;border-radius:10px;padding:12px 22px 20px}
+.proc .grupo-nome{font-size:24px;line-height:34px;font-weight:600;color:var(--titulo);margin-bottom:10px}
+.proc .caixas{display:flex;align-items:center}
+.proc .cx{width:330px;min-height:104px;box-sizing:border-box;border:2px solid #1D1D1D;background:#fff;padding:12px 14px;display:flex;flex-direction:column;
+  justify-content:center;text-align:center;font-size:26px;line-height:32px;font-weight:500;color:#111}
+.proc .cx small{display:block;font-size:20px;line-height:26px;font-weight:400;color:var(--texto);margin-top:3px}
+.proc .seta{position:relative;flex:none;width:62px;height:2px;background:#3D4652;margin:0 4px 0 0}
+.proc .seta::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid #3D4652;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.proc .seta.baixo{display:block;width:2px;height:34px;margin:0 0 6px 186px}
+.proc .seta.baixo::after{right:auto;left:-7px;top:auto;bottom:-6px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid #3D4652;border-bottom:0}
+.proc .leitura{margin-top:24px;max-width:1560px}
+.proc .moldura{margin-top:64px}
+.proc .leitura{margin-top:34px}
+/* estratégias: uma surge por slide; cores originais no título e na palavra de fundo */
+.estr .titulo{color:var(--titulo)}
+.estr[data-palavra]::before{color:var(--fantasma)}
+.estr .estrategias{margin-top:62px}
+.estr .estrategia{padding:26px 0}
+.estr.passo1 .estrategia:nth-child(n+2),.estr.passo2 .estrategia:nth-child(3){visibility:hidden}
+.estr.passo1 .estrategia:nth-child(1),.estr.passo2 .estrategia:nth-child(2){border-bottom:2px solid var(--linha)}
+.estrategia:nth-child(2) svg .seta{marker-end:url(#ponta-s)}
+.estrategia:nth-child(3) svg .seta{marker-end:url(#ponta-m)}
+/* cores originais num slide inteiro: título cinza, palavra de fundo cinza-claro, destaque só em petróleo */
+.orig .titulo{color:var(--titulo)}
+.orig[data-palavra]::before{color:var(--fantasma)}
+.orig .numero-grande:nth-child(even),.orig .achado:nth-child(even),.orig .bloco:nth-child(even){border-top-color:var(--petroleo)}
+.orig .numero-grande:nth-child(even) .valor,.orig .achado:nth-child(even) .valor{color:var(--petroleo)}
+.orig .bloco:nth-child(even) .subrotulo,.orig .bloco:nth-child(even) p b{color:var(--petroleo)}
+#s16 .numeros{margin-top:84px}
+#s16 .medidas{margin-top:70px}
+
+/* apoio: kappa de Cohen */
+.kappa .texto{font-size:26px;line-height:37px}
+.kappa .formula{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:44px;font-weight:600;color:var(--titulo)}
+.kappa .frac{display:inline-flex;flex-direction:column;align-items:center}
+.kappa .frac span:first-child{border-bottom:3px solid var(--titulo);padding:0 14px 6px}
+.kappa .frac span:last-child{padding-top:6px}
+.kappa sub{font-size:.62em;vertical-align:-.25em;line-height:0}
+.kappa .lista sub{font-size:20px}
+.kappa .lista .item b{white-space:nowrap}
+.kappa .escala-nome{margin-top:30px;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:1.6px;text-transform:uppercase;color:var(--petroleo)}
+.kappa .escala{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.kappa .faixa{background:var(--fase1);border-radius:8px;padding:10px 14px;border:3px solid transparent}
+.kappa .faixa b{display:block;font-size:24px;line-height:30px;color:var(--titulo)}
+.kappa .faixa span{display:block;font-size:20px;line-height:26px;color:var(--texto)}
+.kappa .faixa.nossa{border-color:var(--petroleo);background:#fff}
+.kappa .escala-nota{display:block;margin-top:10px;font-size:20px;line-height:26px;color:var(--texto)}
+
+/* tabelas no formato do pôster (booktabs, sem cor) */
+.orig .legenda-tabela{margin:56px 0 0;font-size:26px;line-height:36px;color:var(--texto)}
+table.tabela.poster{border-top:3px solid #1D1D1D;border-bottom:3px solid #1D1D1D;margin-top:14px;width:1690px;color:#1D1D1D}
+table.tabela.poster th{color:#1D1D1D;border-bottom:1.5px solid #1D1D1D;text-align:center;padding:16px 20px}
+table.tabela.poster td{text-align:center;padding:15px 20px}
+table.tabela.poster th:first-child,table.tabela.poster td:first-child{text-align:left;padding-left:0}
+table.tabela.poster td b{font-weight:700}
+table.tabela.categorias{font-size:29px;line-height:40px}
+table.tabela.categorias th,table.tabela.categorias td{padding-left:10px;padding-right:10px}
+table.tabela.categorias tr.grupos th{border-bottom:0;padding-bottom:0}
+table.tabela.categorias tr.grupos th span{display:block;border-bottom:1.5px solid #1D1D1D;padding-bottom:8px;margin:0 16px}
+#s18 .nota,#s19 .nota{margin-top:30px}
+.circulos{position:relative;width:1690px}
+.circulos .circ{position:absolute;top:71px;width:114px;height:279px;border:4px solid var(--petroleo);border-radius:16px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:34px}
+.defs div{border-left:5px solid var(--petroleo);padding:4px 0 4px 22px;font-size:26px;line-height:36px;color:var(--texto)}
+.defs b{display:block;color:var(--titulo);font-weight:700}
+#s19 .nota{margin-top:22px}
+.so-fluxo .lado{display:block;margin-top:26px}
+.so-fluxo .lado>div{width:1284px;margin:0 auto}
+.so-fluxo .fluxo-categorias{width:1284px;height:588px}
+.orig .fluxo-categorias .no.baixo,.orig .fluxo-categorias .no.alto,.orig .fluxo-categorias .no.incerto{fill:#08414B}
+.texto-fluxo{border-left:6px solid var(--petroleo);padding-left:28px}
+.texto-fluxo p{font-size:27px;line-height:38px;color:var(--texto);margin:0 0 22px}
+.texto-fluxo p:last-child{margin-bottom:0}
+.texto-fluxo b{color:var(--petroleo);font-weight:700}
+
+/* mapa de calor: domínio × estratégia */
+.mapa{display:grid;grid-template-columns:800px repeat(3,280px);gap:6px 8px;margin-top:34px;align-items:stretch}
+.mapa .cab{font-weight:700;font-size:26px;line-height:40px;color:var(--titulo);padding-bottom:6px}
+.mapa .cab.c{text-align:center}
+.mapa .dom{font-size:28px;line-height:62px;color:var(--titulo);white-space:nowrap}
+.mapa .dom b{display:inline-block;width:64px;font-weight:700}
+.mapa .cel{font-size:28px;line-height:62px;text-align:center;font-weight:600;color:#1D1D1D;border-radius:6px;font-variant-numeric:tabular-nums}
+.mapa .cel.esc{color:#fff}
+.mapa-leg{display:flex;align-items:center;gap:14px;margin:26px 0 0 808px;font-size:24px;color:var(--texto)}
+.mapa-leg span:first-child{font-weight:600;color:var(--titulo);margin-right:10px}
+.mapa-leg i{display:block;width:420px;height:20px;border-radius:4px;background:linear-gradient(90deg,#EAF4F6,#0A4F5B)}
+
+/* estabilidade: mapa de calor + caso do D6 */
+.est-lado{display:grid;grid-template-columns:1250px 1fr;gap:54px;align-items:center;margin-top:30px}
+.mapa.est{grid-template-columns:640px repeat(3,194px);gap:5px 8px;margin-top:0}
+.mapa.est .dom{font-size:26px;line-height:54px}
+.mapa.est .cel{font-size:27px;line-height:54px}
+.mapa.est .cel.foco{outline:4px solid #1D1D1D;outline-offset:3px;position:relative;z-index:1}
+.mapa-leg.est{margin:20px 0 0 0;justify-content:flex-end;padding-right:12px}
+.mapa-leg.est i{width:300px}
+.est-foco{border-left:6px solid var(--petroleo);padding-left:28px}
+.est-foco .subrotulo{margin-bottom:8px}
+.est-foco .valor{font-weight:700;font-size:76px;line-height:88px;color:var(--petroleo);font-variant-numeric:tabular-nums}
+.est-foco .valor.baixo{color:var(--titulo);margin-top:18px}
+.est-foco .oque{font-size:25px;line-height:34px;color:var(--texto)}
+#a07 .leitura.abaixo-tabela,#a08 .leitura.abaixo-tabela{margin-top:30px}
+
+/* rastreabilidade: números à esquerda, observações do médico à direita */
+.rastro{display:grid;grid-template-columns:430px 1fr;gap:70px;margin-top:40px;align-items:start}
+.rastro .achados{display:block;margin-top:0}
+.rastro .achado+.achado{margin-top:30px}
+.rastro .achado .valor{font-size:72px;line-height:84px}
+.rastro .achado .oque{font-size:25px;line-height:34px;margin-top:8px}
+.rastro .subrotulo{margin-bottom:6px}
+#s23 .leitura.abaixo-tabela{margin-top:30px;font-size:29px;line-height:42px}
+
+/* limitações: segunda faixa (modelos), citação com fonte, caixa única */
+#s24 .faixa-divergencia{margin-top:30px}
+#s24 .faixa-divergencia .valor{font-size:96px}
+.faixa-divergencia.menor{margin-top:22px !important}
+.faixa-divergencia.menor .valor{font-size:60px !important;color:#fff !important}
+.faixa-divergencia.menor .valor small{font-size:30px}
+.faixa-divergencia.menor .oque{font-size:27px;line-height:38px}
+.faixa-divergencia.menor .nota{margin-top:6px}
+#s24 .citacao{margin-top:30px;max-width:1690px}
+.citacao small{display:block;font-size:24px;line-height:34px;margin-top:6px;color:#C3CDE6}
+.outras.um{grid-template-columns:1fr;margin-top:28px}
+.faixa-divergencia.menor{margin-top:26px !important}
+.faixa-divergencia.menor .valor{font-size:44px !important}
+.faixa-divergencia.menor .valor small{font-size:24px}
+.faixa-divergencia.menor .oque{font-size:24px;line-height:34px;color:#C3CDE6}
+#s24 .citacao{border-left:0;padding-left:0;margin-top:44px}
+#s24 .outras.um{margin-top:64px}
+
+/* apoio de métricas: fórmulas lado a lado, tabela preta, matriz de confusão */
+.kappa .formulas{display:flex;align-items:center;gap:56px;margin-top:26px}
+.kappa .formulas .formula{margin-top:0;font-size:38px}
+.kappa .formula.pe{font-size:34px;gap:12px}
+.kappa .sig{display:inline-flex;flex-direction:column;align-items:center;font-size:54px;line-height:54px;font-weight:400}
+.kappa .sig small{font-size:24px;line-height:24px;font-weight:600}
+.kappa table.tabela.poster{width:auto;margin-top:24px;border-top-width:2.5px;border-bottom-width:2.5px}
+.kappa table.tabela.poster th{padding:9px 34px 9px 0;text-align:left}
+.kappa table.tabela.poster td{padding:6px 34px 6px 0;text-align:left}
+.kappa table.tabela.poster .n{text-align:right}
+table.confusao{border-collapse:collapse;margin-top:24px;font-size:25px;line-height:34px;color:#1D1D1D}
+table.confusao th,table.confusao td{border:2px solid #1D1D1D;padding:14px 20px;text-align:center;font-weight:600}
+table.confusao tr:first-child th:first-child{border:0}
+table.confusao tr th:first-child{text-align:left}
+table.confusao td{font-size:30px;width:250px}
+table.confusao td b{font-weight:700}
+table.confusao td.vn{color:var(--prata);font-weight:400}
+.kappa .formula.harm{font-size:32px;gap:14px;margin-top:28px;background:var(--fase1);border-radius:10px;padding:16px 28px;width:max-content}
+.kappa .formula.harm .par{font-size:76px;font-weight:300;line-height:1}
+.kappa .formula.harm .frac span:first-child{border-bottom-width:2.5px;padding:0 10px 4px}
+.kappa .formulas.caixa{background:var(--fase1);border-radius:10px;padding:22px 30px;margin-top:0;gap:50px;justify-content:center}
+.kappa .formulas.caixa .formula{font-size:32px}
+.kappa .formulas.caixa .frac span:first-child{border-bottom-width:2.5px}
+#s24 .citacao{border-left:6px solid var(--claro);padding-left:28px}
+#s24 .outras.um{margin-top:110px}
+
+/* s03: legenda em uma linha; tabela e julgamentos centralizados entre si */
+#s05 .duas{grid-template-columns:900px 1fr;align-items:center}
+#s05 .legenda-tabela{white-space:nowrap;font-size:26px;text-wrap:nowrap}
+
+#s06 .tecs{border-top:0;border-bottom:0}
+#s24 .citacao{margin-top:72px}
+#s24 .outras.um{margin-top:90px}
+#s05 .duas>div:last-child{position:relative;top:34px}
+#s24 .faixa-divergencia.menor .valor{width:466px;text-align:center}
+
+/* conclusão em quatro blocos (2 × 2) */
+#s25 .blocos{grid-template-columns:1fr 1fr;gap:34px 70px;margin-top:36px}
+#s25 .bloco{padding-top:18px}
+#s25 .bloco .subrotulo{margin-bottom:8px}
+#s25 .bloco p{font-size:26px;line-height:37px}
+#s25 .proximos{margin-top:36px}
+#s25 .proximos{margin-top:64px}
+
+/* s26 sem a caixa de avaliação médica: redistribui o espaço vertical */
+#s24 .faixa-divergencia{margin-top:64px}
+#s24 .faixa-divergencia.menor{margin-top:56px !important}
+#s24 .citacao{margin-top:120px}
+
+/* s24: comparação humanos x modelos, em concordância e kappa */
+#s24 .compara{display:grid;grid-template-columns:250px 1fr 1fr;column-gap:60px;row-gap:34px;margin-top:44px;align-items:start}
+#s24 .compara .cab{font-family:Poppins,sans-serif;font-weight:600;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:var(--claro);padding-bottom:12px;border-bottom:2px solid rgba(255,255,255,.35)}
+#s24 .compara .lin{font-weight:600;font-size:30px;line-height:72px;color:#fff}
+#s24 .compara .valor{font-weight:700;font-size:68px;line-height:72px;color:#fff;white-space:nowrap}
+#s24 .compara .valor.hum{color:var(--claro)}
+#s24 .compara .valor small{font-size:32px;font-weight:600}
+#s24 .compara .nota{margin-top:8px;font-size:22px;line-height:31px;color:#C3CDE6}
+#s24 .citacao{margin-top:56px}

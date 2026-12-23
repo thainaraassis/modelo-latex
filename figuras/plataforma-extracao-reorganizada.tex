@@ -1,0 +1,51 @@
+\begingroup
+\newfontfamily\platfluxfont{Libertinus Sans}
+\definecolor{caixa}{HTML}{EAF3EF}
+\definecolor{borda}{HTML}{276459}
+\definecolor{moldura}{HTML}{A2A9B4}
+\definecolor{numerofundo}{HTML}{F2F3F5}
+\definecolor{numeroborda}{HTML}{D8DDE3}
+\definecolor{seta}{HTML}{454B53}
+\definecolor{azul}{HTML}{276459}
+\definecolor{roxo}{HTML}{276459}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ caixa/.style={draw=borda,fill=caixa,line width=.65pt,rounded corners=2pt,
+   align=center,text width=3.45cm,minimum height=1.35cm,inner sep=5pt,font=\platfluxfont\fontsize{9}{11}\selectfont},
+ numero/.style={circle,draw=numeroborda,fill=numerofundo,line width=.6pt,minimum size=.53cm,inner sep=0pt,font=\platfluxfont\fontsize{9}{11}\selectfont},
+ seta/.style={-{Stealth[length=1.7mm]},draw=seta,line width=.65pt},
+ nota/.style={font=\platfluxfont\fontsize{8}{9.5}\selectfont,align=center,inner sep=2pt,text=seta}
+]
+
+\draw[draw=moldura,line width=.85pt,rounded corners=3pt] (-2.2,-7.6) rectangle (8.75,2.75);
+\node[font=\platfluxfont\fontsize{10}{12}\selectfont\bfseries] at (3.3,2.3) {Fluxo de extração};
+\node[caixa,draw=azul,fill=white,text width=2.5cm] (pdf) at (-5,0) {PDF do artigo};
+\node[numero] at (-5,1.05) {1};
+\node[caixa] (receber) at (0,0) {\textbf{Validação do PDF}\\e armazenamento};
+\node[numero] at (0,1.05) {2};
+\draw[draw=azul,fill=white,line width=.8pt] (5,1.1) -- (7.3,0) -- (5,-1.1) -- (2.7,0) -- cycle;
+\node[align=center,text width=2.6cm,minimum width=4.6cm,minimum height=2.2cm,
+ inner sep=0pt,font=\platfluxfont\fontsize{9}{11}\selectfont] (reuso) at (5,0)
+ {\textbf{Existe extração\\compatível?}};
+\node[numero] at (5,1.55) {3};
+\node[circle,draw=roxo,fill=roxo,text=white,line width=.7pt,minimum size=2.5cm,
+ align=center,font=\platfluxfont\fontsize{9}{11}\selectfont] (mineru) at (5,-3.25) {\textbf{MinerU}};
+\node[numero] at (6.65,-3.25) {4};
+\node[caixa] (verificar) at (0,-3.25) {\textbf{Verificação dos arquivos}};
+\node[numero] at (0,-2.2) {5};
+\node[caixa] (registrar) at (0,-6) {\textbf{Registro}};
+\node[numero] at (0,-7.05) {6};
+\node[caixa,draw=azul,fill=white] (saida) at (5,-9.2) {\textbf{Extração disponível}};
+\draw[seta] (pdf.east) -- (receber.west);
+\draw[seta] (receber.east) -- (reuso.west);
+\draw[seta] (reuso.south) -- node[nota,right] {Não} (mineru.north);
+\draw[seta] (mineru.west) -- (verificar.east);
+\draw[seta] (verificar.south) -- (registrar.north);
+\draw[seta] (registrar.east) -- (5,-6) -- (saida.north);
+\draw[draw=seta,line width=.65pt] (reuso.east) -- node[nota,above] {Sim} (8.15,0) -- (8.15,-1.9);
+\node[nota,rotate=90] (reusoNota) at (8.15,-3.5) {Reutiliza a extração existente};
+\draw[draw=seta,line width=.65pt] (8.15,-1.9) -- (reusoNota.east);
+\draw[seta] (reusoNota.west) -- (8.15,-9.2) -- (saida.east);
+\end{tikzpicture}%
+}
+\endgroup

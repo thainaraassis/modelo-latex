@@ -1,0 +1,386 @@
+%!TeX root=../monografia.tex
+
+\chapter{Resultados e Discussão}
+\label{cap:resultados}
+
+Os resultados dos experimentos são analisados e discutidos de acordo com os procedimentos descritos no Capítulo~\ref{cap:metodologia}. 
+A análise contempla a concordância com a referência, as divergências entre categorias, a estabilidade entre repetições, as decisões do juiz, 
+a rastreabilidade das citações, a sustentação das justificativas e o esforço operacional das estratégias.
+
+\section{Concordância com a referência}
+\label{sec:res-concordancia}
+
+A Figura~\ref{fig:res-concordancia} compara o prompt direto (P), o agente único com ferramentas (S) e o sistema multiagente com juiz (M) separadamente para cada modelo.
+
+Os valores de acurácia variaram entre 51,0\% e 64,8\%, enquanto os valores médios de kappa variaram entre 0,244 e 0,416. 
+Embora os julgamentos tenham coincidido com a referência em mais da metade dos casos, os resultados indicam que ainda há uma parcela considerável de divergências.
+Cabe destacar que a categoria de baixo risco representa 56,7\% dos julgamentos de referência, de modo que o desempenho nessa categoria exerce maior influência sobre a acurácia geral.
+
+Uma análise à primeira vista, considerando apenas os valores médios de acurácia e kappa, indicaria que o 
+Gemini e o GLM apresentaram melhor desempenho que o GPT nas três estratégias.
+Entretanto, os intervalos de confiança dessas estimativas se sobrepõem, de maneira que
+não é possível afirmar superioridade ou inferioridade estatística de um modelo sobre os demais.
+
+Em relação às categorias de risco de viés, em todas as combinações de modelo e estratégia, a categoria de baixo risco apresentou os maiores valores de F1, 
+enquanto a categoria de alto risco apresentou os menores. 
+Esse resultado indica que os modelos tiveram maior facilidade em reproduzir os julgamentos de referência de baixo risco e maior dificuldade na identificação dos julgamentos de alto risco,
+mostrando um melhor desempenho para categoria de baixo risco. 
+
+\begin{figure}[H]
+\centering
+\input{figuras/resultados-concordancia.tex}
+\caption[Concordância com a referência por modelo e estratégia]{Concordância com a referência por modelo e estratégia. As linhas indicam ICs pontuais de 95\%.}
+\label{fig:res-concordancia}
+\end{figure}
+
+No Gemini, o \emph{single agent} (S) apresentou os menores valores de F1 nas três categorias, além dos menores valores de acurácia e kappa. 
+Em comparação com P, o recall diminuiu tanto para baixo risco (de 70,6\% para 65,1\%) quanto para alto risco (de 60,9\% para 34,4\%). 
+O aumento do recall para risco incerto, de 54,2\% para 62,7\%, não compensou a redução dos acertos nas outras duas categorias, resultando em menor acurácia. 
+Além disso, embora S tenha reconhecido mais casos de risco incerto, também atribuiu essa categoria incorretamente com maior frequência, reduzindo a precisão de 52,0\% para 44,9\% e, 
+consequentemente, seu F1. 
+
+Já no GLM, P apresentou acurácia inferior à de S (63,1\% contra 64,8\%), mas maior F1 de alto risco (0,527 contra 0,305). 
+S, por sua vez, apresentou maior F1 de baixo risco (0,756 contra 0,699), categoria predominante na referência.
+Assim, a vantagem de S na acurácia esteve associada ao melhor reconhecimento da categoria predominante e não por apresentar um melhor desempenho em todas as categorias. 
+Os valores de kappa, por sua vez, foram praticamente iguais (0,412 em P e 0,413 em S). Ao atribuir baixo risco com maior frequência, 
+S também aumentou a concordância esperada com a categoria predominante da referência, que é descontada no cálculo do kappa.
+
+Diferentemente do Gemini e do GLM, o GPT apresentou pouca variação no F1 de alto risco entre P, S e M, com valores de 0,442, 0,459 e 0,451, respectivamente.
+Apesar disso, o GPT apresentou os menores valores de acurácia e kappa nas três estratégias. 
+
+Considerando agora os resultados agregados dos três modelos, a Tabela~\ref{tab:comparacao-estrategias} mostra que o prompt direto apresentou um kappa médio ligeiramente superior ao das demais estratégias. 
+Entretanto, os três intervalos de confiança incluem zero, não havendo evidência estatística suficiente para afirmar que uma estratégia apresentou maior concordância com a referência do que as demais.
+
+\begin{table}[H]
+\centering
+\caption{Diferenças de kappa médio entre as estratégias.}
+\label{tab:comparacao-estrategias}
+\begin{tabular}{lrc}
+\toprule
+\textbf{Comparação} & \textbf{Diferença de kappa} & \textbf{IC de 98,333\%} \\
+\midrule
+S $-$ P & $-0{,}024$ & $[-0{,}080;\ 0{,}038]$ \\
+M $-$ P & $-0{,}031$ & $[-0{,}087;\ 0{,}028]$ \\
+M $-$ S & $-0{,}007$ & $[-0{,}074;\ 0{,}055]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note que, mesmo sem o ajuste de Bonferroni, os intervalos de confiança de 95\% das três diferenças incluíram zero. 
+Assim, a ausência de diferenças estatisticamente significativas entre as estratégias não dependeu da aplicação da correção.
+
+Portanto, nas condições avaliadas, o aumento da complexidade das estratégias, com a utilização de ferramentas e múltiplos agentes, 
+não resultou em ganhos estatisticamente significativos de concordância com a referência. Por outro lado, as diferenças observadas entre os modelos sugerem que a escolha do modelo de linguagem 
+também é relevante para a avaliação do risco de viés.
+
+\section{Divergências por categoria e domínio}
+\label{sec:res-divergencias}
+
+A Tabela~\ref{tab:res-dominios} apresenta a acurácia por domínio da RoB~1, agregando os resultados dos três modelos e das duas repetições para cada estratégia.
+
+\begingroup
+\floatsetup[table]{capposition=top}
+\begin{table}[H]
+\centering
+\small
+\caption{Acurácia por domínio e estratégia.}
+\label{tab:res-dominios}
+\begin{tabular}{@{}p{0.60\linewidth}rrr@{}}
+\toprule
+\textbf{Domínio} & \textbf{P} & \textbf{S} & \textbf{M} \\
+\midrule
+D1 -- Geração da sequência aleatória & 75,0\% & 71,7\% & 74,4\% \\
+D2 -- Ocultação da alocação & 67,8\% & 67,8\% & 67,2\% \\
+D3 -- Cegamento de participantes e profissionais & 62,8\% & 58,9\% & 60,0\% \\
+D4 -- Cegamento da avaliação de desfechos & 57,2\% & 58,3\% & 53,9\% \\
+D5 -- Dados incompletos de desfechos & 68,3\% & 56,1\% & 61,1\% \\
+D6 -- Relato seletivo & 48,9\% & 52,2\% & 46,7\% \\
+D7 -- Outras fontes de viés & 46,1\% & 52,2\% & 49,4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+O domínio de geração da sequência aleatória (D1) apresentou a maior acurácia nas três estratégias, enquanto relato seletivo (D6) e outras fontes de viés (D7) apresentaram os menores valores.
+
+Uma possível explicação para esse comportamento está nas características de cada domínio. 
+A avaliação da geração da sequência aleatória depende de informações relativamente específicas sobre o método de randomização. 
+Por outro lado, a avaliação do relato seletivo e de outras fontes de viés pode exigir uma interpretação mais ampla das informações disponíveis.
+
+A maior diferença entre estratégias foi observada no domínio de dados incompletos de desfechos (D5), no qual o prompt direto apresentou uma acurácia 12,2 pontos percentuais superior à do agente único. 
+Entretanto, o agente único apresentou maior acurácia nos domínios D4, D6 e D7.
+
+Esses resultados sugerem que a concordância com a referência está relacionada não apenas ao modelo e à estratégia utilizados, mas também ao domínio avaliado. 
+
+Já as matrizes de confusão da Figura~\ref{fig:res-matrizes} permitem identificar a direção das divergências em relação à referência. 
+Em todas as combinações de modelo e estratégia, a principal divergência nos julgamentos de alto risco foi sua classificação como risco incerto, com percentuais entre 26,6\% e 65,6\%. 
+
+Além disso, entre os modelos, o GPT apresentou o comportamento mais conservador, ou seja, nas três estratégias, foi o que mais classificou como alto ou incerto os casos considerados de baixo risco pela referência.
+Esse comportamento ocorreu principalmente pela atribuição de risco incerto, que correspondeu a entre 47,1\% e 57,6\% dos julgamentos de baixo risco da referência.
+Nesse sentido, ser mais conservador significa atribuir risco alto ou incerto mesmo quando a referência não indica risco relevante de viés (baixo risco).
+
+\begin{figure}
+\centering
+\input{figuras/resultados-divergencias.tex}
+\caption{Matrizes de confusão por modelo e estratégia, reunindo os sete domínios e as duas repetições. Os percentuais são calculados por linha.}
+\label{fig:res-matrizes}
+\end{figure}
+
+\FloatBarrier
+
+Essas divergências ajudam a interpretar os valores de F1 apresentados na Figura~\ref{fig:res-concordancia}.
+Embora a categoria de baixo risco tenha apresentado os maiores valores de F1, entre 0,535 e 0,759, sua precisão, 
+entre 80,6\% e 87,9\%, foi superior ao recall, entre 39,9\% e 70,6\%, em todas as combinações. 
+Isso indica que os julgamentos de baixo risco produzidos pelos modelos frequentemente coincidiram com a referência, 
+mas também, muitos casos dessa categoria não foram reconhecidos.
+
+Para a categoria de alto risco, o F1 variou de 0,305 a 0,527, com precisão entre 34,7\% e 72,4\% e recall entre 20,3\% e 60,9\%. 
+Esses resultados mostram que os modelos atribuíram alto risco a casos classificados em outras categorias na referência e deixaram de identificar casos de alto risco, 
+classificando-os principalmente como risco incerto, conforme observado nas matrizes de confusão.
+
+Já para o risco incerto, o F1 variou entre 0,500 e 0,597. O recall, entre 54,2\% e 84,7\%, foi superior à precisão, entre 35,8\% e 52,0\%, em todas as combinações. 
+Portanto, embora os modelos tenham identificado uma parcela considerável dos casos de risco incerto da referência, também atribuíram essa categoria a casos de baixo e alto risco, 
+reduzindo a precisão e, consequentemente, o F1.
+
+\section{Estabilidade entre repetições}
+\label{sec:res-estabilidade}
+
+A Tabela~\ref{tab:res-estabilidade} apresenta a acurácia e o kappa entre as duas repetições, por modelo e estratégia. 
+Nesta análise, a acurácia corresponde ao percentual de julgamentos iguais nas duas execuções. 
+O kappa considera também quanto da coincidência entre as execuções seria esperado apenas pelas frequências das categorias. 
+O valor zero indica que a concordância observada foi igual à esperada por esse cálculo, enquanto 1 corresponde à concordância perfeita. 
+Ambas as medidas avaliam a estabilidade dos julgamentos, sem comparação com a referência.
+
+A acurácia entre repetições variou entre 81,0\% e 91,4\%, enquanto os valores de kappa variaram entre 0,691 e 0,831. 
+Esses valores de kappa indicam que a concordância entre as execuções permaneceu superior à esperada após considerar as frequências das categorias.
+Além disso, o sistema multiagente apresentou os maiores valores das duas medidas para Gemini e GPT, enquanto o agente único apresentou valores ligeiramente superiores para GLM.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Acurácia e kappa entre as duas repetições, por modelo e estratégia.}
+\label{tab:res-estabilidade}
+\begin{tabular}{@{}l*{3}{rc}@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{P}} & \multicolumn{2}{c}{\textbf{S}} & \multicolumn{2}{c}{\textbf{M}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+\textbf{Modelo} & \textbf{\shortstack{Acurácia\\(\%)}} & $\boldsymbol{\kappa}$ & \textbf{\shortstack{Acurácia\\(\%)}} & $\boldsymbol{\kappa}$ & \textbf{\shortstack{Acurácia\\(\%)}} & $\boldsymbol{\kappa}$ \\
+\midrule
+Gemini 2.5 Flash & 89,0 & 0,826 & 81,0 & 0,691 & 89,5 & 0,831 \\
+GPT-5.6 Luna & 84,8 & 0,725 & 85,2 & 0,727 & 91,4 & 0,826 \\
+GLM-5.3-Flash & 82,9 & 0,709 & 87,1 & 0,764 & 86,7 & 0,760 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No GPT, M manteve 91,4\% dos julgamentos, contra 84,8\% em P e 85,2\% em S. 
+Entretanto, essa mesma combinação (GPT com M) apresentou acurácia de 51,0\% em relação à referência, conforme a Figura~\ref{fig:res-concordancia}. 
+
+A Tabela~\ref{tab:res-estabilidade-dominios} apresenta a acurácia entre repetições por domínio, considerando conjuntamente os três modelos. 
+O sistema multiagente apresentou os maiores valores de acurácia entre repetições em seis dos sete domínios. 
+Os domínios D1 e D2 apresentaram elevada estabilidade nas três estratégias, enquanto D7 apresentou maior variação entre repetições nas estratégias de prompt direto e agente único.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{Acurácia entre as duas repetições, por domínio e estratégia, agregando os três modelos.}
+\label{tab:res-estabilidade-dominios}
+\begin{tabular}{@{}p{0.58\linewidth}rrr@{}}
+\toprule
+\textbf{Domínio} & \textbf{P} & \textbf{S} & \textbf{M} \\
+\midrule
+D1 -- Geração da sequência aleatória & 96,7\% & 92,2\% & 97,8\% \\
+D2 -- Ocultação da alocação & 91,1\% & 95,6\% & 98,9\% \\
+D3 -- Cegamento de participantes e profissionais & 85,6\% & 80,0\% & 77,8\% \\
+D4 -- Cegamento da avaliação de desfechos & 80,0\% & 83,3\% & 85,6\% \\
+D5 -- Dados incompletos de desfechos & 84,4\% & 83,3\% & 86,7\% \\
+D6 -- Relato seletivo & 85,6\% & 92,2\% & 93,3\% \\
+D7 -- Outras fontes de viés & 75,6\% & 64,4\% & 84,4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Portanto, a maior estabilidade entre execuções não implicou maior concordância com a avaliação humana. Além disso, 
+embora o sistema multiagente não tenha apresentado ganhos estatisticamente significativos de concordância com a referência, 
+os resultados sugerem que essa estratégia pode contribuir para uma maior estabilidade dos julgamentos. 
+
+\section{Decisões do juiz}
+\label{sec:res-juiz}
+
+Para compreender a contribuição do juiz na estratégia multiagente, a Figura~\ref{fig:res-decisoes-juiz} 
+apresenta a concordância dos julgamentos finais do juiz com a referência, considerando os julgamentos iniciais dos avaliadores A e B.
+
+\begin{figure}[H]
+\centering
+\input{figuras/resultados-juiz-situacoes.tex}
+\caption{Concordância do juiz com a referência segundo os julgamentos iniciais dos avaliadores A e B.}
+\label{fig:res-decisoes-juiz}
+\end{figure}
+
+Os resultados indicam que o juiz tende a preservar o consenso entre os avaliadores, tanto quando seus julgamentos coincidem com a referência quanto quando divergem dela. 
+Quando ambos concordaram com a referência, o juiz manteve essa concordância em 99,2\% dos casos. 
+Entretanto, quando concordaram entre si, mas divergiram da referência, o juiz corrigiu apenas 1,2\% dos julgamentos.
+
+Ainda, quando apenas um dos avaliadores concordou com a referência, o juiz preservou o julgamento correto em 44,2\% dos casos para A e em 61,2\% para B, ou seja, em aproximadamente metade dos casos. 
+Entretanto, esse resultado não demonstra uma preferência pelo avaliador B, pois os casos avaliados nos dois grupos eram diferentes.
+
+Esse comportamento sugere que o julgamento final depende fortemente das avaliações iniciais de A e B. 
+A dificuldade do juiz em corrigir os julgamentos quando ambos os avaliadores divergem da referência pode ajudar 
+a explicar por que sua inclusão não resultou em ganhos estatisticamente significativos de concordância com a referência.
+
+Uma possível explicação para essa limitação está na pouca interação entre os agentes. 
+Na arquitetura implementada, o juiz analisa os pareceres dos avaliadores A e B e define o julgamento final, sem solicitar esclarecimentos ou revisões. 
+A inclusão de rodadas de debate permitiria aos agentes questionar suas interpretações, investigar as divergências e reavaliar as evidências. 
+A ausência dessa dinâmica pode ter limitado os benefícios da estratégia multiagente em relação ao agente único. 
+Entretanto, essa hipótese precisa ser investigada experimentalmente, pois o consenso entre os agentes não garante maior concordância com a referência.
+
+\subsection{Troca do modelo do juiz}
+\label{sec:res-exploratoria}
+
+A Figura~\ref{fig:res-troca-juiz} apresenta os resultados do experimento exploratório, 
+no qual os pareceres dos avaliadores A e B foram mantidos fixos e o modelo utilizado como juiz foi substituído.
+
+\begin{figure}[H]
+\centering
+\input{figuras/resultados-juiz-troca.tex}
+\caption[Diferenças de kappa após a troca do juiz]{Diferenças de kappa com a referência após a troca do juiz, com intervalos de confiança de 99,1667\% ajustados pelo método de Bonferroni.}
+\label{fig:res-troca-juiz}
+\end{figure}
+
+Das seis trocas avaliadas, duas apresentaram diferenças significativas. 
+A substituição do GPT pelo GLM aumentou o kappa em 0,072, com intervalo de confiança de [0,012; 0,137]. 
+Como todo o intervalo é positivo, há evidência de aumento da concordância com a referência nessa troca. 
+Na substituição do GLM pelo GPT, a diferença foi de −0,087, com intervalo de [−0,177; −0,004]. 
+Nesse caso, o intervalo inteiramente negativo indica evidência de redução da concordância.
+
+Nas demais combinações, os intervalos incluíram zero, não havendo evidência estatística suficiente para afirmar aumento ou redução da concordância.
+
+Observa-se também que a utilização do GLM como juiz foi acompanhada por um aumento da concordância com a referência nas duas combinações avaliadas, 
+enquanto a utilização do GPT foi acompanhada por uma redução. Esse comportamento é coerente com os resultados do experimento principal, 
+no qual o GPT apresentou os menores valores de kappa nas três estratégias.
+
+\section{Rastreabilidade e sustentação das justificativas}
+\label{sec:res-documental}
+
+Todas as citações das 21 respostas examinadas foram encontradas nos respectivos artigos. 
+Na avaliação médica, a afirmação central da justificativa foi considerada sustentada em 17 respostas e parcialmente sustentada em quatro. 
+A Tabela~\ref{tab:res-sustentacao} apresenta a distribuição desses resultados por estratégia.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sustentação das justificativas segundo a avaliação médica. Cada estratégia contribuiu com sete respostas.}
+\label{tab:res-sustentacao}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Estratégia} & \textbf{Sim} & \textbf{Parcialmente} & \textbf{Não} & \textbf{Indeterminado} \\
+\midrule
+P & 4 & 3 & 0 & 0 \\
+S & 7 & 0 & 0 & 0 \\
+M & 6 & 1 & 0 & 0 \\
+\midrule
+\textbf{Total} & 17 & 4 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na amostra examinada, o agente único e o sistema multiagente apresentaram mais respostas com a afirmação central 
+sustentada pelas evidências do que o prompt direto. 
+Assim, embora a comparação de concordância com a referência não tenha identificado diferenças estatisticamente 
+significativas entre as estratégias, a avaliação das justificativas apresentou resultados favoráveis 
+às estratégias com agentes.
+
+No estudo de Wang (2023), o prompt direto inferiu que a coleta de dados por meio de prontuários reduziria o risco de viés na avaliação dos desfechos, por não envolver contato direto com os participantes. 
+Entretanto, o médico observou que os próprios prontuários poderiam revelar a intervenção recebida, de modo que esse procedimento não assegurava o cegamento dos avaliadores.
+Em Tabrizi (2014), a mesma estratégia considerou o sangramento como um desfecho do estudo, mas o médico esclareceu que o sangramento era o motivo do encaminhamento das pacientes, 
+enquanto a resposta ao tratamento era avaliada por meio da análise de amostras do endométrio coletadas por biópsia após três meses.
+
+As outras duas respostas parcialmente sustentadas ocorreram no domínio D7 (outras fontes de viés) de Wang (2014). 
+O prompt direto utilizou a aprovação ética do estudo como argumento para a ausência de outras fontes de viés, embora ela não garanta a ausência de problemas metodológicos. 
+Na estratégia multiagente, o médico considerou que as informações disponíveis no artigo não eram suficientes para sustentar a classificação de baixo risco, 
+apontando a ausência de declarações sobre financiamento e conflitos de interesse
+
+Ainda, embora o agente único tenha recebido a classificação \emph{Sim} nas sete respostas, algumas delas também receberam ressalvas do médico, 
+como a ausência de citações para determinadas afirmações e a não identificação de inconsistências nos dados. 
+
+Por exemplo, em Wang (2014), o valor de $p$ apresentado para a diferença de IMC entre os grupos foi de 0,87, enquanto o recálculo realizado pelo médico resultou em aproximadamente 0,005. 
+Em Tabrizi (2014), o médico identificou participantes com condições histológicas incompatíveis com os critérios de inclusão e levantou dúvidas sobre o processo de randomização. 
+Essas observações levantam a hipótese de que os modelos se apoiam mais nas afirmações dos autores do que na análise crítica dos dados apresentados.
+
+Considerando as respostas examinadas, os resultados são favoráveis tanto à rastreabilidade das citações quanto à sustentação das justificativas. 
+A possibilidade de consultar as evidências utilizadas pelos modelos contribui para a transparência dos julgamentos propostos e permite ao revisor verificar suas interpretações.
+Porém, os problemas identificados pelo médico mostram que ainda não podemos dispensar a revisão humana. 
+
+\section{Custo operacional}
+\label{sec:res-esforco}
+
+O experimento principal registrou um consumo de aproximadamente 78 milhões de tokens, considerando as três estratégias e incluindo as tentativas que falharam. 
+A Tabela~\ref{tab:res-tokens} apresenta a distribuição dos tokens de entrada e saída por modelo.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Consumo de tokens por modelo]{Consumo de tokens por modelo no experimento principal.}
+\label{tab:res-tokens}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Modelo} & \textbf{Entrada} & \textbf{Saída} & \textbf{Total} \\
+\midrule
+Gemini 2.5 Flash & 30.428.167 & 1.377.406 & 31.805.573 \\
+GLM-5.3-Flash & 21.445.177 & 767.059 & 22.212.236 \\
+GPT-5.6 Luna & 23.206.639 & 731.689 & 23.938.328 \\
+\midrule
+\textbf{Total} & 75.079.983 & 2.876.154 & 77.956.137 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O custo total confirmado e atribuído aos modelos no experimento principal foi de US\$~14,22. A Tabela~\ref{tab:res-custo} apresenta a distribuição dos custos por modelo e estratégia.
+
+\begin{table}[H]
+\centering
+\small
+\caption[Custos por modelo e estratégia]{Custos confirmados por modelo e estratégia no experimento principal, em dólares americanos (US\$).}
+\label{tab:res-custo}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Modelo} & \textbf{P} & \textbf{S} & \textbf{M} & \textbf{Total} \\
+\midrule
+Gemini 2.5 Flash & 0,96 & 2,01 & 5,55 & 8,52 \\
+GLM-5.3-Flash & 0,29 & 0,52 & 1,47 & 2,28 \\
+GPT-5.6 Luna & 0,50 & 0,75 & 2,17 & 3,42 \\
+\midrule
+\textbf{Total} & 1,75 & 3,28 & 9,19 & 14,22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O Gemini apresentou o maior custo total, seguido pelo GPT e pelo GLM. Para os três modelos, o prompt direto apresentou o menor custo, seguido pelo agente único e pela estratégia multiagente.
+Considerando os valores agregados, a estratégia multiagente apresentou um custo aproximadamente 5,3 vezes maior que o do prompt direto.
+
+O experimento exploratório de troca do modelo do juiz acrescentou US\$~7,05 em cobranças confirmadas, totalizando US\$~21,27 nos dois experimentos. 
+Esses valores não incluem os experimentos preliminares e os testes realizados durante o desenvolvimento.
+
+\section{Limitações}
+\label{sec:met-ameacas}
+Considerando os recursos financeiros disponíveis, o experimento principal foi realizado com uma amostra de 30 estudos e três modelos de linguagem. 
+Os resultados devem, portanto, ser interpretados no contexto da amostra e das configurações experimentais adotadas neste trabalho.
+
+De forma complementar, a avaliação médica das justificativas abrangeu 21 respostas de três estudos, selecionados com prioridade para artigos curtos. 
+A revisão humana de todas as respostas produzidas exigiria um esforço considerável, o que limita a abrangência dessa avaliação. 
+Por envolver uma amostra reduzida e um único médico avaliador, seus resultados possuem caráter descritivo e se restringem às respostas examinadas.
+
+Outra limitação está na própria referência humana, que também está sujeita a diferenças de interpretação entre os revisores.
+\textcite{hartling2013reliability}, ao avaliarem a concordância entre dois revisores em 154 ensaios,
+observaram valores de kappa entre 0,24 e 0,37 na maioria dos domínios, com exceção da geração da sequência aleatória,
+cujo valor foi 0,79. As divergências decorreram de diferentes interpretações da ferramenta,
+e não apenas das informações identificadas nos artigos.
+\textcite{bertizzolo2019disagreements}, ao compararem avaliações de 1.604 ensaios incluídos em mais de uma
+revisão Cochrane, encontraram concordância entre 57\% e 81\%, conforme o domínio.
+A interpretação diferente das mesmas informações foi a principal fonte das divergências examinadas em profundidade.
+
+Esses resultados mostram que a atribuição das categorias pode variar mesmo entre revisores humanos. 
+Nesse sentido, e a concordância com a referência não garante que a justificativa produzida pelo modelo seja adequada, 
+assim como a divergência não implica necessariamente uma interpretação incorreta das evidências.

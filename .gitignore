@@ -34,3 +34,8 @@ apresentacao.pdf
 poster.pdf
 artigo.pdf
 colinha.pdf
+monografia.pdf
+
+# macOS e restos do editor
+.DS_Store
+*-SAVE-ERROR

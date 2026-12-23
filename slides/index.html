@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avaliação de risco de viés com modelos de linguagem</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+
+<svg class="icones" aria-hidden="true">
+  <defs>
+    <marker id="ponta" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0D6877"/></marker>
+    <marker id="ponta-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4F6D8F"/></marker><marker id="ponta-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A3F73"/></marker>
+    <symbol id="i-passo1" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4zM10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.5M12 14.2v.1"/></symbol>
+    <symbol id="i-passo2" viewBox="0 0 24 24"><path d="M4 7h4M12 7h8M4 12h10M18 12h2M4 17h2M10 17h10"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-passo3" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5.5H6v15h12v-15h-3M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-passo4" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-passo5" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9l2 2 4-4M8.5 15h7"/></symbol>
+    <symbol id="i-passo6" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M9.5 5v14M14.5 5v14"/></symbol>
+    <symbol id="i-passo7" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-passo8" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-5h3v5M10.5 20V9h3v11M16 20V4h3v16"/></symbol>
+    <symbol id="i-passo9" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16.5l1.5 1.5 3-3"/></symbol>
+    <symbol id="i-passo10" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M6 7h.1M8.5 7h.1"/></symbol>
+    <symbol id="i-tela" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 5v14M12 9h6M12 12.5h6M12 16h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2 4.4 4.4 0 0 1 17 18z"/></symbol>
+    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h13"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 13h8v4H8z"/><path d="M8 7h8M8 10h5"/></symbol>
+    <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
+    <symbol id="i-modelo" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2zM19 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-estrutura" viewBox="0 0 24 24"><path d="M9 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></symbol>
+    <symbol id="i-citacao" viewBox="0 0 24 24"><path d="M4 6h10M4 10h7M4 14h5"/><circle cx="15" cy="14" r="4.5"/><path d="M18.3 17.3L21 20M13.3 14l1.2 1.2 2.2-2.2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1 · TÍTULO ============ -->
+<section class="slide capa" id="s01">
+  <h1 class="titulo">Avaliação de risco de viés<br>com modelos de linguagem</h1>
+  <div class="subtitulo">Uma plataforma de apoio à revisão sistemática, do prompt direto ao sistema multiagente</div>
+  <div class="autora">Thainara de Assis Goulart</div>
+  <div class="orientadores">Prof. Dr. Renato Vicente<br>Dr. Luiz Felipe Guain Teixeira</div>
+  <svg class="forma" viewBox="0 0 640 1080" aria-hidden="true">
+    <polygon points="250,0 640,0 640,1080 470,1080" fill="#142D69"/>
+    <polygon points="380,0 640,0 640,640" fill="#0D6877" opacity=".92"/>
+    <polygon points="640,300 640,1080 300,1080" fill="#0D6877" opacity=".55"/>
+    <polygon points="640,700 640,1080 420,1080" fill="#1E5A36" opacity=".9"/>
+    <polygon points="120,0 250,0 470,1080 430,1080" fill="#8FD0DA" opacity=".35"/>
+    <line x1="60" y1="0" x2="380" y2="1080" stroke="#142D69" stroke-width="1.5" opacity=".25"/>
+  </svg>
+  <div class="logos">
+    <img src="img/ime.png" alt="IME">
+    <img src="img/usp-preto.png" alt="USP">
+    <img class="alto" src="img/unifesp.png" alt="UNIFESP">
+    <span class="mascara ciaam" role="img" aria-label="CIAAM"></span>
+    <img class="baixo" src="img/telus.png" alt="TELUS Digital">
+    <span class="mascara acs" role="img" aria-label="ACS"></span>
+  </div>
+</section>
+
+<!-- ============ 2 · CONTEXTO ============ -->
+<section class="slide" id="s02" data-palavra="Contexto">
+  <div class="rotulo">Contexto</div><div class="linha"></div>
+  <h2 class="titulo">O que é uma revisão sistemática?</h2>
+  <div class="tres-ideias">
+    <p><b>Revisões sistemáticas</b> reúnem e avaliam os estudos para responder a uma pergunta, seguindo critérios previamente definidos.</p>
+    <p>Seu objetivo é produzir <b>resultados confiáveis</b> que possam auxiliar na tomada de decisões.</p>
+    <p>Na <b>medicina baseada em evidências</b>, por exemplo, ajudam a avaliar os benefícios e riscos de diferentes tratamentos.</p>
+  </div>
+  <div class="fases">
+    <div class="fase"><div class="fase-nome">Planejar</div>
+      <div class="passo"><span class="n">1</span><svg viewBox="0 0 24 24"><use href="#i-passo1"/></svg><span>Formular a pergunta</span></div>
+      <div class="passo"><span class="n">2</span><svg viewBox="0 0 24 24"><use href="#i-passo2"/></svg><span>Definir critérios e grupos</span></div>
+      <div class="passo"><span class="n">3</span><svg viewBox="0 0 24 24"><use href="#i-passo3"/></svg><span>Planejar os métodos</span></div>
+    </div>
+    <div class="fase"><div class="fase-nome">Buscar</div>
+      <div class="passo"><span class="n">4</span><svg viewBox="0 0 24 24"><use href="#i-passo4"/></svg><span>Buscar os estudos</span></div>
+      <div class="passo"><span class="n">5</span><svg viewBox="0 0 24 24"><use href="#i-passo5"/></svg><span>Selecionar os estudos</span></div>
+    </div>
+    <div class="fase"><div class="fase-nome">Avaliar</div>
+      <div class="passo"><span class="n">6</span><svg viewBox="0 0 24 24"><use href="#i-passo6"/></svg><span>Coletar os dados</span></div>
+      <div class="passo"><span class="n">7</span><svg viewBox="0 0 24 24"><use href="#i-passo7"/></svg><span>Avaliar o risco de viés</span></div>
+    </div>
+    <div class="fase"><div class="fase-nome">Concluir</div>
+      <div class="passo"><span class="n">8</span><svg viewBox="0 0 24 24"><use href="#i-passo8"/></svg><span>Analisar e apresentar resultados</span></div>
+      <div class="passo"><span class="n">9</span><svg viewBox="0 0 24 24"><use href="#i-passo9"/></svg><span>Interpretar e concluir</span></div>
+      <div class="passo"><span class="n">10</span><svg viewBox="0 0 24 24"><use href="#i-passo10"/></svg><span>Atualizar a revisão</span></div>
+    </div>
+  </div>
+  <div class="nota" style="margin-top:14px">Os passos de uma revisão Cochrane, em quatro fases.</div>
+</section>
+
+<!-- ============ 3 · ROB 1 ============ -->
+
+<!-- ============ 4 · PROBLEMA ============ -->
+<section class="slide escuro" id="s03" data-palavra="Problema">
+  <div class="rotulo">Problema</div><div class="linha"></div>
+  <h2 class="titulo">É um processo demorado</h2>
+  <div class="numeros">
+    <div class="numero-grande">
+      <div class="valor">67,3 <small>semanas</small></div>
+      <div class="oque">em média, do início de uma revisão à sua publicação <sup class="ref">[1]</sup></div>
+      <div class="nota">192 revisões, com equipes de cinco pessoas em média</div>
+    </div>
+    <div class="numero-grande">
+      <div class="valor">20,7 <small>minutos</small></div>
+      <div class="oque">em média, por ensaio, para avaliar o risco de viés de um único desfecho <sup class="ref">[2]</sup></div>
+      <div class="nota">dois revisores, juntos, incluindo o tempo de consenso</div>
+    </div>
+    <div class="numero-grande">
+      <div class="valor">2 <small>revisores</small></div>
+      <div class="oque">ou mais, julgando de forma independente, é o que a Cochrane recomenda <sup class="ref">[3]</sup></div>
+      <div class="nota">a avaliação envolve interpretação</div>
+    </div>
+  </div>
+  <div class="nota fontes"><span>[1] Borah et al. (2017)</span><span>[2] Hartling et al. (2009)</span><span>[3] Higgins e Green (2011)</span></div>
+</section>
+
+<!-- ============ 5 · OBJETIVO ============ -->
+<section class="slide" id="s04" data-palavra="Objetivo">
+  <div class="rotulo">Objetivo</div><div class="linha"></div>
+  <h2 class="titulo">Contribuições</h2>
+  <div class="contribuicoes">
+    <div class="contribuicao"><span class="n">1</span><div class="t"><b>Uma plataforma de apoio</b>que sugere o julgamento de cada domínio, com justificativa e evidências rastreáveis no artigo</div></div>
+    <div class="contribuicao"><span class="n">2</span><div class="t"><b>A comparação de três estratégias</b>para gerar as sugestões: prompt direto, agente único e sistema multiagente</div></div>
+  </div>
+  <div class="fases reduzido">
+    <div class="fase"><div class="fase-nome">Planejar</div>
+      <div class="passo"><span class="n">1</span><svg viewBox="0 0 24 24"><use href="#i-passo1"/></svg><span>Formular a pergunta</span></div>
+      <div class="passo"><span class="n">2</span><svg viewBox="0 0 24 24"><use href="#i-passo2"/></svg><span>Definir critérios e grupos</span></div>
+      <div class="passo"><span class="n">3</span><svg viewBox="0 0 24 24"><use href="#i-passo3"/></svg><span>Planejar os métodos</span></div>
+    </div>
+    <div class="fase"><div class="fase-nome">Buscar</div>
+      <div class="passo"><span class="n">4</span><svg viewBox="0 0 24 24"><use href="#i-passo4"/></svg><span>Buscar os estudos</span></div>
+      <div class="passo"><span class="n">5</span><svg viewBox="0 0 24 24"><use href="#i-passo5"/></svg><span>Selecionar os estudos</span></div>
+    </div>
+    <div class="fase acesa"><div class="fase-nome">Avaliar</div>
+      <div class="passo"><span class="n">6</span><svg viewBox="0 0 24 24"><use href="#i-passo6"/></svg><span>Coletar os dados</span></div>
+      <div class="passo"><span class="n">7</span><svg viewBox="0 0 24 24"><use href="#i-passo7"/></svg><span>Avaliar o risco de viés</span></div>
+      <div class="aqui">a plataforma atua aqui</div>
+    </div>
+    <div class="fase"><div class="fase-nome">Concluir</div>
+      <div class="passo"><span class="n">8</span><svg viewBox="0 0 24 24"><use href="#i-passo8"/></svg><span>Analisar e apresentar resultados</span></div>
+      <div class="passo"><span class="n">9</span><svg viewBox="0 0 24 24"><use href="#i-passo9"/></svg><span>Interpretar e concluir</span></div>
+      <div class="passo"><span class="n">10</span><svg viewBox="0 0 24 24"><use href="#i-passo10"/></svg><span>Atualizar a revisão</span></div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s05" data-palavra="Contexto">
+  <div class="rotulo">Contexto</div><div class="linha"></div>
+  <h2 class="titulo">O instrumento RoB 1</h2>
+  <div class="duas">
+    <div>
+      <p class="legenda-tabela">Os sete domínios de risco de viés (RoB 1) definidos pela <b>Cochrane</b></p>
+      <table class="tabela dominios">
+        <tr><th colspan="2">Domínio</th></tr>
+        <tr><td class="cod">D1</td><td>Geração da sequência aleatória</td></tr>
+        <tr><td class="cod">D2</td><td>Ocultação da alocação</td></tr>
+        <tr><td class="cod">D3</td><td>Cegamento de participantes e profissionais</td></tr>
+        <tr><td class="cod">D4</td><td>Cegamento da avaliação de desfechos</td></tr>
+        <tr><td class="cod">D5</td><td>Dados incompletos de desfechos</td></tr>
+        <tr><td class="cod">D6</td><td>Relato seletivo</td></tr>
+        <tr><td class="cod">D7</td><td>Outras fontes de viés</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="subrotulo">Três julgamentos por domínio</div>
+      <div class="categoria"><span class="simbolo baixo">+</span><div class="desc"><b>baixo risco</b>é improvável que um viés comprometa os resultados</div></div>
+      <div class="categoria"><span class="simbolo alto">−</span><div class="desc"><b>alto risco</b>há evidências de risco de uma distorção relevante</div></div>
+      <div class="categoria"><span class="simbolo incerto">?</span><div class="desc"><b>risco incerto</b>as informações disponíveis ou a incerteza sobre seu impacto não permitem concluir por baixo ou alto</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · ARQUITETURA ============ -->
+<section class="slide" id="s06" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma</div><div class="linha"></div>
+  <h2 class="titulo">Arquitetura</h2>
+  <img class="arq-mono" src="img/arquitetura-monografia.png" alt="Arquitetura geral da plataforma: o navegador acessa a interface web, que aciona o processamento (módulo de extração e serviço de julgamento); o processamento usa o banco de dados e o serviço de julgamento chama a API dos modelos.">
+  <div class="tecs">
+    <div><b>Interface web</b>React · TypeScript</div>
+    <div><b>Servidor</b>Python · FastAPI</div>
+    <div><b>Extração</b>MinerU</div>
+    <div><b>Modelos</b>OpenRouter</div>
+    <div><b>Banco de dados</b>SQLite</div>
+  </div>
+</section>
+
+<!-- ============ 7 · INTERFACE WEB ============ -->
+<section class="slide telaslide" id="s07" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · interface web</div><div class="linha"></div>
+  <h2 class="titulo">Envio dos artigos</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1413,176 1512,176 1640,272 1285,272"/><path d="M1413 176L1285 272 M1512 176L1640 272"/></svg>
+  <div class="moldura">
+    <div class="print"><img src="img/tela-envio.jpg" alt="Tela de envio de artigos"><span class="realce" style="left:29.56%;top:18.89%;width:55.11%;height:28.22%"></span></div>
+    <div class="tela-lado">
+    </div>
+  </div>
+</section>
+
+<section class="slide telaslide" id="s08" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · interface web</div><div class="linha"></div>
+  <h2 class="titulo">Acompanhamento do processamento</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1413,176 1512,176 1640,272 1285,272"/><path d="M1413 176L1285 272 M1512 176L1640 272"/></svg>
+  <div class="moldura">
+    <div class="print"><img src="img/tela-artigos.jpg" alt="Tela com a lista de artigos e o estado de cada um"><span class="realce" style="left:29.56%;top:37.89%;width:55.11%;height:15.00%"><b>1</b></span><span class="realce" style="left:29.56%;top:53.00%;width:55.11%;height:7.44%"><b>2</b></span></div>
+    <div class="tela-lado">
+      <div class="passo-tela">Legenda</div>
+        <div class="tela-leg"><b>1</b><span>Em andamento, em segundo plano</span></div>
+        <div class="tela-leg"><b>2</b><span>Falha avisada, com nova tentativa</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide telaslide" id="s09" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · interface web</div><div class="linha"></div>
+  <h2 class="titulo">A avaliação, domínio por domínio</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1413,176 1512,176 1640,272 1285,272"/><path d="M1413 176L1285 272 M1512 176L1640 272"/></svg>
+  <div class="moldura">
+    <div class="print"><img src="img/tela-avaliacao.jpg" alt="Tela de avaliação por domínio"><span class="realce" style="left:61.33%;top:40.11%;width:36.89%;height:7.44%"><b>1</b></span><span class="realce" style="left:26.11%;top:63.11%;width:14.44%;height:5.56%"><b>2</b></span><span class="realce" style="left:61.33%;top:63.33%;width:36.89%;height:13.33%"><b>3</b></span></div>
+    <div class="tela-lado">
+      <div class="passo-tela">Legenda</div>
+        <div class="tela-leg"><b>1</b><span>Citação, com a página</span></div>
+        <div class="tela-leg"><b>2</b><span>Trecho destacado no PDF</span></div>
+        <div class="tela-leg"><b>3</b><span>Decisão do revisor</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide telaslide" id="s10" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · interface web</div><div class="linha"></div>
+  <h2 class="titulo">Resumo do artigo revisado</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1413,176 1512,176 1640,272 1285,272"/><path d="M1413 176L1285 272 M1512 176L1640 272"/></svg>
+  <div class="moldura">
+    <div class="print"><img src="img/tela-resumo.jpg" alt="Tela de resumo do artigo revisado"><span class="realce" style="left:33.22%;top:21.33%;width:47.78%;height:15.56%"><b>1</b></span><span class="realce" style="left:33.22%;top:87.78%;width:47.78%;height:11.78%"><b>2</b></span></div>
+    <div class="tela-lado">
+      <div class="passo-tela">Legenda</div>
+        <div class="tela-leg"><b>1</b><span>Revisor e modelo, lado a lado</span></div>
+        <div class="tela-leg"><b>2</b><span>Onde o revisor divergiu</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide telaslide" id="s11" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · interface web</div><div class="linha"></div>
+  <h2 class="titulo">Resultados da revisão</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1413,176 1512,176 1640,272 1285,272"/><path d="M1413 176L1285 272 M1512 176L1640 272"/></svg>
+  <div class="moldura">
+    <div class="print"><img src="img/tela-resultados-dois-artigos.jpg" alt="Tela de resultados da revisão"><span class="realce" style="left:29.56%;top:18.89%;width:55.11%;height:19.67%"><b>1</b></span><span class="realce" style="left:75.94%;top:10.89%;width:8.67%;height:5.89%"><b>2</b></span></div>
+    <div class="tela-lado">
+      <div class="passo-tela">Legenda</div>
+        <div class="tela-leg"><b>1</b><span>Julgamentos por artigo e domínio</span></div>
+        <div class="tela-leg"><b>2</b><span>Exportar a planilha</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · EXTRAÇÃO ============ -->
+<section class="slide proc" id="s12" data-palavra="Plataforma">
+  <div class="rotulo">Plataforma · processamento</div><div class="linha"></div>
+  <h2 class="titulo">Do artigo ao julgamento</h2>
+  <div class="zoom-arq" aria-hidden="true"><img src="img/arquitetura-monografia.png" alt=""><span class="foco"></span></div>
+  <svg class="zoom-cone" viewBox="0 0 1920 1080" aria-hidden="true"><polygon points="1542,252 1669,252 1790,316 1420,316"/><path d="M1542 252L1420 316 M1669 252L1790 316"/></svg>
+  <div class="moldura">
+    <div class="grupo">
+      <div class="grupo-nome">Módulo de extração</div>
+      <div class="caixas"><div class="cx">PDF do artigo<small>enviado pelo revisor</small></div><i class="seta"></i><div class="cx">MinerU<small>ferramenta de extração</small></div><i class="seta"></i><div class="cx">Conteúdo extraído<small>texto, tabelas, imagens e posição na página</small></div></div>
+    </div>
+    <i class="seta baixo"></i>
+    <div class="grupo">
+      <div class="grupo-nome">Serviço de julgamento</div>
+      <div class="caixas"><div class="cx">Monta o prompt<small>artigo, imagens e instruções</small></div><i class="seta"></i><div class="cx">Modelo julga<small>via OpenRouter</small></div><i class="seta"></i><div class="cx">Confere a estrutura<small>formato e campos da resposta</small></div><i class="seta"></i><div class="cx">Confere as citações<small>cada trecho está no artigo?</small></div></div>
+    </div>
+  </div>
+  <p class="leitura">O modelo lê o <b>conteúdo extraído</b>, e não o arquivo original: cada citação é comparada com esse texto, e a plataforma busca identificar a <b>página</b> e a <b>localização</b> do trecho no PDF.</p>
+</section>
+
+<!-- ============ 10 · ESTRATÉGIAS ============ -->
+<section class="slide estr passo1" id="s13" data-palavra="Estratégias">
+  <div class="rotulo">Estratégias</div><div class="linha"></div>
+  <h2 class="titulo">As três estratégias</h2>
+  <div class="estrategias">
+    <div class="estrategia"><div class="nome">Prompt direto</div><svg width="1010" height="110" viewBox="0 0 1010 110"><rect class="cx" x="2" y="10" width="230" height="90" rx="10"/><text x="117" y="49"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="20" width="330" height="70" rx="10"/><text x="505" y="64">Modelo</text><rect class="cx" x="778" y="20" width="230" height="70" rx="10"/><text x="893" y="64">Julgamentos</text><path class="seta" d="M232 55H332" marker-end="url(#ponta)"/><path class="seta" d="M670 55H770" marker-end="url(#ponta)"/></svg><div class="muda"><b>Uma chamada</b> ao modelo, sem ferramentas ou outros agentes</div></div>
+    <div class="estrategia"><div class="nome">Agente único</div><svg width="1010" height="190" viewBox="0 0 1010 190"><rect class="cx" x="2" y="5" width="230" height="90" rx="10"/><text x="117" y="44"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="15" width="330" height="70" rx="10"/><text x="505" y="59">Agente</text><rect class="ag" x="340" y="128" width="330" height="58" rx="10"/><text x="505" y="166">Ferramentas</text><rect class="cx" x="778" y="15" width="230" height="70" rx="10"/><text x="893" y="59">Julgamentos</text><path class="seta" d="M232 50H332" marker-end="url(#ponta)"/><path class="seta" d="M670 50H770" marker-end="url(#ponta)"/><path class="seta" d="M460 85V122" marker-end="url(#ponta)"/><path class="seta" d="M550 128V91" marker-end="url(#ponta)"/></svg><div class="muda">Busca, relê e <b>confere as citações</b></div></div>
+    <div class="estrategia"><div class="nome">Multiagente</div><svg width="1010" height="170" viewBox="0 0 1010 170"><rect class="cx" x="2" y="40" width="230" height="90" rx="10"/><text x="117" y="79"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="330" y="8" width="240" height="64" rx="10"/><text x="450" y="49">Avaliador A</text><rect class="ag" x="330" y="98" width="240" height="64" rx="10"/><text x="450" y="139">Avaliador B</text><rect class="ag" x="640" y="50" width="100" height="70" rx="10"/><text x="690" y="94">Juiz</text><rect class="cx" x="808" y="50" width="200" height="70" rx="10"/><text x="908" y="94">Julgamentos</text><path class="seta" d="M232 85L322 42" marker-end="url(#ponta)"/><path class="seta" d="M232 85L322 128" marker-end="url(#ponta)"/><path class="seta" d="M570 40L632 74" marker-end="url(#ponta)"/><path class="seta" d="M570 130L632 96" marker-end="url(#ponta)"/><path class="seta" d="M740 85H800" marker-end="url(#ponta)"/></svg><div class="muda">A e B avaliam de forma independente. <b>O juiz decide</b>, sem votação nem debate.</div></div>
+  </div>
+</section>
+
+<section class="slide estr passo2" id="s14" data-palavra="Estratégias">
+  <div class="rotulo">Estratégias</div><div class="linha"></div>
+  <h2 class="titulo">As três estratégias</h2>
+  <div class="estrategias">
+    <div class="estrategia"><div class="nome">Prompt direto</div><svg width="1010" height="110" viewBox="0 0 1010 110"><rect class="cx" x="2" y="10" width="230" height="90" rx="10"/><text x="117" y="49"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="20" width="330" height="70" rx="10"/><text x="505" y="64">Modelo</text><rect class="cx" x="778" y="20" width="230" height="70" rx="10"/><text x="893" y="64">Julgamentos</text><path class="seta" d="M232 55H332" marker-end="url(#ponta)"/><path class="seta" d="M670 55H770" marker-end="url(#ponta)"/></svg><div class="muda"><b>Uma chamada</b> ao modelo, sem ferramentas ou outros agentes</div></div>
+    <div class="estrategia"><div class="nome">Agente único</div><svg width="1010" height="190" viewBox="0 0 1010 190"><rect class="cx" x="2" y="5" width="230" height="90" rx="10"/><text x="117" y="44"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="15" width="330" height="70" rx="10"/><text x="505" y="59">Agente</text><rect class="ag" x="340" y="128" width="330" height="58" rx="10"/><text x="505" y="166">Ferramentas</text><rect class="cx" x="778" y="15" width="230" height="70" rx="10"/><text x="893" y="59">Julgamentos</text><path class="seta" d="M232 50H332" marker-end="url(#ponta)"/><path class="seta" d="M670 50H770" marker-end="url(#ponta)"/><path class="seta" d="M460 85V122" marker-end="url(#ponta)"/><path class="seta" d="M550 128V91" marker-end="url(#ponta)"/></svg><div class="muda">Busca, relê e <b>confere as citações</b></div></div>
+    <div class="estrategia"><div class="nome">Multiagente</div><svg width="1010" height="170" viewBox="0 0 1010 170"><rect class="cx" x="2" y="40" width="230" height="90" rx="10"/><text x="117" y="79"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="330" y="8" width="240" height="64" rx="10"/><text x="450" y="49">Avaliador A</text><rect class="ag" x="330" y="98" width="240" height="64" rx="10"/><text x="450" y="139">Avaliador B</text><rect class="ag" x="640" y="50" width="100" height="70" rx="10"/><text x="690" y="94">Juiz</text><rect class="cx" x="808" y="50" width="200" height="70" rx="10"/><text x="908" y="94">Julgamentos</text><path class="seta" d="M232 85L322 42" marker-end="url(#ponta)"/><path class="seta" d="M232 85L322 128" marker-end="url(#ponta)"/><path class="seta" d="M570 40L632 74" marker-end="url(#ponta)"/><path class="seta" d="M570 130L632 96" marker-end="url(#ponta)"/><path class="seta" d="M740 85H800" marker-end="url(#ponta)"/></svg><div class="muda">A e B avaliam de forma independente. <b>O juiz decide</b>, sem votação nem debate.</div></div>
+  </div>
+</section>
+
+<section class="slide estr passo3" id="s15" data-palavra="Estratégias">
+  <div class="rotulo">Estratégias</div><div class="linha"></div>
+  <h2 class="titulo">As três estratégias</h2>
+  <div class="estrategias">
+    <div class="estrategia"><div class="nome">Prompt direto</div><svg width="1010" height="110" viewBox="0 0 1010 110"><rect class="cx" x="2" y="10" width="230" height="90" rx="10"/><text x="117" y="49"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="20" width="330" height="70" rx="10"/><text x="505" y="64">Modelo</text><rect class="cx" x="778" y="20" width="230" height="70" rx="10"/><text x="893" y="64">Julgamentos</text><path class="seta" d="M232 55H332" marker-end="url(#ponta)"/><path class="seta" d="M670 55H770" marker-end="url(#ponta)"/></svg><div class="muda"><b>Uma chamada</b> ao modelo, sem ferramentas ou outros agentes</div></div>
+    <div class="estrategia"><div class="nome">Agente único</div><svg width="1010" height="190" viewBox="0 0 1010 190"><rect class="cx" x="2" y="5" width="230" height="90" rx="10"/><text x="117" y="44"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="340" y="15" width="330" height="70" rx="10"/><text x="505" y="59">Agente</text><rect class="ag" x="340" y="128" width="330" height="58" rx="10"/><text x="505" y="166">Ferramentas</text><rect class="cx" x="778" y="15" width="230" height="70" rx="10"/><text x="893" y="59">Julgamentos</text><path class="seta" d="M232 50H332" marker-end="url(#ponta)"/><path class="seta" d="M670 50H770" marker-end="url(#ponta)"/><path class="seta" d="M460 85V122" marker-end="url(#ponta)"/><path class="seta" d="M550 128V91" marker-end="url(#ponta)"/></svg><div class="muda">Busca, relê e <b>confere as citações</b></div></div>
+    <div class="estrategia"><div class="nome">Multiagente</div><svg width="1010" height="170" viewBox="0 0 1010 170"><rect class="cx" x="2" y="40" width="230" height="90" rx="10"/><text x="117" y="79"><tspan x="117">Artigo e</tspan> <tspan x="117" dy="30">critérios</tspan></text><rect class="ag" x="330" y="8" width="240" height="64" rx="10"/><text x="450" y="49">Avaliador A</text><rect class="ag" x="330" y="98" width="240" height="64" rx="10"/><text x="450" y="139">Avaliador B</text><rect class="ag" x="640" y="50" width="100" height="70" rx="10"/><text x="690" y="94">Juiz</text><rect class="cx" x="808" y="50" width="200" height="70" rx="10"/><text x="908" y="94">Julgamentos</text><path class="seta" d="M232 85L322 42" marker-end="url(#ponta)"/><path class="seta" d="M232 85L322 128" marker-end="url(#ponta)"/><path class="seta" d="M570 40L632 74" marker-end="url(#ponta)"/><path class="seta" d="M570 130L632 96" marker-end="url(#ponta)"/><path class="seta" d="M740 85H800" marker-end="url(#ponta)"/></svg><div class="muda">A e B avaliam de forma independente. <b>O juiz decide</b>, sem votação nem debate.</div></div>
+  </div>
+</section>
+
+<!-- ============ 11 · MÉTODO ============ -->
+<section class="slide orig" id="s16" data-palavra="Método">
+  <div class="rotulo">Método</div><div class="linha"></div>
+  <h2 class="titulo">Como foram comparadas</h2>
+  <div class="numeros compacto">
+    <div class="numero-grande"><div class="valor">30 <small>ensaios</small></div><div class="oque">clínicos randomizados, com julgamentos humanos de referência</div></div>
+    <div class="numero-grande"><div class="valor">3 <small>modelos</small></div><div class="oque">Gemini 2.5 Flash, GPT-5.6 Luna e <span class="junto">GLM-5.3-Flash</span>, sem treinamento adicional</div></div>
+    <div class="numero-grande"><div class="valor">2 <small>repetições</small></div><div class="oque">por modelo e por estratégia</div></div>
+  </div>
+  <div class="medidas">
+    <div class="medida"><b>Acurácia</b>julgamentos iguais aos da referência</div>
+    <div class="medida"><b>kappa de Cohen</b>concordância com a referência, descontadas as coincidências ao acaso<br>0: igual ao acaso, 1: perfeita</div>
+    <div class="medida"><b>F1 por categoria</b>média harmônica de precisão e <i>recall</i>, em cada categoria<br>baixo, alto e incerto</div>
+    <div class="medida"><b>Bootstrap por estudo</b>intervalos de confiança de 95% das métricas</div>
+  </div>
+</section>
+
+<!-- ============ 12 · CONCORDÂNCIA ============ -->
+<section class="slide orig" id="s17" data-palavra="Resultados">
+  <div class="rotulo">Concordância com a referência</div><div class="linha"></div>
+  <h2 class="titulo">Mais complexidade não trouxe mais concordância</h2>
+  <p class="legenda-tabela">Concordância com a referência por estratégia</p>
+  <table class="tabela poster">
+    <tr><th>Estratégia</th><th>Acurácia (IC 95%)</th><th>Kappa médio (IC 95%)</th></tr>
+    <tr><td>Prompt direto</td><td><b>60,9%</b> [56,0; 66,0]</td><td><b>0,374</b> [0,288; 0,453]</td></tr>
+    <tr><td>Agente único</td><td>59,6% [54,9; 64,7]</td><td>0,349 [0,276; 0,420]</td></tr>
+    <tr><td>Multiagente</td><td>59,0% [53,8; 64,3]</td><td>0,342 [0,261; 0,422]</td></tr>
+  </table>
+  <p class="leitura abaixo-tabela">As três estratégias ficaram próximas. As diferenças entre elas <b>não foram estatisticamente significativas</b>.</p>
+</section>
+
+<section class="slide orig" id="s18" data-palavra="Resultados">
+  <div class="rotulo">Desempenho por categoria</div><div class="linha"></div>
+  <h2 class="titulo">O menor F1 foi o de alto risco</h2>
+  <p class="legenda-tabela">Precisão, <i>recall</i> e F1 por categoria de risco e estratégia</p>
+  <table class="tabela poster categorias">
+    <tr class="grupos"><th></th><th colspan="3"><span>Baixo risco</span></th><th colspan="3"><span>Risco incerto</span></th><th colspan="3"><span>Alto risco</span></th></tr>
+    <tr><th>Estratégia</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th></tr>
+    <tr><td>Prompt direto</td><td>83,5%</td><td><b>58,7%</b></td><td><b>0,685</b></td><td><b>44,4%</b></td><td>72,3%</td><td>0,549</td><td>50,5%</td><td><b>47,9%</b></td><td><b>0,490</b></td></tr>
+    <tr><td>Agente único</td><td><b>83,9%</b></td><td>58,5%</td><td>0,683</td><td>43,1%</td><td><b>77,1%</b></td><td><b>0,553</b></td><td>46,5%</td><td>31,3%</td><td>0,370</td></tr>
+    <tr><td>Multiagente</td><td>82,6%</td><td>56,6%</td><td>0,664</td><td>42,4%</td><td>76,3%</td><td>0,549</td><td><b>51,5%</b></td><td>35,9%</td><td>0,419</td></tr>
+  </table>
+</section>
+
+<section class="slide orig" id="s19" data-palavra="Resultados">
+  <div class="rotulo">Desempenho por categoria</div><div class="linha"></div>
+  <h2 class="titulo">O menor F1 foi o de alto risco</h2>
+  <p class="legenda-tabela">Precisão, <i>recall</i> e F1 por categoria de risco e estratégia</p>
+  <div class="circulos">
+  <table class="tabela poster categorias">
+    <tr class="grupos"><th></th><th colspan="3"><span>Baixo risco</span></th><th colspan="3"><span>Risco incerto</span></th><th colspan="3"><span>Alto risco</span></th></tr>
+    <tr><th>Estratégia</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th><th>Precisão</th><th><i>Recall</i></th><th>F1</th></tr>
+    <tr><td>Prompt direto</td><td>83,5%</td><td><b>58,7%</b></td><td><b>0,685</b></td><td><b>44,4%</b></td><td>72,3%</td><td>0,549</td><td>50,5%</td><td><b>47,9%</b></td><td><b>0,490</b></td></tr>
+    <tr><td>Agente único</td><td><b>83,9%</b></td><td>58,5%</td><td>0,683</td><td>43,1%</td><td><b>77,1%</b></td><td><b>0,553</b></td><td>46,5%</td><td>31,3%</td><td>0,370</td></tr>
+    <tr><td>Multiagente</td><td>82,6%</td><td>56,6%</td><td>0,664</td><td>42,4%</td><td>76,3%</td><td>0,549</td><td><b>51,5%</b></td><td>35,9%</td><td>0,419</td></tr>
+  </table>
+    <span class="circ" style="left:620px"></span><span class="circ" style="left:1092px"></span><span class="circ" style="left:1564px"></span>
+  </div>
+  <div class="defs">
+    <div><b>Precisão em alto risco</b><span>dos julgamentos em que o modelo atribui alto risco, quantos a referência também classifica como alto risco</span></div>
+    <div><b><i>Recall</i> em alto risco</b><span>dos casos que a referência classifica como alto risco, quantos o modelo identificou</span></div>
+  </div>
+</section>
+
+<!-- ============ 13 · POR DOMÍNIO ============ -->
+<section class="slide orig" id="s20" data-palavra="Resultados">
+  <div class="rotulo">Desempenho por categoria</div><div class="linha"></div>
+  <h2 class="titulo">Os modelos atribuem “incerto” com muito mais frequência</h2>
+  <div class="lado">
+    <div>
+  <svg class="fluxo-categorias" width="1070" height="490" viewBox="0 0 1070 490">
+    <path class="igual" d="M307.6 56.0C508.5 56.0 553.1 56.0 754.0 56.0L754.0 179.5C553.1 179.5 508.5 179.5 307.6 179.5Z"/>
+    <path class="dif" d="M307.6 179.5C508.5 179.5 553.1 224.0 754.0 224.0L754.0 237.8C553.1 237.8 508.5 193.3 307.6 193.3Z"/>
+    <path class="dif" d="M307.6 193.3C508.5 193.3 553.1 288.1 754.0 288.1L754.0 363.9C553.1 363.9 508.5 269.2 307.6 269.2Z"/>
+    <path class="dif" d="M307.6 289.0C508.5 289.0 553.1 179.5 754.0 179.5L754.0 186.5C553.1 186.5 508.5 296.0 307.6 296.0Z"/>
+    <path class="igual" d="M307.6 296.0C508.5 296.0 553.1 237.8 754.0 237.8L754.0 259.8C553.1 259.8 508.5 318.0 307.6 318.0Z"/>
+    <path class="dif" d="M307.6 318.0C508.5 318.0 553.1 363.9 754.0 363.9L754.0 392.3C553.1 392.3 508.5 346.3 307.6 346.3Z"/>
+    <path class="dif" d="M307.6 366.1C508.5 366.1 553.1 186.5 754.0 186.5L754.0 204.2C553.1 204.2 508.5 383.8 307.6 383.8Z"/>
+    <path class="dif" d="M307.6 383.8C508.5 383.8 553.1 259.8 754.0 259.8L754.0 268.3C553.1 268.3 508.5 392.3 307.6 392.3Z"/>
+    <path class="igual" d="M307.6 392.3C508.5 392.3 553.1 392.3 754.0 392.3L754.0 471.8C553.1 471.8 508.5 471.8 307.6 471.8Z"/>
+    <rect class="no baixo" x="250.0" y="56.0" width="57.6" height="213.2"/><text x="235.6" y="171.6" text-anchor="end">baixo · 56,7%</text>
+    <rect class="no baixo" x="754.0" y="56.0" width="57.6" height="148.2"/><text x="826.0" y="139.1" text-anchor="start">baixo · 39,4%</text>
+    <rect class="no alto" x="250.0" y="289.0" width="57.6" height="57.4"/><text x="235.6" y="326.6" text-anchor="end">alto · 15,2%</text>
+    <rect class="no alto" x="754.0" y="224.0" width="57.6" height="44.3"/><text x="826.0" y="255.1" text-anchor="start">alto · 11,8%</text>
+    <rect class="no incerto" x="250.0" y="366.1" width="57.6" height="105.7"/><text x="235.6" y="427.9" text-anchor="end">incerto · 28,1%</text>
+    <rect class="no incerto" x="754.0" y="288.1" width="57.6" height="183.7"/><text x="826.0" y="388.9" text-anchor="start">incerto · 48,8%</text>
+    <text class="cab" x="278.8" y="40">Referência</text><text class="cab" x="782.8" y="40">Modelos</text>
+  </svg>
+      <div class="legenda-cores"><span>mesma categoria da referência</span><span class="dif">categoria diferente</span></div>
+    </div>
+    <div class="texto-fluxo">
+      <p>Em comparação com a referência, os modelos classificaram <b>mais casos como risco incerto</b> e menos como baixo ou alto risco.</p>
+      <p>A classificação de baixo risco como risco incerto <b>predominou nas três estratégias</b>.</p>
+      <p>Alto risco também foi frequentemente classificado como incerto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 · POR CATEGORIA ============ -->
+<section class="slide orig" id="s21" data-palavra="Resultados">
+  <div class="rotulo">Desempenho por domínio</div><div class="linha"></div>
+  <h2 class="titulo">A concordância depende do domínio</h2>
+  <div class="mapa">
+    <span class="cab">Domínio do RoB 1</span><span class="cab c">Prompt direto</span><span class="cab c">Agente único</span><span class="cab c">Multiagente</span>
+    <span class="dom"><b>D1</b>Geração da sequência aleatória</span><span class="cel esc" style="background:#26646E">75,0%</span><span class="cel esc" style="background:#38717B">71,7%</span><span class="cel esc" style="background:#296671">74,4%</span>
+    <span class="dom"><b>D2</b>Ocultação da alocação</span><span class="cel esc" style="background:#4E818A">67,8%</span><span class="cel esc" style="background:#4E818A">67,8%</span><span class="cel esc" style="background:#52848D">67,2%</span>
+    <span class="dom"><b>D3</b>Cegamento de participantes e profissionais</span><span class="cel esc" style="background:#6A969E">62,8%</span><span class="cel" style="background:#80A6AD">58,9%</span><span class="cel" style="background:#7AA2A8">60,0%</span>
+    <span class="dom"><b>D4</b>Cegamento da avaliação de desfechos</span><span class="cel" style="background:#8AADB3">57,2%</span><span class="cel" style="background:#84A9AF">58,3%</span><span class="cel" style="background:#9CBBC0">53,9%</span>
+    <span class="dom"><b>D5</b>Dados incompletos de desfechos</span><span class="cel esc" style="background:#4C7F88">68,3%</span><span class="cel" style="background:#90B2B8">56,1%</span><span class="cel esc" style="background:#749DA4">61,1%</span>
+    <span class="dom"><b>D6</b>Relato seletivo</span><span class="cel" style="background:#B8CFD4">48,9%</span><span class="cel" style="background:#A6C2C7">52,2%</span><span class="cel" style="background:#C4D8DC">46,7%</span>
+    <span class="dom"><b>D7</b>Outras fontes de viés</span><span class="cel" style="background:#C8DBDE">46,1%</span><span class="cel" style="background:#A6C2C7">52,2%</span><span class="cel" style="background:#B5CDD2">49,4%</span>
+  </div>
+  <div class="mapa-leg"><span>Acurácia</span><span>40%</span><i></i><span>80%</span></div>
+</section>
+
+<!-- ============ 15 · ESTABILIDADE ============ -->
+<!-- ============ 16 · JUIZ ============ -->
+<section class="slide orig" id="s22" data-palavra="Resultados">
+  <div class="rotulo">Decisões do juiz</div><div class="linha"></div>
+  <h2 class="titulo">O juiz acompanha os avaliadores, nos acertos e nos erros</h2>
+  <div class="barras">
+    <div class="cab"><span>Situação inicial dos avaliadores A e B</span><span>Juiz concorda com a referência</span><span></span></div>
+    <div class="barra-linha"><div>Os dois concordam com a referência</div><div class="trilho"><i style="width:99.2378%"></i></div><div class="valor">99,2%</div></div>
+    <div class="barra-linha"><div>Apenas um concorda com a referência</div><div class="trilho"><i style="width:52.4096%"></i></div><div class="valor">52,4%</div></div>
+    <div class="barra-linha"><div>Os dois divergem da referência</div><div class="trilho"><i style="width:1.1416%"></i></div><div class="valor">1,1%</div></div>
+  </div>
+  <p class="leitura abaixo-tabela">O juiz tendeu a acompanhar os acertos e os erros dos avaliadores A e B. Quando ambos concordavam com a referência, o juiz quase sempre concordou. Quando divergiam, quase sempre divergiu. Ou seja, o juiz <b>quase nunca corrige</b>.</p>
+</section>
+
+<!-- ============ 17 · RASTREABILIDADE ============ -->
+<section class="slide orig" id="s23" data-palavra="Resultados">
+  <div class="rotulo">Rastreabilidade e sustentação</div><div class="linha"></div>
+  <h2 class="titulo">As citações foram localizadas e a maioria das justificativas foi sustentada</h2>
+  <div class="rastro">
+    <div class="achados">
+      <div class="achado"><div class="valor">21 <small>de 21</small></div><div class="oque">respostas com todas as citações localizadas nos artigos</div></div>
+      <div class="achado"><div class="valor">17 <small>+ 4</small></div><div class="oque">justificativas sustentadas e parcialmente sustentadas, na avaliação médica</div></div>
+    </div>
+    <div>
+      <div class="subrotulo">Observações do médico</div>
+      <div class="lista" style="--col:250px;margin-top:0;font-size:0">
+        <div class="item" style="padding:8px 0;font-size:24px;line-height:32px"><b>Wang (2023), P</b><span>O prompt direto inferiu que coletar dados em prontuários reduziria o viés, mas os prontuários podiam revelar a intervenção.</span></div>
+        <div class="item" style="padding:8px 0;font-size:24px;line-height:32px"><b>Tabrizi (2014), P</b><span>O sangramento foi tratado como desfecho, mas era o motivo do encaminhamento das pacientes.</span></div>
+        <div class="item" style="padding:8px 0;font-size:24px;line-height:32px"><b>Wang (2014), P</b><span>A aprovação ética foi usada como argumento para a ausência de outras fontes de viés.</span></div>
+        <div class="item" style="padding:8px 0;font-size:24px;line-height:32px"><b>Wang (2014), M</b><span>Informações insuficientes para sustentar baixo risco, pois faltavam declarações sobre financiamento e conflitos de interesse.</span></div>
+        <div class="item" style="padding:8px 0;font-size:24px;line-height:32px"><b>Não percebido</b><span>Em Wang (2014), valor de p relatado de 0,87 e recalculado pelo médico em cerca de 0,005.</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="leitura abaixo-tabela">As observações do médico levantam a hipótese de que os modelos se apoiam mais <b>nas afirmações dos autores</b> do que na análise crítica dos dados.</p>
+</section>
+
+<!-- ============ 18 · LIMITAÇÕES ============ -->
+<section class="slide escuro" id="s24" data-palavra="Limitações">
+  <div class="rotulo">Limitações</div><div class="linha"></div>
+  <h2 class="titulo">A própria referência humana tem divergências</h2>
+  <div class="compara">
+    <span></span><span class="cab">Entre revisores humanos</span><span class="cab">Modelos e referência, neste trabalho</span>
+    <span class="lin">Concordância</span>
+    <div><div class="valor hum">57% <small>a</small> 81%</div><div class="nota">conforme o domínio, entre revisões Cochrane de 1.604 ensaios (Bertizzolo et al., 2019)</div></div>
+    <div><div class="valor">49,3% <small>a</small> 73,7%</div><div class="nota">acurácia, conforme o domínio</div></div>
+    <span class="lin">Kappa</span>
+    <div><div class="valor hum">0,24 <small>a</small> 0,37</div><div class="nota">entre dois revisores, em 154 ensaios (Hartling et al., 2013)</div></div>
+    <div><div class="valor">0,34 <small>a</small> 0,37</div><div class="nota">conforme a estratégia</div></div>
+  </div>
+  <div class="citacao">Divergir da referência não implica necessariamente uma interpretação incorreta.<small>As divergências entre revisores decorreram de diferentes interpretações da ferramenta, e não apenas das informações identificadas nos artigos (Hartling et al., 2013).</small></div>
+</section>
+
+<!-- ============ 19 · CONCLUSÃO ============ -->
+<section class="slide orig" id="s25" data-palavra="Conclusão">
+  <div class="rotulo">Conclusão</div><div class="linha"></div>
+  <h2 class="titulo">Conclusão</h2>
+  <div class="blocos">
+    <div class="bloco"><div class="subrotulo">Plataforma</div><p>Integra a extração dos artigos, a sugestão de julgamentos e a <b>verificação das citações</b>.</p></div>
+    <div class="bloco"><div class="subrotulo">Estratégias</div><p><b>Não foi possível apontar uma estratégia melhor</b>, pois as diferenças de concordância não foram significativas. No entanto, na avaliação médica, o agente único e o multiagente tiveram mais justificativas sustentadas.</p></div>
+    <div class="bloco"><div class="subrotulo">Concordância</div><p>Conforme o domínio, a acurácia dos modelos foi de <b>49,3% a 73,7%</b>. Entre revisões Cochrane que avaliaram os mesmos ensaios, a concordância vai de 57% a 81%.</p></div>
+    <div class="bloco"><div class="subrotulo">Uso</div><p>Os modelos atuam como apoio. As evidências ficam à vista e a <b>decisão final é do revisor</b>.</p></div>
+  </div>
+  <div class="proximos"><div class="subrotulo">Próximos passos</div><div><span class="item">mais estudos</span> · <span class="item">maior amostra de validação</span>, com as decisões dos revisores registradas na plataforma · <span class="item">debate entre os agentes</span></div></div>
+</section>
+
+<!-- ============ 20 · ENCERRAMENTO ============ -->
+<section class="slide capa" id="s26">
+  <div class="obrigada">Obrigada!</div>
+  <div class="perguntas">Perguntas?</div>
+  <div class="autora">Thainara de Assis Goulart</div>
+  <div class="orientadores">Prof. Dr. Renato Vicente<br>Dr. Luiz Felipe Guain Teixeira</div>
+  <div class="repo"><b>Repositório</b>github.com/thainaraassis/tcc</div>
+  <svg class="forma" viewBox="0 0 640 1080" aria-hidden="true">
+    <polygon points="250,0 640,0 640,1080 470,1080" fill="#142D69"/>
+    <polygon points="380,0 640,0 640,640" fill="#0D6877" opacity=".92"/>
+    <polygon points="640,300 640,1080 300,1080" fill="#0D6877" opacity=".55"/>
+    <polygon points="640,700 640,1080 420,1080" fill="#1E5A36" opacity=".9"/>
+    <polygon points="120,0 250,0 470,1080 430,1080" fill="#8FD0DA" opacity=".35"/>
+    <line x1="60" y1="0" x2="380" y2="1080" stroke="#142D69" stroke-width="1.5" opacity=".25"/>
+  </svg>
+  <div class="logos">
+    <img src="img/ime.png" alt="IME">
+    <img src="img/usp-preto.png" alt="USP">
+    <img class="alto" src="img/unifesp.png" alt="UNIFESP">
+    <span class="mascara ciaam" role="img" aria-label="CIAAM"></span>
+    <img class="baixo" src="img/telus.png" alt="TELUS Digital">
+    <span class="mascara acs" role="img" aria-label="ACS"></span>
+  </div>
+</section>
+
+<script src="js/conferir.js"></script>
+</body>
+</html>

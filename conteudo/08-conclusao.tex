@@ -1,0 +1,41 @@
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+O uso de modelos de linguagem na avaliação do risco de viés foi investigado com o objetivo de auxiliar revisores na análise de ensaios clínicos randomizados.
+Para isso, foi desenvolvida uma plataforma que integra a extração de informações de artigos em PDF, a geração de sugestões de julgamentos e a verificação das citações utilizadas nas justificativas.
+
+A comparação entre as três estratégias implementadas mostrou que, nas condições avaliadas, a utilização de ferramentas e múltiplos agentes aumentou os custos de inferência 
+sem proporcionar ganhos estatisticamente significativos de concordância com a referência. Ainda assim, 
+a estratégia multiagente apresentou maior estabilidade na maioria dos domínios, embora essa estabilidade não tenha se traduzido necessariamente em julgamentos mais próximos da referência.
+
+Por outro lado, na avaliação médica das justificativas, o agente único e o sistema multiagente 
+apresentaram mais respostas sustentadas pelas evidências do que o prompt direto. 
+Esse resultado foi favorável às estratégias com agentes.
+
+Ainda, todas as citações das 21 respostas examinadas foram encontradas nos respectivos artigos. 
+Entretanto, foram identificados erros de interpretação e inconsistências nos artigos que passaram despercebidas pelos modelos. 
+Esses resultados mostram a importância de disponibilizar as evidências ao revisor, permitindo que ele examine os fundamentos dos julgamentos sugeridos.
+
+Além disso, a acurácia agregada por domínio variou entre 49,3\% e 73,7\%, 
+enquanto o kappa médio por estratégia variou entre 0,34 e 0,37, de maneira que essas faixas se sobrepõem às de concordância entre revisores humanos apresentadas na seção de limitações.
+Assim, em uma comparação indireta, os modelos alcançaram níveis de concordância próximos aos relatados em avaliações humanas.
+
+Investigações futuras poderão ampliar a amostra de estudos e o número de modelos de linguagem avaliados, permitindo uma análise mais abrangente das estratégias. 
+Também poderão ser exploradas outras configurações de sistemas multiagentes, como a utilização de agentes especializados em cada domínio do risco de viés e a combinação de julgamentos 
+independentes por meio de mecanismos de votação, em substituição ao juiz.
+
+Uma outra possibilidade de aproveitar melhor o potencial dos sistemas multiagentes é explorar arquiteturas que 
+permitam uma maior interação entre os agentes durante a avaliação. 
+Em vez de apenas analisar os pareceres e definir o julgamento final,
+o juiz poderia questionar as interpretações dos avaliadores, solicitar esclarecimentos e devolver os pareceres para revisão. 
+A inclusão de rodadas de debate permitiria aos agentes confrontar suas interpretações, investigar as razões de suas divergências e 
+reavaliar as evidências utilizadas. 
+Dessa forma, seria possível investigar se uma arquitetura que explora mais a interação entre os agentes,
+e não apenas a produção de múltiplas avaliações, pode proporcionar ganhos de concordância com a referência.
+
+Por fim, por envolver a avaliação de evidências que podem auxiliar decisões sobre tratamentos e a saúde de pessoas, 
+é essencial que o revisor médico examine os fundamentos dos julgamentos sugeridos e mantenha a responsabilidade 
+pela decisão final. 
+Entretanto, os resultados obtidos indicam que os modelos de linguagem podem apoiar a avaliação do risco de viés 
+ao auxiliar na localização de evidências e na elaboração de justificativas, 
+com potencial para reduzir o tempo dedicado a essa etapa.

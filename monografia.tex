@@ -1,0 +1,189 @@
+% Monografia de conclusão de curso (MAC0500) — Thainara de Assis Goulart
+% Baseado no modelo ccsl-usp/modelo-latex. Comentários do modelo
+% original foram removidos; consulte o repositório do modelo para as explicações completas.
+%
+% Compilar: `latexmk` (ou `make`) nesta pasta. Exige TeX Live recente com LuaLaTeX e biber.
+
+\documentclass[a4paper,12pt,twoside,english,brazilian]{book}
+
+\usepackage{imegoodies}
+\usepackage{placeins}
+% Preserva o comando do Babel, redefinido pelo biblatex-abnt 5.0.
+\let\MonografiaBabelAddTo\addto
+\AddToHook{package/biblatex/after}{\let\addto\MonografiaBabelAddTo}
+\usepackage[thesis,bibstyle=abnt]{imelooks}
+
+%\nocolorlinks % para impressão em P&B
+
+\graphicspath{{figuras/},{logos/}}
+\babeltags{br = brazilian, en = english}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% METADADOS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\addbibresource{bibliografia.bib}
+\ExecuteBibliographyOptions{backref=false,doi=false,block=none,uniquelist=false,maxcitenames=3,mincitenames=1,labelnumber=true}
+% O ano de acesso não substitui a data de publicação na chamada autor-data.
+\DeclareLabeldate{\field{date}\field{year}\field{eventdate}\field{origdate}\literal{nodate}}
+% Exibe o endereço das documentações online, sem data de acesso.
+\renewbibmacro*{url+urldate}{\ifentrytype{online}{\usebibmacro{url}}{}}
+% Referências alinhadas à esquerda, em espaço simples, com uma linha entre entradas.
+\AtBeginBibliography{\singlespacing\raggedright\setlength{\bibitemsep}{\baselineskip}}
+
+% Numeração apenas na lista de referências; citações no texto permanecem autor-data.
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{\printfield{labelprefix}\printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}%
+      \renewcommand*{\makelabel}[1]{\hss##1}}}
+  {\endlist}
+  {\item}
+
+% Dados conferidos na primeira página do Handbook, versão 5.1.0:
+% https://www.cochrane.org/authors/handbooks-and-manuals/handbook/archive/v5.1.0
+% A apresentação especial não altera as citações autor-data nem os demais livros.
+\csletcs{blx@bbx@book-handbook-original}{blx@bbx@book}
+\DeclareBibliographyDriver{book}{%
+  \iffieldequalstr{entrykey}{cochrane-handbook-5.1}
+    {\usebibmacro{bibindex}%
+     \usebibmacro{begentry}%
+     \printtext{Higgins JPT, Green S, editor(s).\space
+       \mkbibemph{\thefield{title}}.\space
+       \thefield{edition}.\space}%
+     \printlist{publisher}%
+     \setunit{\addcomma\space}%
+     \printfield{year}%
+     \usebibmacro{finentry}}
+    {\iffieldequalstr{entrykey}{cochrane-handbook-2019}
+       {\usebibmacro{bibindex}%
+        \usebibmacro{begentry}%
+        \printtext{Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, et al, editor(s).\space
+          \mkbibemph{\thefield{title}}.\space
+          2nd Edition.\space}%
+        \printlist{location}%
+        \setunit{\addcolon\space}%
+        \printlist{publisher}%
+        \setunit{\addcomma\space}%
+        \printfield{year}%
+        \usebibmacro{finentry}}
+       {\csuse{blx@bbx@book-handbook-original}}}%
+}
+
+\title{Avaliação de risco de viés com modelos de linguagem}[uma plataforma de apoio à revisão sistemática, do prompt direto ao sistema multiagente]
+\translatedtitle{Risk-of-bias assessment with large language models}[a platform to support systematic reviews, from direct prompting to a multi-agent system]
+
+\author[fem]{Thainara de Assis Goulart}
+
+% Em TCC o modelo imprime "Supervisor(a)" em vez de "Orientador(a)".
+\orientador{Prof. Dr. Renato Vicente}
+\coorientador{Dr. Luiz Felipe Guain Teixeira} 
+
+\tipotese{
+  tcc,
+  %definitiva, % descomentar na versão corrigida, se houver
+  programa={Ciência da Computação},
+}
+
+\defesa{
+  local={São Paulo},
+  data=2026-12-07, % semana de apresentações: 07 a 11/12/2026 (ajustar quando o horário sair)
+}
+
+% Sem bolsa: o comando \apoio fica omitido.
+
+% Licença: necessária para publicar na BDTA.
+\direitos{CC-BY}
+
+% Ficha catalográfica: gerar em https://fc.ime.usp.br e colar aqui (opcional para TCC).
+%\fichacatalografica{ ... }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DOCUMENTO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%% CAPA E PÁGINAS INICIAIS %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frontmatter
+\pagestyle{plain}
+\onehalfspacing
+
+\maketitle
+
+%\begin{dedicatoria}
+%\end{dedicatoria}
+
+\pagenumbering{roman}
+
+\input{conteudo/agradecimentos}
+\input{conteudo/00-resumoabstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%% LISTAS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\cleardoublepage
+\newcommand\disablenewpage[1]{{\let\clearpage\par\let\cleardoublepage\par #1}}
+
+\bgroup
+\raggedbottom
+
+\clearpage
+\disablenewpage{\listoffigures}
+\disablenewpage{\listoftables}
+% \disablenewpage{\listof{program}{\programlistname}}
+
+\tableofcontents
+
+\egroup
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% CAPÍTULOS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\mainmatter
+\pagestyle{mainmatter}
+\singlespacing
+% Mantém o espaçamento natural quando figuras ou tabelas [H] passam de página.
+\raggedbottom
+
+% A extração é relatada no Apêndice A; a discussão está unida aos resultados (24/11/2026).
+
+\input{conteudo/01-introducao}
+\input{conteudo/02-revisao-e-risco-de-vies}
+\input{conteudo/03-modelos-agentes-multiagente}
+\input{conteudo/04-plataforma}
+\input{conteudo/05-abordagens}
+\input{conteudo/06-metodologia}
+\input{conteudo/07-resultados}
+\input{conteudo/08-conclusao}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% APÊNDICES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\cleardoublepage
+\pagestyle{appendix}
+\appendix
+\addappheadtotoc
+
+\input{conteudo/apendice-a-extracao}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% BIBLIOGRAFIA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\backmatter
+\pagestyle{backmatter}
+\input{conteudo/declaracao-uso-ia}
+\addtocontents{toc}{\vspace{2\baselineskip plus .5\baselineskip minus .5\baselineskip}}
+
+\printbibliography[
+  title=\refname\label{sec:bib},
+  heading=bibintoc,
+]
+
+% Índice remissivo: opcional; o modelo recomenda. Descomentar se for usado (\index{...} no texto).
+%\printindex
+
+\end{document}

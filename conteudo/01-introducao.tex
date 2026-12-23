@@ -1,0 +1,42 @@
+%!TeX root=../monografia.tex
+\chapter{Introdução}
+\label{cap:introducao}
+
+Uma revisão sistemática reúne e analisa estudos para responder a uma pergunta de pesquisa, seguindo critérios previamente definidos. 
+Seu objetivo é reduzir possíveis vieses e produzir resultados confiáveis que possam auxiliar na tomada de decisões. 
+Na medicina baseada em evidências, por exemplo, essas revisões ajudam a avaliar os benefícios e riscos de diferentes tratamentos, e 
+o \emph{Cochrane Handbook for Systematic Reviews of Interventions} é uma das principais referências para a condução de revisões sistemáticas nessa área \parencite{cochrane-handbook-5.1}.
+
+No entanto, buscar os estudos, selecionar os que atendem aos critérios da revisão e ler os artigos na íntegra exige tempo. 
+Um estudo analisou uma amostra de 192 revisões sistemáticas sobre intervenções médicas, e identificou um tempo médio de 67,3 semanas entre o início da revisão e sua publicação, 
+considerando equipes compostas, em média, por cinco pessoas \parencite{borah2017tempo}.
+Em outro estudo, realizado com ensaios clínicos pediátricos, dois revisores levaram, juntos, em média 20,7 minutos por ensaio para avaliar o risco de viés de um 
+único resultado clínico, incluindo o tempo necessário para chegar a um consenso \parencite{hartling2009tempo}.
+
+Diante desse cenário, este trabalho surgiu de uma parceria entre o grupo de oncologia da Escola Paulista de Medicina da Universidade Federal de São Paulo (UNIFESP) 
+e a TELUS Digital Research Hub (CIAAM-USP), com o objetivo de investigar o uso de modelos de linguagem de grande porte (\emph{Large Language Models}, LLMs) como apoio à avaliação 
+do risco de viés em revisões sistemáticas.
+
+Para isso, foi desenvolvida uma plataforma que utiliza o instrumento \emph{Cochrane Risk of Bias (RoB)}, em sua versão original. 
+A proposta é investigar se um LLM consegue, a partir de um artigo em formato digital (\emph{Portable Document Format}, PDF), sugerir um julgamento de risco de viés e identificar 
+o trecho do artigo que justifica essa sugestão. 
+Além disso, o trabalho compara diferentes abordagens para gerar essas sugestões, com o objetivo de auxiliar, e não substituir, a avaliação humana.
+
+Foram comparadas três estratégias, um prompt direto, um agente único com ferramentas de consulta ao artigo e um sistema multiagente, 
+no qual um terceiro agente, denominado juiz, examina duas avaliações independentes e define o julgamento final. 
+Além disso, o experimento foi conduzido com 30 ensaios clínicos randomizados, três modelos de linguagem utilizados sem treinamento adicional e duas repetições, totalizando 540 avaliações planejadas.
+
+A avaliação experimental considerou a concordância dos julgamentos com a referência, a estabilidade entre repetições e os custos de inferência. 
+Também foram investigadas as decisões do juiz, o impacto da substituição do modelo utilizado nesse papel e, em uma amostra de respostas, a rastreabilidade das citações e a 
+sustentação das justificativas segundo uma avaliação médica.
+
+Assim, as principais contribuições deste trabalho são o desenvolvimento de uma plataforma de apoio à avaliação do risco de viés, 
+a implementação de três estratégias baseadas em modelos de linguagem e a comparação experimental dessas estratégias.
+
+Os capítulos seguintes descrevem as etapas realizadas para alcançar esses objetivos.
+O Capítulo~\ref{cap:revisao-rob} apresenta os conceitos de revisão sistemática e avaliação do risco de viés, 
+enquanto o Capítulo~\ref{cap:llm-agentes} aborda os modelos de linguagem, agentes e sistemas multiagentes. 
+Os Capítulos~\ref{cap:plataforma} e~\ref{cap:abordagens} acompanham o percurso do artigo na plataforma, da extração do conteúdo à produção dos julgamentos.
+A metodologia experimental é descrita no Capítulo~\ref{cap:metodologia}, 
+seguida da apresentação e discussão dos resultados no Capítulo~\ref{cap:resultados}. 
+Por fim, o Capítulo~\ref{cap:conclusao} reúne as conclusões e as possibilidades de continuidade da pesquisa.

@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=18.4cm,paperheight=10.5cm,margin=.3cm]{geometry}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{nodefill}{HTML}{D6EAFB}
+\definecolor{nodeborder}{HTML}{87BDFA}
+\definecolor{framegray}{HTML}{A2A9B4}
+\definecolor{arrowgray}{HTML}{3D4652}
+\begin{document}
+\centering\sffamily
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=black,align=center},
+ box/.style={rounded corners=3pt,line width=.7pt,draw=nodeborder,fill=nodefill,
+   align=center,minimum height=.9cm,inner sep=5pt,font=\sffamily\fontsize{8}{10}\selectfont},
+ agent/.style={box,text width=1.4cm,minimum height=1cm},
+ io/.style={box,minimum width=3.8cm,font=\sffamily\bfseries\fontsize{8}{10}\selectfont},
+ processbox/.style={box,text width=3.45cm},
+ connector/.style={line width=.65pt,draw=arrowgray,rounded corners=2.5pt},
+ arrow/.style={connector,-{Triangle[length=2.1mm,width=1.5mm]}},
+ both/.style={connector,{Triangle[length=1.2mm,width=.9mm]}-{Triangle[length=1.2mm,width=.9mm]}}]
+\path[use as bounding box] (0,.1) rectangle (17.8,-9.65);
+
+\begin{scope}[xshift=0cm]
+\draw[rounded corners=3pt,draw=framegray,line width=.65pt] (.05,0) rectangle (5.75,-9.45);
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont,align=center] at (2.9,-.6) {(a) Especialistas\\por domínio};
+\node[io] (auser) at (2.9,-1.65) {Solicitação do usuário};
+\foreach \x/\name in {1.05/A,2.9/B,4.75/C}{
+ \node[agent] (a\name) at (\x,-3.75) {\textbf{Agente \name}\\\mbox{Domínio \name}};
+}
+\draw[connector] (auser.south) -- (2.9,-2.55);
+\foreach \name in {A,B,C}{\draw[arrow] (2.9,-2.55) -| (a\name.north);}
+\node[processbox] (combine) at (2.9,-6.35) {Reunir as contribuições};
+\foreach \name in {A,B,C}{\draw[connector] (a\name.south) |- (2.9,-5.15);}
+\draw[arrow] (2.9,-5.15) -- (combine.north);
+\node[io] (aout) at (2.9,-8.4) {Resposta conjunta};
+\draw[arrow] (combine.south) -- (aout.north);
+\end{scope}
+
+\begin{scope}[xshift=6cm]
+\draw[rounded corners=3pt,draw=framegray,line width=.65pt] (.05,0) rectangle (5.75,-9.45);
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont,align=center] at (2.9,-.6) {(b) Debate seguido\\de votação};
+\node[io] (buser) at (2.9,-1.65) {Solicitação do usuário};
+\draw[rounded corners=3pt,draw=nodeborder,line width=.7pt] (.2,-2.75) rectangle (5.6,-4.9);
+\foreach \x/\name in {1.05/A,2.9/B,4.75/C}{\node[agent,text width=1.1cm] (b\name) at (\x,-3.45) {\textbf{Agente}\\\textbf{\name}};}
+\draw[both] (bA.east) -- (bB.west);
+\draw[both] (bB.east) -- (bC.west);
+\node[font=\sffamily\fontsize{8}{10}\selectfont,align=center] at (2.9,-4.4) {Troca de respostas\\e justificativas};
+\draw[arrow] (buser.south) -- (2.9,-2.75);
+\node[processbox] (vote) at (2.9,-6.35) {Votação};
+\draw[arrow] (2.9,-4.9) -- (vote.north);
+\node[io] (bout) at (2.9,-8.4) {Resposta final};
+\draw[arrow] (vote.south) -- (bout.north);
+\end{scope}
+
+\begin{scope}[xshift=12cm]
+\draw[rounded corners=3pt,draw=framegray,line width=.65pt] (.05,0) rectangle (5.75,-9.45);
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont,align=center] at (2.9,-.6) {(c) Agente responsável\\pela decisão final};
+\node[io] (cuser) at (2.9,-1.65) {Solicitação do usuário};
+\node[agent,text width=1.65cm] (cA) at (1.55,-3.75) {\textbf{Agente A}};
+\node[agent,text width=1.65cm] (cB) at (4.25,-3.75) {\textbf{Agente B}};
+\draw[connector] (cuser.south) -- (2.9,-2.55);
+\foreach \name in {A,B}{\draw[arrow] (2.9,-2.55) -| (c\name.north);}
+\node[processbox] (judge) at (2.9,-6.35) {\textbf{Agente ``juiz''}};
+\foreach \name in {A,B}{\draw[connector] (c\name.south) |- (2.9,-5.15);}
+\draw[arrow] (2.9,-5.15) -- (judge.north);
+\node[io] (cout) at (2.9,-8.4) {Resposta final};
+\draw[arrow] (judge.south) -- (cout.north);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\begingroup
+\newfontfamily\resjuizfont{Arial}
+\definecolor{resjuizblue}{HTML}{477BAA}
+\begin{tikzpicture}
+\begin{axis}[
+ scale only axis,width=7.3cm,height=5.4cm,
+ xmin=0,xmax=100,ymin=-.6,ymax=4.6,
+ xtick={0,20,40,60,80,100},
+ xticklabels={0,20,40,60,80,100},
+ ytick={0,1,2,3,4},
+ yticklabels={
+  {Ambos divergem da referência\\e discordam entre si (n = 33)},
+  {Ambos divergem da referência,\\mas concordam entre si (n = 405)},
+  {Apenas B concorda com a referência\\(n = 80)},
+  {Apenas A concorda com a referência\\(n = 86)},
+  {Ambos concordam com a referência\\(n = 656)}},
+ axis x line*=bottom,axis y line*=left,
+ tick align=outside,tick style={black!40},axis line style={black!40},
+ y axis line style={draw=none},ytick style={draw=none},
+ xmajorgrids,grid style={black!10},
+ tick label style={font=\small\resjuizfont},
+ yticklabel style={align=left,text width=6.0cm,font=\fontsize{9.5}{11.5}\selectfont\resjuizfont},
+ xlabel={Concordância do juiz com a referência (\%)},
+ xlabel style={font=\fontsize{9.5}{11.5}\selectfont\resjuizfont},
+ /pgf/number format/use comma,
+ clip=false]
+\addplot+[xbar,mark=none,bar width=10pt,bar shift=0pt,
+ fill=resjuizblue,draw=none,forget plot] coordinates {
+ (99.237804878049,4)
+ (44.186046511628,3)
+ (61.25,2)
+ (1.234567901235,1)
+ (0,0)};
+\node[anchor=west,font=\small\resjuizfont,inner sep=0pt] at (axis cs:101.237804878049,4) {99,2\%};
+\node[anchor=west,font=\small\resjuizfont,inner sep=0pt] at (axis cs:46.186046511628,3) {44,2\%};
+\node[anchor=west,font=\small\resjuizfont,inner sep=0pt] at (axis cs:63.25,2) {61,2\%};
+\node[anchor=west,font=\small\resjuizfont,inner sep=0pt] at (axis cs:3.234567901235,1) {1,2\%};
+\node[anchor=west,font=\small\resjuizfont,inner sep=0pt] at (axis cs:2,0) {0,0\%};
+\end{axis}
+\end{tikzpicture}
+\endgroup

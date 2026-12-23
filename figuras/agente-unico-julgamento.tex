@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=18cm,paperheight=14.8cm,margin=.35cm]{geometry}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\renewcommand{\familydefault}{\sfdefault}
+\setmonofont{Latin Modern Mono}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{3D4652}
+\definecolor{accent}{HTML}{88BEFA}
+\definecolor{accentfill}{HTML}{D6EAFB}
+\definecolor{midfill}{HTML}{B3D5F7}
+\definecolor{frame}{HTML}{A2A9B4}
+\begin{document}
+\centering\sffamily\color{black}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=black,align=center},
+ box/.style={draw=accent,fill=accentfill,rounded corners=3pt,line width=.7pt,
+ text width=5.1cm,minimum height=1.15cm,align=center,inner sep=5pt},
+ model/.style={box,fill=accent,text=black},
+ gate/.style={box,fill=midfill},
+ arrow/.style={-{Triangle[length=2.1mm,width=1.5mm]},line width=.65pt,draw=ink,rounded corners=2.5pt},
+ tag/.style={align=center,font=\sffamily\fontsize{8}{10}\selectfont,inner sep=3pt}]
+\draw[draw=frame,line width=.65pt,rounded corners=3pt] (-.05,1.4) rectangle (16.1,-12.3);
+\node[font=\sffamily\mdseries\fontsize{11}{13}\selectfont] at (8.025,.85) {Ciclo do agente único no julgamento};
+
+\node[box,minimum height=.85cm] (input) at (3.8,-.15)
+ {\textmd{Artigo e instruções}};
+\node[model] (model) at (3.8,-2.2)
+ {\textmd{Modelo escolhe a próxima ação}};
+\draw[arrow] (input.south) -- (model.north);
+
+\node[box,draw=accent,fill=accentfill,text width=4.7cm,minimum height=2.15cm] (tools) at (13.1,-2.2)
+ {\textmd{Consultas opcionais}\\[7pt]
+ \texttt{search\_article}\\[3pt]
+ \texttt{read\_segments}\\[3pt]
+ \texttt{verify\_citations}};
+\draw[arrow] ([yshift=9pt]model.east) --
+ node[tag,above] {Solicitação de ferramenta} ([yshift=9pt]tools.west);
+\draw[arrow] ([yshift=-9pt]tools.west) --
+ node[tag,below] {Resultado na\\chamada seguinte} ([yshift=-9pt]model.east);
+
+\node[gate] (check) at (3.8,-4.65)
+ {\textmd{Checagem da proposta}\\[4pt]\texttt{check\_assessment}};
+\draw[arrow] (model.south) -- node[tag,right] {Proposta completa} (check.north);
+\node[model] (review) at (3.8,-7.0)
+ {\textmd{Modelo examina o relatório}};
+\draw[arrow] (check.south) --
+ node[tag,right] {Relatório na\\chamada seguinte} (review.north);
+
+\draw[arrow] (review.west) -- (.25,-7.0) -- (.25,-2.2) -- (model.west);
+\node[tag,rotate=90,fill=white] at (.62,-4.65) {Se precisar consultar novamente};
+
+\node[model,text width=4.7cm] (repair) at (13.1,-7.0)
+ {\textmd{Modelo altera a proposta}};
+\draw[arrow] (review.east) --
+ node[tag,above] {Se precisar corrigir} (repair.west);
+\draw[arrow] (repair.north) -- (13.1,-4.65) --
+ node[tag,above] {Nova proposta completa} (check.east);
+
+\node[gate] (submit) at (3.8,-9.35)
+ {\textmd{Confirmação da versão verificada}\\[4pt]\texttt{submit\_assessment}};
+\draw[arrow] (review.south) --
+ node[tag,right] {Se liberada e mantida} (submit.north);
+\node[box] (saved) at (3.8,-11.35)
+ {\textmd{Plataforma revalida e registra}\\a resposta final};
+\draw[arrow] (submit.south) -- (saved.north);
+
+\end{tikzpicture}
+\end{document}

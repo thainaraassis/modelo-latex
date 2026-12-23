@@ -1,0 +1,159 @@
+%!TeX root=../monografia.tex
+
+\chapter{Estratégias de julgamento}
+\label{cap:abordagens}
+\label{sec:abord-comum}
+\label{sec:abord-comparacao}
+
+Este capítulo apresenta como as três abordagens discutidas no Capítulo~\ref{cap:llm-agentes} foram aplicadas à avaliação do risco de viés na plataforma desenvolvida.
+
+\section{Prompting}
+\label{sec:abord-prompt}
+
+Como comentado anteriormente, cada estratégia tem como objetivo produzir, para cada artigo, um julgamento de risco de viés para cada um dos sete domínios da RoB~1, 
+acompanhado de uma justificativa e das evidências que a sustentam.
+
+Na estratégia de \emph{prompt}, o modelo avalia diretamente todos esses domínios em uma única chamada, sem utilizar ferramentas ou outros agentes. 
+Essa abordagem utiliza a configuração \emph{zero-shot}, apresentada na Seção~\ref{sec:llm-prompting}, e serve como referência para a comparação com as demais estratégias, que utilizam ferramentas ou coordenação entre agentes.
+
+Para realizar a avaliação, o modelo recebe um \emph{prompt} com os materiais e as instruções necessários para a tarefa, descritos a seguir.
+
+\begin{itemize}
+  \item \textbf{Texto e imagens do artigo.} Todas as estratégias recebem o mesmo texto integral do artigo, extraído em formato Markdown, e as imagens preservadas durante a extração. 
+
+  \item \textbf{Tarefa e critérios de avaliação.} Os modelos recebem os sete domínios da RoB~1 e os critérios, em inglês, para atribuir os julgamentos de baixo risco, alto risco ou risco incerto, 
+  apresentados no Capítulo~\ref{cap:revisao-rob}.
+
+  \item \textbf{Instruções sobre a resposta.} Para cada domínio, o modelo deve apresentar um julgamento e explicar, em português, os motivos da decisão. 
+  Também deve indicar os trechos do artigo, copiados no idioma original, ou as informações das imagens que sustentam o julgamento. 
+  Quando faltarem informações necessárias para a avaliação, essa ausência deve ser registrada.
+  Por fim, a resposta deve ser organizada em formato JSON e apresentar o domínio avaliado, a categoria de risco, a justificativa e as evidências citadas.
+
+  \item \textbf{Orientações gerais.} Os modelos são instruídos a utilizar apenas os materiais fornecidos como fonte de informações sobre o estudo, sem inventar dados ausentes.
+    Ainda, um mesmo estudo pode avaliar diferentes desfechos, como dor, mobilidade ou qualidade de vida. 
+    Como o sistema produz um único julgamento por domínio, os modelos devem indicar na justificativa quando os desfechos apresentarem riscos de viés diferentes. 
+    Nesses casos, não devem escolher automaticamente o pior risco nem assumir um desfecho que não foi especificado.
+
+\end{itemize}
+
+Note que, esse mesmo \emph{prompt} também é utilizado nas estratégias de agente único e sistema multiagente, com adaptações nas instruções, descritas nas próximas seções.
+
+\section{Agente único com ferramentas}
+\label{sec:abord-agente}
+
+Nesta estratégia, um único agente é responsável por avaliar os sete domínios utilizando ferramentas, em um ciclo que se aproxima da ação e observação do ReAct e 
+da revisão apoiada em ferramentas do CRITIC, apresentados na Seção~\ref{sec:llm-agentes}.
+Aqui, o agente recebe os mesmos materiais e critérios de avaliação descritos na Seção~\ref{sec:abord-prompt}, além de instruções sobre o uso das ferramentas e a apresentação dos julgamentos.
+
+Como o texto completo do artigo e as imagens já são fornecidos na entrada inicial, o agente pode utilizar as ferramentas para consultar informações específicas nesses materiais.
+
+As ferramentas implementadas são:
+
+\begin{enumerate}
+    \item \texttt{search\_article}: busca palavras ou expressões escolhidas pelo agente no artigo e devolve os segmentos encontrados. 
+    Esses resultados ajudam o agente a identificar quais trechos consultar com a ferramenta \texttt{read\_segments}.
+
+    \item \texttt{read\_segments}: devolve o conteúdo completo dos segmentos solicitados e, quando necessário, dos segmentos vizinhos. 
+    Isso permite ao agente reler uma passagem e analisá-la.
+
+    \item \texttt{verify\_citations}: recebe os trechos citados nas justificativas e verifica se as citações aparecem no artigo. Quando possível, também informa sua localização no PDF.
+
+    \item \texttt{check\_assessment}: recebe a proposta de avaliação dos sete domínios e verifica sua estrutura, ou seja, checa a presença de todos os domínios e se as citações e 
+    imagens mencionados pertencem ao material fornecido. A ferramenta devolve um relatório com os problemas que precisam ser corrigidos, caso existam. 
+    O agente pode corrigir a proposta e submetê-la novamente à verificação.
+
+    \item \texttt{submit\_assessment}: confirma a avaliação que será registrada como resposta final do agente e encerra a execução. 
+    Deve ser chamada separadamente, após a verificação com \texttt{check\_assessment}. Qualquer alteração na proposta exige uma nova verificação antes da confirmação.
+
+\end{enumerate}
+
+A cada chamada de ferramenta, o agente recebe o resultado e decide qual ação realizar em seguida. 
+Esse processo pode se repetir até que o agente tenha informações suficientes para elaborar seus julgamentos.
+
+A Figura~\ref{fig:agente-unico-julgamento} sintetiza esse ciclo. 
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/agente-unico-julgamento.pdf}
+\caption[Ciclo do agente único no julgamento]{Ciclo do agente único no julgamento, com consultas opcionais e etapas obrigatórias de checagem e confirmação.}
+\label{fig:agente-unico-julgamento}
+\end{figure}
+
+Porém, para evitar que esse processo continue indefinidamente, foram definidos limites de seis chamadas ao modelo e 12 usos de ferramentas por avaliação. 
+As três últimas chamadas e três usos de ferramentas são reservados para a checagem, uma possível correção e a confirmação da resposta. 
+Se os limites forem atingidos sem que a avaliação tenha sido confirmada, a execução termina com falha técnica.
+
+\section{Multiagente com juiz}
+\label{sec:abord-multiagente}
+
+Nesta estratégia, três agentes participam da avaliação do risco de viés. Dois deles, chamados de avaliadores A e B, analisam o artigo de forma independente. 
+O terceiro agente, denominado juiz, recebe as duas avaliações e é responsável por definir o julgamento final de cada um dos sete domínios da RoB~1. 
+Essa organização segue a abordagem multiagente apresentada na Seção~\ref{sec:llm-multiagente}. 
+Os agentes podem utilizar o mesmo modelo de linguagem ou modelos distintos, dependendo da configuração experimental.
+
+\subsection{Avaliações independentes}
+
+Os avaliadores A e B seguem o mesmo funcionamento do agente único. 
+Ambos recebem o mesmo \emph{prompt}, utilizam as mesmas ferramentas e seguem o mesmo processo de consulta, checagem e confirmação da avaliação.
+
+Embora sejam executados em sequência, os avaliadores trabalham em conversas separadas. 
+Isso significa que o avaliador B não tem acesso à resposta nem ao histórico de consultas do avaliador A. 
+Assim, cada um produz seus julgamentos dos sete domínios sem conhecer as conclusões do outro.
+
+Após a confirmação das duas avaliações, o juiz inicia sua análise. 
+Ele recebe o texto completo e as imagens do artigo, as instruções clínicas utilizadas pelos avaliadores e as duas respostas produzidas. 
+Essas respostas incluem os julgamentos, as justificativas, os trechos citados, as evidências visuais e as informações consideradas ausentes.
+
+\subsection{O juiz}
+
+Após receber as avaliações dos agentes A e B, o juiz analisa os sete domínios. 
+Diferentemente dos avaliadores, que analisam o artigo de forma independente, o juiz utiliza as duas respostas como ponto de partida para sua avaliação. 
+Suas instruções (\emph{prompt}) estabelecem três etapas para cada domínio:
+
+\begin{itemize}
+    \item \textbf{Comparar as avaliações.} O juiz examina os julgamentos, as justificativas e as evidências apresentadas por A e B. 
+    Mesmo quando os avaliadores atribuem a mesma categoria de risco, verifica se suas conclusões se baseiam nas mesmas informações do estudo.
+
+    \item \textbf{Conferir as divergências no artigo.} Quando encontra informações contraditórias, o juiz consulta o artigo para verificar qual interpretação é sustentada pelas evidências, 
+    sem favorecer uma resposta apenas por ser mais detalhada. 
+    Quando necessário, também consulta as imagens do artigo. Se não houver informações suficientes para resolver a divergência, registra essa ausência.
+
+    \item \textbf{Aplicar os critérios de julgamento.} Com base nas informações verificadas, o juiz aplica os critérios da RoB~1 para cada domínio e justifica sua decisão. 
+    
+\end{itemize}
+
+Dessa forma, o julgamento final pode coincidir com o de um dos avaliadores ou ser diferente das duas respostas recebidas. 
+O juiz também pode alterar um julgamento mesmo quando A e B concordam. Não há votação nem debate entre os agentes. 
+A decisão final é produzida pelo juiz, que deve justificá-la com base nas evidências do artigo e nos critérios da RoB~1.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/multiagente-juiz-sequencia.pdf}
+\caption[Fluxo multiagente com juiz]{Fluxo de informações entre os avaliadores e o juiz.} 
+\label{fig:multiagente-juiz-sequencia}
+\end{figure}
+
+Para conferir as informações apresentadas pelos avaliadores, o juiz também pode utilizar as ferramentas \texttt{search\_article}, \texttt{read\_segments} e \texttt{verify\_citations}. 
+Além da avaliação final, o juiz deve explicar, para cada domínio, quais as divergências ou lacunas identificou nas avaliações recebidas por A e B e por que manteve ou alterou o julgamento.
+
+Assim como na estratégia de agente único, a resposta passa por uma etapa de checagem antes da confirmação. 
+Para isso, o juiz utiliza \texttt{check\_adjudication} e \texttt{submit\_adjudication}. Somente a avaliação confirmada pelo juiz é registrada como resultado final da estratégia.
+
+\section{Alternativas consideradas}
+\label{sec:abord-alternativas}
+
+Além das três estratégias apresentadas, outras formas de organizar a avaliação do risco de viés foram consideradas, mas não foram incluídas no experimento principal:
+
+\begin{itemize}
+    \item \textbf{Avaliações separadas por domínio.} Cada domínio poderia ser avaliado por um agente especializado. 
+    Optou-se por avaliar os sete domínios em conjunto para limitar o número de chamadas ao modelo.
+
+    \item \textbf{Avaliações independentes com votação.} Uma outra alternativa seria utilizar três agentes para avaliar o artigo de forma independente e definir 
+    o julgamento final pela categoria mais votada, sem a participação de um juiz. 
+    Essa abordagem poderia ser utilizada em experimentos futuros para comparar a votação com a decisão baseada na análise das justificativas por um juiz.
+
+    \item \textbf{Debate em rodadas.} Os agentes poderiam compartilhar suas respostas e revisá-las ao longo de várias interações. 
+    No entanto, essa abordagem exigiria mais chamadas aos modelos, aumentando o tempo e o custo de execução. 
+    Por esse motivo, ela não foi incluída no experimento principal.
+
+\end{itemize}

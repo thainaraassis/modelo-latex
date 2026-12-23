@@ -2403,8 +2403,7 @@
       %
       \renewcommand\@coverTCCText{%
         Monografia Final\vspace{.5\baselineskip}\\
-        \@macCDXCIX{} --- Trabalho de\\
-        Formatura Supervisionado%
+        \@macCDXCIX{} --- Trabalho de Formatura Supervisionado\\ Voltado à Extensão%
       }%
       \renewcommand\@coverQualiText{%
         Relatório apresentado ao\\
@@ -3047,12 +3046,12 @@
 
 % 499 = CDXCIX
 \@ifpackageloaded{fontspec}
-  {\providecommand{\@macCDXCIX}{mac~\oldstylenums{499}}}
+  {\providecommand{\@macCDXCIX}{mac~\oldstylenums{500}}}
   {
-    \providecommand{\@macCDXCIX}{{\fontfamily{lmr}\selectfont mac~\oldstylenums{499}}}
+    \providecommand{\@macCDXCIX}{{\fontfamily{lmr}\selectfont mac~\oldstylenums{500}}}
 
     \@ifpackageloaded{libertinus}
-      {\renewcommand{\@macCDXCIX}{{\LibertinusSerifOsF mac~499}}}
+      {\renewcommand{\@macCDXCIX}{{\LibertinusSerifOsF mac~500}}}
       {}
   }
 

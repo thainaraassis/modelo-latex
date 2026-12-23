@@ -1,0 +1,65 @@
+\begingroup
+\newfontfamily\juizplotfont{Libertinus Sans}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\juizplotfont\fontsize{9.5}{11}\selectfont]
+\definecolor{plotblue}{HTML}{477BAA}
+\definecolor{plotgreen}{HTML}{477BAA}
+\definecolor{plotred}{HTML}{477BAA}
+\node[anchor=south west,font=\juizplotfont\small\bfseries] at (0,6.98) {Modelos dos avaliadores e do juiz};
+\node[anchor=south west,align=left,font=\juizplotfont\small\bfseries] at (10.85,6.98) {Diferença [IC]};
+\fill[black!3] (-.1,4.850) rectangle (14.4,6.850);
+\fill[black!3] (-.1,0.350) rectangle (14.4,2.350);
+\draw[black!10,line width=.4pt] (4.45000000,.2) -- (4.45000000,6.85);
+\node[anchor=north] at (4.45000000,.05) {$-0{,}3$};
+\draw[black!10,line width=.4pt] (5.68000000,.2) -- (5.68000000,6.85);
+\node[anchor=north] at (5.68000000,.05) {$-0{,}2$};
+\draw[black!10,line width=.4pt] (6.91000000,.2) -- (6.91000000,6.85);
+\node[anchor=north] at (6.91000000,.05) {$-0{,}1$};
+\draw[black!60,densely dashed,line width=.7pt] (8.14000000,.2) -- (8.14000000,6.85);
+\node[anchor=north] at (8.14000000,.05) {$0$};
+\draw[black!10,line width=.4pt] (9.37000000,.2) -- (9.37000000,6.85);
+\node[anchor=north] at (9.37000000,.05) {$0{,}1$};
+\draw[black!10,line width=.4pt] (10.60000000,.2) -- (10.60000000,6.85);
+\node[anchor=north] at (10.60000000,.05) {$0{,}2$};
+\node[anchor=west,font=\juizplotfont\small\bfseries,inner sep=0pt] at (.15,6.5000) {A e B: Gemini 2.5 Flash};
+\node[anchor=west,inner sep=0pt] at (.35,5.9000) {Juiz: GPT-5.6 Luna};
+\draw[plotblue,line width=1.1pt] (5.07349780,5.9000) -- (8.77539190,5.9000);
+\draw[plotblue,line width=1.1pt] (5.07349780,5.8000) -- (5.07349780,6.0000);
+\draw[plotblue,line width=1.1pt] (8.77539190,5.8000) -- (8.77539190,6.0000);
+\fill[plotblue] (6.88604679,5.9000) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,5.9000) {$-0{,}102\;[-0{,}249;\ \phantom{-}0{,}052]$};
+\node[anchor=west,inner sep=0pt] at (.35,5.2000) {Juiz: GLM-5.3-Flash};
+\draw[plotblue,line width=1.1pt] (7.43207909,5.2000) -- (10.03751015,5.2000);
+\draw[plotblue,line width=1.1pt] (7.43207909,5.1000) -- (7.43207909,5.3000);
+\draw[plotblue,line width=1.1pt] (10.03751015,5.1000) -- (10.03751015,5.3000);
+\fill[plotblue] (8.70719825,5.2000) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,5.2000) {$\phantom{-}0{,}046\;[-0{,}058;\ \phantom{-}0{,}154]$};
+\node[anchor=west,font=\juizplotfont\small\bfseries,inner sep=0pt] at (.15,4.2500) {A e B: GPT-5.6 Luna};
+\node[anchor=west,inner sep=0pt] at (.35,3.6500) {Juiz: Gemini 2.5 Flash};
+\draw[plotblue,line width=1.1pt] (7.78000965,3.6500) -- (9.76838953,3.6500);
+\draw[plotblue,line width=1.1pt] (7.78000965,3.5500) -- (7.78000965,3.7500);
+\draw[plotblue,line width=1.1pt] (9.76838953,3.5500) -- (9.76838953,3.7500);
+\fill[plotblue] (8.69492974,3.6500) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,3.6500) {$\phantom{-}0{,}045\;[-0{,}029;\ \phantom{-}0{,}132]$};
+\node[anchor=west,inner sep=0pt] at (.35,2.9500) {Juiz: GLM-5.3-Flash};
+\draw[plotgreen,line width=1.1pt] (8.28219178,2.9500) -- (9.82848083,2.9500);
+\draw[plotgreen,line width=1.1pt] (8.28219178,2.8500) -- (8.28219178,3.0500);
+\draw[plotgreen,line width=1.1pt] (9.82848083,2.8500) -- (9.82848083,3.0500);
+\fill[plotgreen] (9.02110123,2.9500) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,2.9500) {$\phantom{-}0{,}072\;[\phantom{-}0{,}012;\ \phantom{-}0{,}137]$};
+\node[anchor=west,font=\juizplotfont\small\bfseries,inner sep=0pt] at (.15,2.0000) {A e B: GLM-5.3-Flash};
+\node[anchor=west,inner sep=0pt] at (.35,1.4000) {Juiz: Gemini 2.5 Flash};
+\draw[plotblue,line width=1.1pt] (7.20652003,1.4000) -- (8.52172718,1.4000);
+\draw[plotblue,line width=1.1pt] (7.20652003,1.3000) -- (7.20652003,1.5000);
+\draw[plotblue,line width=1.1pt] (8.52172718,1.3000) -- (8.52172718,1.5000);
+\fill[plotblue] (7.88411537,1.4000) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,1.4000) {$-0{,}021\;[-0{,}076;\ \phantom{-}0{,}031]$};
+\node[anchor=west,inner sep=0pt] at (.35,0.7000) {Juiz: GPT-5.6 Luna};
+\draw[plotred,line width=1.1pt] (5.96798194,0.7000) -- (8.08872482,0.7000);
+\draw[plotred,line width=1.1pt] (5.96798194,0.6000) -- (5.96798194,0.8000);
+\draw[plotred,line width=1.1pt] (8.08872482,0.6000) -- (8.08872482,0.8000);
+\fill[plotred] (7.06748666,0.7000) circle[radius=2.3pt];
+\node[anchor=west,inner sep=0pt,font=\juizplotfont\fontsize{9}{10.5}\selectfont] at (10.85,0.7000) {$-0{,}087\;[-0{,}177;\ -0{,}004]$};
+\draw[black!45,line width=.5pt] (4.45,.2) -- (10.6,.2);
+\node[anchor=north] at (7.525,-.5) {Diferença de kappa (novo $-$ histórico)};
+\end{tikzpicture}
+\endgroup

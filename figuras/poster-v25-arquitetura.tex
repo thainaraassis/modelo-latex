@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=.8cm,
+ every node/.style={font=\rotulofigura,align=center,text=black},
+ component/.style={draw=IMEtitlebg!75,fill=white,line width=1pt,rounded corners=2pt,text width=4.2cm,minimum height=1.9cm,inner sep=5pt},
+ external/.style={component,text width=3.5cm},
+ line/.style={draw=IMEtitlebg!65,line width=1.1pt},
+ request/.style={line,-{Triangle[length=2.5mm,width=1.8mm]}},
+ access/.style={line,{Triangle[length=2.2mm,width=1.6mm]}-{Triangle[length=2.2mm,width=1.6mm]}}]
+\path[use as bounding box] (-.25,-3.65) rectangle (23.75,5.2);
+\draw[draw=IMEtitlebg!35,fill=IMEtitlebg!2,line width=1pt,rounded corners=3pt] (11.05,-3.3) rectangle (17.32,3.88);
+\node[external] (browser) at (1.82,1.4) {Navegador};
+\node[component] (web) at (7.1,1.4) {Interface web};
+\node[draw=IMEtitlebg!75,fill=white,line width=1pt,cylinder,shape border rotate=90,aspect=.23,text width=4cm,minimum height=2.5cm,inner sep=5pt] (db) at (21.28,3.8) {Banco de dados};
+\node[text=IMEtitlebg,font=\rotulofigura\bfseries] at (14.19,3.32) {Processamento};
+\node[component] (extract) at (14.19,1.4) {Módulo de\\extração};
+\node[component] (judge) at (14.19,-1.57) {Serviço de\\julgamento};
+\node[external] (api) at (21.28,-1.57) {API dos\\modelos};
+\draw[request](browser.east)--(web.west);
+\draw[request](web.east)--(extract.west);
+\draw[request](extract.south)--(judge.north);
+\draw[access](db.west)--(17.32,2.48);
+\draw[access](judge.east)--(api.west);
+\end{tikzpicture}

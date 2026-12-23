@@ -1,0 +1,28 @@
+\begingroup
+\newfontfamily\platconceptfont{Libertinus Sans}
+\begin{tikzpicture}[font=\small\platconceptfont,
+ entidade/.style={draw=black,line width=.7pt,minimum width=3.8cm,inner sep=0pt,outer sep=0pt},
+ rel/.style={draw=black,line width=.7pt},
+ nota/.style={fill=white,inner sep=2pt,font=\footnotesize\platconceptfont}]
+\newcommand{\platentity}[5][2.6cm]{%
+ \node[entidade,minimum height=#1] (#2) at (#3) {};
+ \draw[rel] ([yshift=-.58cm]#2.north west) -- ([yshift=-.58cm]#2.north east);
+ \node[font=\small\platconceptfont\bfseries] at ([yshift=-.29cm]#2.north) {#4};
+ \node[anchor=north west,align=left,text width=3.4cm,inner sep=0pt]
+ at ([xshift=.18cm,yshift=-.76cm]#2.north west) {#5};}
+\platentity{rev}{0,0}{Revisão}{Título\\Desfecho avaliado\\Data de criação}
+\platentity{art}{8,0}{Artigo}{Nome original\\Hash do PDF\\Número de páginas}
+\platentity[3.1cm]{dec}{0,-4.7}{Decisão humana}{Domínio\\Categoria de risco\\Justificativa\\Estado da decisão}
+\platentity[2.8cm]{ext}{8,-4.7}{Extração}{Texto extraído\\Mapeamento das páginas\\Imagens}
+\tikzset{entidade/.append style={minimum width=4.6cm}}
+\platentity{jud}{4,-9.1}{Julgamento do modelo}{Domínio\\Categoria de risco\\Justificativa}
+\draw[rel] (rev.east) -- node[nota,above,pos=.07] {*} node[nota,above] {reúne} node[nota,above,pos=.93] {*} (art.west);
+\draw[rel] (rev.south) -- node[nota,left,pos=.12] {1} node[nota,left] {registra} node[nota,left,pos=.88] {*} (dec.north);
+\draw[rel] (art.south) -- node[nota,right,pos=.12] {1} node[nota,right] {possui} node[nota,right,pos=.88] {0..1} (ext.north);
+\draw[rel] (dec.north east) -- node[nota,sloped,above,pos=.08] {*} node[nota,sloped,above] {refere-se a} node[nota,sloped,above,pos=.92] {1} (art.south west);
+\draw[rel] (dec.south) -- (0,-9.1) -- node[nota,above] {referencia} (jud.west);
+\node[nota,anchor=north east] at ([xshift=-.16cm,yshift=-.05cm]jud.west) {0..1};
+\node[nota,anchor=north east] at ([xshift=-.08cm,yshift=-.12cm]dec.south) {*};
+\draw[rel] (jud.east) -- node[nota,above] {utiliza} node[nota,below,pos=.1] {*} (8,-9.1) -- node[nota,right,pos=.88] {1} (ext.south);
+\end{tikzpicture}
+\endgroup

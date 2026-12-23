@@ -1,0 +1,158 @@
+%!TeX root=../monografia.tex
+
+\chapter{Comparação de ferramentas de extração de PDF}
+\label{ap:extracao}
+
+Na plataforma descrita no Capítulo~\ref{cap:plataforma}, optou-se por fornecer aos modelos de linguagem o 
+conteúdo extraído dos artigos, em vez dos arquivos PDF originais. 
+Essa abordagem facilita a verificação das citações, a localização das evidências no documento e a 
+reutilização do conteúdo extraído nas diferentes estratégias e em novas tentativas de avaliação após falhas. 
+
+Neste apêndice, são apresentados o procedimento e os resultados da comparação de ferramentas de 
+extração realizada para a escolha do extrator da plataforma. 
+A comparação considerou a preservação do conteúdo de textos, tabelas e figuras, a estrutura do documento, 
+a localização dos elementos e o tempo de processamento. 
+O objetivo foi selecionar uma ferramenta e uma configuração adequadas às necessidades da plataforma.
+
+\section{Ferramentas e configurações avaliadas}
+
+Foram avaliadas quatro ferramentas de extração de PDF em sete configurações, 
+selecionadas a partir de testes exploratórios anteriores. 
+As configurações diferem principalmente quanto ao uso de reconhecimento óptico de caracteres 
+(OCR, \emph{Optical Character Recognition}) e à identificação da estrutura das tabelas. 
+Todas foram fixadas antes da geração das saídas utilizadas na avaliação e aplicadas aos artigos, 
+sem ajustes individuais.
+
+O \textbf{PyMuPDF4LLM} (versão 1.28.2) foi utilizado com análise
+de layout e sem executar novo OCR, aproveitando a camada textual existente no PDF
+\parencite{pymupdf4llm1282}.
+
+O \textbf{Docling} (versão 2.127.0) foi utilizado no modo Standard, com RapidOCR.
+Para o reconhecimento da estrutura das tabelas, foram avaliados o TableFormer V1,
+no modo \emph{accurate}, e o TableFormer V2 \parencite{Docling}.
+
+O \textbf{Marker} (versão 2.0.0) foi utilizado no modo \emph{fast}, com OCR automático ou forçado.
+O refinamento opcional por modelo de linguagem permaneceu desativado
+(\texttt{use\_llm=false}) \parencite{marker200}.
+
+O \textbf{MinerU} (versão 4.0.10) foi utilizado no nível Standard, com seleção automática
+do modo de leitura (a ferramenta decide se é necessário aplicar OCR) 
+ou uso obrigatório de OCR em todos os artigos \parencite{wang2024mineru,he2024opendatalab}.
+
+\section{Procedimento de comparação}
+
+\textbf{Artigos e entradas.} Foram selecionados 20 artigos do mesmo corpus utilizado no experimento principal. 
+A seleção ocorreu antes da inspeção do conteúdo, utilizando uma função de \emph{hash} aplicada ao nome de cada arquivo com uma semente fixa.
+Os arquivos foram ordenados pelos códigos gerados, e os 20 primeiros compuseram a amostra.
+Com os mesmos arquivos e a mesma semente, o procedimento produz a mesma seleção.
+Todas as configurações receberam os mesmos arquivos.
+
+\textbf{Saídas dos extratores.} Foram avaliados dois formatos de saída, Markdown e JSON.
+O Markdown representa o conteúdo textual com marcações para títulos, listas e tabelas, enquanto o JSON 
+organiza os elementos em campos estruturados, que podem incluir seu tipo, conteúdo e localização no documento. 
+Além desses formatos, as ferramentas também produzem arquivos de imagem correspondentes aos elementos visuais 
+extraídos dos artigos. As saídas em Markdown e JSON foram avaliadas separadamente, 
+considerando também as respectivas imagens.
+
+\textbf{Gabarito.} Foi elaborado um gabarito específico para esta comparação
+a partir dos PDFs originais, sem utilizar as saídas dos extratores como referência.
+Para cada artigo, foram selecionados seis trechos de texto, até duas tabelas e até duas figuras.
+
+\textbf{Critérios e cálculo.} Foram avaliados o conteúdo textual, o conteúdo e a estrutura das tabelas, 
+as figuras, a ordem de leitura e a localização dos elementos no PDF. 
+Os itens extraídos foram comparados com o gabarito e classificados como corretos, parciais, incorretos ou ausentes. 
+Um item foi considerado correto somente quando seu conteúdo e sua associação ao contexto foram preservados. 
+Nas tabelas, por exemplo, um valor associado ao grupo errado não foi considerado um acerto. 
+Para cada artigo e aspecto avaliado, calculou-se a taxa de acerto, dividindo o número de itens corretos pelo 
+total de itens avaliáveis, incluindo os parciais, incorretos e ausentes. 
+Em seguida, para cada configuração, calculou-se a média das taxas de acerto dos artigos em cada aspecto avaliado.
+
+\textbf{Execução e tempo de processamento.} Os extratores foram executados localmente e de forma sequencial, 
+em um computador Apple M1 com 8 GB de memória. O Marker e o MinerU utilizaram a GPU integrada. 
+O tempo registrado incluiu a inicialização e a geração das saídas de cada artigo. 
+Como o PyMuPDF4LLM e o Marker exigiram chamadas separadas para gerar Markdown e JSON, seus tempos foram somados, já o 
+Docling e o MinerU produziram ambos os formatos em uma única chamada. 
+Não foram realizadas repetições para avaliar a variação dos tempos de processamento.
+
+\section{Resultados}
+
+A Tabela~\ref{tab:ext-resultados} apresenta as taxas médias de acerto de texto e células de tabelas
+nas saídas em Markdown e JSON, e o tempo médio para gerar o conjunto de saídas de cada artigo.
+Os percentuais se referem aos itens selecionados para avaliação, não à correção integral dos documentos.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxas médias de acerto por artigo em Markdown e JSON e tempo médio para gerar o conjunto de saídas.}
+\label{tab:ext-resultados}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.39\linewidth}rrrrr@{}}
+\toprule
+\textbf{Ferramenta e configuração} & \multicolumn{2}{c}{\textbf{Markdown}} & \multicolumn{2}{c}{\textbf{JSON}} & \textbf{Tempo} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & \textbf{Texto (\%)} & \textbf{Células (\%)} & \textbf{Texto (\%)} & \textbf{Células (\%)} & \textbf{(min)} \\
+\midrule
+PyMuPDF4LLM com análise de layout, sem novo OCR & 77,50 & 62,87 & 41,67 & 65,00 & 0,11 \\
+\addlinespace
+Docling Standard com RapidOCR e TableFormer V1 \emph{accurate} & 75,83 & 81,71 & 75,83 & 81,71 & 0,77 \\
+\addlinespace
+Docling Standard com RapidOCR e TableFormer V2 & 75,83 & 58,17 & 75,83 & 58,17 & 0,72 \\
+\addlinespace
+Marker \emph{fast} com OCR automático & 77,50 & 20,72 & 77,50 & 20,72 & 10,78 \\
+\addlinespace
+Marker \emph{fast} com OCR forçado & 95,00 & 87,16 & 95,00 & 87,16 & 59,13 \\
+\addlinespace
+MinerU Standard com seleção automática do modo de leitura & 86,67 & 86,57 & 85,00 & 86,57 & 1,79 \\
+\addlinespace
+MinerU Standard com OCR & 98,33 & 98,57 & 96,67 & 98,57 & 7,84 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\end{table}
+
+O PyMuPDF4LLM com análise de layout e sem novo OCR apresentou o menor tempo de processamento, 
+mas também a menor taxa de acerto textual na saída estruturada. 
+A taxa de acerto textual variou consideravelmente entre os formatos, passando de 77,50\% em Markdown para 41,67\% 
+em JSON. 
+Essa diferença mostra que a representação utilizada também pode influenciar a preservação do conteúdo avaliado.
+
+No Docling, as duas configurações apresentaram a mesma taxa de acerto textual e tempos de processamento próximos. 
+Entretanto, o TableFormer V1 apresentou uma taxa de acerto de células de 81,71\%, frente a 58,17\% do TableFormer V2. 
+Essa diferença de 23,54 pontos percentuais mostra a importância da configuração utilizada para o reconhecimento da 
+estrutura das tabelas. 
+No TableFormer V2, foram observadas perdas de cobertura e problemas na organização de linhas e colunas.
+
+Tanto no Marker quanto no MinerU, o uso explícito de OCR proporcionou maiores taxas de acerto de texto e células, 
+acompanhado de um aumento no tempo de processamento. 
+Essa diferença foi particularmente expressiva no Marker, cuja taxa de acerto de células passou de 20,72\% para 87,16\%, 
+enquanto o tempo médio de processamento aumentou de 10,78 para 59,13 minutos por artigo. 
+Apesar da melhora, ainda foram observados erros na associação entre valores e cabeçalhos das tabelas.
+
+O MinerU Standard com OCR apresentou as maiores taxas de acerto de texto e células nos dois formatos avaliados. 
+Em Markdown, as taxas foram de 98,33\% para texto e 98,57\% para células. 
+Além disso, seu tempo médio de processamento foi de 7,84 minutos por artigo, 
+correspondendo a aproximadamente 13\% do tempo exigido pelo Marker com OCR forçado. 
+Embora o MinerU com seleção automática do modo de leitura tenha apresentado menor tempo de processamento, 
+o uso de OCR proporcionou ganhos de acerto tanto no conteúdo textual quanto no tabular.
+
+Apesar desses resultados, o MinerU com OCR não apresentou as maiores taxas de acerto em todos os aspectos avaliados. 
+No conteúdo das legendas das figuras, obteve 82,35\% de acerto, enquanto o Marker com OCR forçado alcançou 97,06\%. 
+Na localização dos elementos por região da página, obteve 93,05\%, em comparação a 95,61\% nas duas configurações do 
+Docling. 
+Também foram observadas notas de tabelas sem vínculo adequado. 
+Esses resultados mostram que taxas elevadas de acerto na extração de textos e células não garantem a 
+preservação de todas as informações e relações entre os elementos do documento.
+
+\section{Escolha do extrator}
+
+Considerando os requisitos da plataforma, optou-se pelo MinerU Standard com OCR,
+principalmente pelas taxas de acerto na extração de textos e células de tabelas,
+pela disponibilidade de informações de localização dos elementos e pelo tempo
+de processamento inferior ao do Marker com OCR forçado. Essa escolha se restringe
+às ferramentas, configurações e artigos avaliados e não implica superioridade
+em todos os aspectos da extração.
+
+Na plataforma, o conteúdo em Markdown é fornecido aos modelos de linguagem 
+para a avaliação de risco de viés. As informações estruturadas em JSON são 
+utilizadas para associar os trechos citados às páginas e, quando disponíveis, 
+às regiões correspondentes no PDF, apoiando a localização e a conferência das evidências.

@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage[paperwidth=12.43cm,paperheight=12.65cm,margin=0pt]{geometry}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\usepackage{fontspec}
+\setsansfont{TeX Gyre Heros}
+\usetikzlibrary{arrows.meta}
+\definecolor{nodefill}{HTML}{D6EAFB}
+\definecolor{nodeborder}{HTML}{87BDFA}
+\definecolor{framegray}{HTML}{A2A9B4}
+\definecolor{arrowgray}{HTML}{3D4652}
+\begin{document}
+\begin{tikzpicture}[x=.01cm,y=-.01cm,
+  every node/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=black,inner sep=0pt,align=center},
+  connector/.style={draw=arrowgray,line width=.65pt,rounded corners=2.5pt,-{Triangle[length=2.1mm,width=1.5mm]}},
+  box/.style={draw=nodeborder,fill=nodefill,line width=.7pt,rounded corners=3pt}]
+\path[use as bounding box] (0,0) rectangle (1243,1265);
+\draw[draw=framegray,line width=.65pt,rounded corners=3pt] (58,58) rectangle (1185,1207);
+\node[font=\sffamily\bfseries\fontsize{11}{13}\selectfont] at (621.5,115) {Ciclo de um Agente Único};
+
+\draw[box] (416,207) rectangle (806,294);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont] at (611,250.5) {Solicitação do usuário};
+\draw[box] (416,412) rectangle (806,501);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont] at (611,456.5) {Agente Único};
+\draw[box] (85,618) rectangle (470,706);
+\node at (277.5,662) {Usar ferramentas};
+\draw[box] (765,618) rectangle (1148,706);
+\node at (956.5,662) {Planejar próxima ação};
+\draw[draw=nodeborder,fill=white,line width=.7pt,rounded corners=1.5pt]
+  (611,766) -- (790,854) -- (611,942) -- (431,854) -- cycle;
+\node at (611,854) {Consultar\\ferramentas?};
+\draw[box] (416,1089) rectangle (806,1178);
+\node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont] at (611,1133.5) {Gerar resposta final};
+
+\draw[connector] (611,294) -- (611,412);
+\draw[connector] (806,456.5) -- (956.5,456.5) -- (956.5,618);
+\draw[connector] (956.5,706) -- (956.5,854) -- (790,854);
+\draw[connector] (431,854) -- (277.5,854) -- (277.5,706);
+\draw[connector] (277.5,618) -- (277.5,456.5) -- (416,456.5);
+\draw[connector] (611,942) -- (611,1089);
+\node at (352,879) {sim};
+\node at (558,997) {não};
+\end{tikzpicture}
+\end{document}
